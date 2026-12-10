@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ProFlow Plumbing Solutions | Plumber in Northwest Arkansas</title>
+<title>ProFlow Plumbing &amp; Supply | Plumber in Northwest Arkansas</title>
 <meta name="claude:search" content="A preview of a complete small-business website for a local plumbing company: home, services, service areas, about, careers, FAQ and a quote request form. Bold black and white with water-blue accents and an illustrated neighbourhood scene with pipes running under a house and a storefront. Similar to a contractor or trades landing page.">
-<meta name="description" content="ProFlow Plumbing Solutions: residential, remodel, commercial and tenant finish-out plumbing in Northwest Arkansas. Bentonville, Rogers, Springdale, Fayetteville and nearby. Call 479-871-5200.">
+<meta name="description" content="ProFlow Plumbing &amp; Supply: residential, remodel, commercial and tenant finish-out plumbing in Northwest Arkansas. Bentonville, Rogers, Springdale, Fayetteville and nearby. Call 479-871-5200.">
 <link rel="icon" href="favicon.png">
 <link rel="canonical" href="https://proflownwa.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Plumber","name":"ProFlow Plumbing Solutions","url":"https://proflownwa.com","telephone":"+1-479-871-5200","areaServed":["Bentonville AR","Rogers AR","Springdale AR","Fayetteville AR","Lowell AR","Bella Vista AR","Centerton AR","Cave Springs AR","Siloam Springs AR","Farmington AR","Pea Ridge AR","Prairie Grove AR"],"sameAs":["https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Plumber","name":"ProFlow Plumbing & Supply","url":"https://proflownwa.com","telephone":"+1-479-871-5200","areaServed":["Bentonville AR","Rogers AR","Springdale AR","Fayetteville AR","Lowell AR","Bella Vista AR","Centerton AR","Cave Springs AR","Siloam Springs AR","Farmington AR","Pea Ridge AR","Prairie Grove AR"],"sameAs":["https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/"]}</script>
 <style>
 /* VOICE  occasion: a local trades website, confident and plain-spoken
    IDEA   the side of a fresh work van: black and white livery, the PF mark, one water-blue stripe
@@ -48,8 +48,8 @@ nav a:hover{color:var(--blue)}
 .phone{font:700 16px/1 Montserrat,sans-serif;text-decoration:none;white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img,:root:not([data-theme=light]) .lockup{filter:invert(1)}}
-:root[data-theme=dark] .brand img,:root[data-theme=dark] .lockup{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img,:root:not([data-theme=light]) .lockup:not(.foot) img{filter:invert(1)}}
+:root[data-theme=dark] .brand img,:root[data-theme=dark] .lockup:not(.foot) img{filter:invert(1)}
 /* hero */
 .hero{padding-bottom:0}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 48px;align-items:end}
@@ -88,7 +88,12 @@ nav a:hover{color:var(--blue)}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .about p+p{margin-top:14px}
-.lockup{width:100%;max-width:360px;justify-self:center}
+.lockup{display:grid;justify-items:center;justify-self:center;text-align:center;gap:6px}
+.lockup img{width:clamp(110px,14vw,170px);height:auto}
+.lockup b{font:800 clamp(40px,5.4vw,64px)/1 Montserrat,sans-serif;letter-spacing:.01em;margin-top:10px}
+.lockup small{font:600 clamp(12px,1.4vw,17px)/1.3 Montserrat,sans-serif;letter-spacing:.3em;padding-left:.3em}
+.lockup.foot{justify-items:start;justify-self:start;text-align:left}
+.lockup.foot img{width:56px;filter:invert(1)}.lockup.foot b{font-size:30px;color:#fff;margin-top:6px}.lockup.foot small{font-size:10.5px;color:#fff;padding-left:0}
 .vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
 .vals b{display:block;font:700 17px/1.3 Montserrat,sans-serif}
 .vals span{color:var(--mute);font-size:15px}
@@ -127,7 +132,6 @@ textarea{min-height:110px;resize:vertical}
 .err.on{display:block}
 footer{background:#000;color:#c9d0da;font-size:15px}
 .ft{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:32px}
-.ft img{width:150px;filter:invert(1)}
 .ft h4{margin:0 0 10px;font:700 15px Montserrat,sans-serif;color:#fff}
 .ft ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .ft a{text-decoration:none}.ft a:hover{color:#fff}
@@ -145,7 +149,7 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 <body>
 <div class="note">Website preview. Highlighted text <span class="tbd">like this</span> is a placeholder we still need to confirm with ProFlow.</div>
 <header><div class="hd">
-  <a class="brand" href="#top" aria-label="ProFlow Plumbing Solutions home"><img src="mark.png" alt="" width="38" height="38"><span><b>PROFLOW</b><small>PLUMBING SOLUTIONS</small></span></a>
+  <a class="brand" href="#top" aria-label="ProFlow Plumbing &amp; Supply home"><img src="mark.png" alt="" width="38" height="38"><span><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></span></a>
   <nav aria-label="Main"><a href="#services">Services</a><a href="#areas">Service areas</a><a href="#about">About</a><a href="#careers">Careers</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
   <a class="phone" href="tel:+14798715200">479-871-5200</a>
   <a class="btn" href="#contact">Schedule service</a>
@@ -244,7 +248,7 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 <section class="band" id="about"><div class="wrap about">
   <div>
     <h2>A local crew that answers the phone</h2>
-    <p class="mute" style="margin-top:16px">ProFlow Plumbing Solutions is a Northwest Arkansas plumbing company built for the way this area is growing: new homes, remodels, and a steady stream of shops, offices and restaurants moving into new spaces. We handle the whole range, from service calls in a single bathroom to commercial build-outs.</p>
+    <p class="mute" style="margin-top:16px">ProFlow Plumbing &amp; Supply is a Northwest Arkansas plumbing company built for the way this area is growing: new homes, remodels, and a steady stream of shops, offices and restaurants moving into new spaces. We handle the whole range, from service calls in a single bathroom to commercial build-outs.</p>
     <p class="mute"><span class="tbd">Owner story: who started ProFlow, when, and their background in the trade.</span></p>
     <div class="vals">
       <div><b>Licensed and insured</b><span>Arkansas Master Plumber License MP7136.</span></div>
@@ -253,7 +257,7 @@ footer{background:#000;color:#c9d0da;font-size:15px}
       <div><b>Clean job sites</b><span>We protect floors, test our work and haul off the mess.</span></div>
     </div>
   </div>
-  <img class="lockup" src="logo.png" alt="ProFlow Plumbing Solutions logo" width="595" height="433">
+  <div class="lockup" role="img" aria-label="ProFlow Plumbing &amp; Supply logo"><img src="mark.png" alt=""><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></div>
 </div></section>
 
 <section class="band rev"><div class="wrap" style="display:contents">
@@ -318,12 +322,12 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 
 <footer class="band"><div class="wrap">
   <div class="ft">
-    <div><img src="logo.png" alt="ProFlow Plumbing Solutions" width="150"><p style="margin-top:14px">Residential, remodel and commercial plumbing in Northwest Arkansas.</p></div>
+    <div><div class="lockup foot" role="img" aria-label="ProFlow Plumbing &amp; Supply"><img src="mark.png" alt=""><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></div><p style="margin-top:14px">Residential, remodel and commercial plumbing in Northwest Arkansas.</p></div>
     <div><h4>Services</h4><ul><li><a href="#services">Residential</a></li><li><a href="#services">Remodels</a></li><li><a href="#services">Commercial</a></li><li><a href="#services">Tenant finish-out</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#careers">Careers</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/">Facebook</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="tel:+14798715200">479-871-5200</a></li><li><a href="mailto:info@proflownwa.com">info@proflownwa.com</a></li><li>Northwest Arkansas</li></ul></div>
   </div>
-  <div class="legal"><span>© 2026 ProFlow Plumbing Solutions. Licensed and insured in Arkansas. Arkansas Master Plumber License MP7136</span><span>proflownwa.com</span></div>
+  <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply. Licensed and insured in Arkansas. Arkansas Master Plumber License MP7136</span><span>proflownwa.com</span></div>
 </div></footer>
 
 <script>
