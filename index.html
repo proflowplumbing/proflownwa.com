@@ -58,7 +58,8 @@ nav a:hover{color:var(--blue)}
 .facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .facts li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
 .facts svg{flex:none;margin-top:3px}
-.scene{display:block;width:100%;height:clamp(240px,34vw,430px);margin-top:36px}
+.hero{padding-bottom:clamp(28px,4vw,48px)}
+.scene{display:block;width:100%;height:clamp(260px,32vw,520px)}
 /* services */
 .dark{background:var(--blk);color:#eef1f5}
 .dark .mute{color:#a9b1bc}
@@ -142,7 +143,7 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 @media(max-width:860px){nav{display:none}.hd .phone{margin-left:auto}}
 @media(max-width:440px){.hd .phone{display:none}.hd .btn{margin-left:auto}}
 @media(max-width:760px){.hero .top,.head,.agrid,.about,.cgrid{grid-template-columns:minmax(0,1fr)}.steps,.jobs{grid-template-columns:minmax(0,1fr)}.lockup{max-width:220px}}
-@media(max-width:600px){.svc,.vals,form{grid-template-columns:minmax(0,1fr)}.brand small{display:none}.hd .btn{padding:0 14px}.scene{margin-top:24px}.ft{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.svc,.vals,form{grid-template-columns:minmax(0,1fr)}.brand small{display:none}.hd .btn{padding:0 14px}.ft{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none!important}}
 @keyframes flow{to{stroke-dashoffset:-60}}
 .flow{animation:flow 2.4s linear infinite}
@@ -172,56 +173,56 @@ footer{background:#000;color:#c9d0da;font-size:15px}
       <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="var(--blue)"/><path d="M7 10h10M7 14h6" stroke="#fff" stroke-width="2.2"/></svg>Competitive, up-front quotes before work starts</li>
     </ul>
   </div>
-  <svg class="scene" viewBox="0 0 1240 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a home and a storefront in the Ozark hills, joined by a water line running underground, with a ProFlow van parked between them">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ff"/><stop offset="1" stop-color="#f4f8ff"/></linearGradient>
-      <linearGradient id="dirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2620"/><stop offset="1" stop-color="#15130f"/></linearGradient>
-      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd8ff"/><stop offset="1" stop-color="#6fa6f0"/></linearGradient>
-      <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="10" fill="#ffffff" opacity=".05"/></pattern>
-    </defs>
-    <rect width="1240" height="430" fill="url(#sky)"/>
-    <circle cx="1040" cy="80" r="44" fill="#fff" opacity=".9"/>
-    <path d="M0 230 C140 150 260 175 380 140 S620 120 760 160 1000 110 1240 150 V320 H0Z" fill="#9fbbe0"/>
-    <path d="M0 270 C160 210 300 240 450 200 S720 205 860 225 1080 190 1240 215 V320 H0Z" fill="#7c9ccc"/>
-    <g id="trees" fill="#5d7fb3"></g>
-    <rect y="300" width="1240" height="20" fill="#cfd5dd"/>
-    <!-- house -->
-    <g>
-      <path d="M150 300V190h230v110z" fill="#ffffff"/><path d="M330 190h50v110h-50z" fill="#e3e8ef"/>
-      <path d="M130 196 265 112 400 196z" fill="#16181c"/><path d="M265 112 400 196h-28L265 128z" fill="#2c3037"/>
-      <rect x="180" y="215" width="54" height="44" rx="3" fill="url(#glass)"/><rect x="270" y="215" width="40" height="85" rx="2" fill="#16181c"/>
-      <rect x="341" y="222" width="28" height="30" rx="2" fill="url(#glass)"/>
-      <path d="M205 215v44M180 237h54" stroke="#fff" stroke-width="3"/>
-    </g>
-    <!-- storefront -->
-    <g>
-      <rect x="820" y="160" width="300" height="140" fill="#ffffff"/><rect x="1080" y="160" width="40" height="140" fill="#e3e8ef"/>
-      <rect x="812" y="150" width="316" height="16" fill="#16181c"/>
-      <rect x="840" y="182" width="220" height="30" rx="3" fill="#16181c"/>
-      <rect x="840" y="226" width="96" height="74" fill="url(#glass)"/><rect x="950" y="226" width="110" height="74" fill="url(#glass)"/>
-      <path d="M1005 226v74" stroke="#fff" stroke-width="3"/>
-      <rect x="862" y="193" width="176" height="8" rx="4" fill="#4d9bff"/>
-    </g>
-    <!-- van -->
-    <g transform="translate(470 222)">
-      <ellipse cx="150" cy="80" rx="150" ry="8" fill="#000" opacity=".15"/>
-      <path d="M10 70V18Q10 6 22 6h180q14 0 24 10l42 34q12 8 12 20v4H10z" fill="#ffffff" stroke="#16181c" stroke-width="3"/>
-      <path d="M206 14l40 34h-46V14z" fill="url(#glass)"/>
-      <rect x="10" y="46" width="270" height="10" fill="#0a64e6"/>
-      <text x="26" y="36" font-family="Montserrat,sans-serif" font-weight="800" font-size="22" fill="#16181c">PROFLOW</text>
-      <circle cx="62" cy="74" r="17" fill="#16181c"/><circle cx="62" cy="74" r="7" fill="#9aa3ae"/>
-      <circle cx="222" cy="74" r="17" fill="#16181c"/><circle cx="222" cy="74" r="7" fill="#9aa3ae"/>
-    </g>
-    <!-- underground cutaway -->
-    <rect y="320" width="1240" height="110" fill="url(#dirt)"/><rect y="320" width="1240" height="110" fill="url(#hatch)"/>
-    <rect y="318" width="1240" height="4" fill="#4a4338"/>
-    <path d="M60 376H1180" stroke="#2f3640" stroke-width="22" stroke-linecap="round"/>
-    <path d="M60 376H1180" stroke="#0a64e6" stroke-width="14" stroke-linecap="round"/>
-    <path class="flow" d="M60 376H1180" stroke="#9cc6ff" stroke-width="4" stroke-dasharray="26 34" stroke-linecap="round"/>
-    <path d="M300 300V376M960 300V376" stroke="#2f3640" stroke-width="16"/><path d="M300 300V376M960 300V376" stroke="#0a64e6" stroke-width="9"/>
-    <g fill="#16181c"><rect x="288" y="338" width="24" height="14" rx="3"/><rect x="948" y="338" width="24" height="14" rx="3"/><rect x="600" y="364" width="18" height="24" rx="3"/></g>
-  </svg>
 </div></section>
+<svg class="scene" viewBox="0 0 1240 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a home and a storefront in the Ozark hills, joined by a water line running underground, with a ProFlow van parked between them">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ff"/><stop offset="1" stop-color="#f4f8ff"/></linearGradient>
+    <linearGradient id="dirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2620"/><stop offset="1" stop-color="#15130f"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd8ff"/><stop offset="1" stop-color="#6fa6f0"/></linearGradient>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="10" fill="#ffffff" opacity=".05"/></pattern>
+  </defs>
+  <rect width="1240" height="430" fill="url(#sky)"/>
+  <circle cx="1040" cy="80" r="44" fill="#fff" opacity=".9"/>
+  <path d="M0 230 C140 150 260 175 380 140 S620 120 760 160 1000 110 1240 150 V320 H0Z" fill="#9fbbe0"/>
+  <path d="M0 270 C160 210 300 240 450 200 S720 205 860 225 1080 190 1240 215 V320 H0Z" fill="#7c9ccc"/>
+  <g id="trees" fill="#5d7fb3"></g>
+  <rect y="300" width="1240" height="20" fill="#cfd5dd"/>
+  <!-- house -->
+  <g>
+    <path d="M150 300V190h230v110z" fill="#ffffff"/><path d="M330 190h50v110h-50z" fill="#e3e8ef"/>
+    <path d="M130 196 265 112 400 196z" fill="#16181c"/><path d="M265 112 400 196h-28L265 128z" fill="#2c3037"/>
+    <rect x="180" y="215" width="54" height="44" rx="3" fill="url(#glass)"/><rect x="270" y="215" width="40" height="85" rx="2" fill="#16181c"/>
+    <rect x="341" y="222" width="28" height="30" rx="2" fill="url(#glass)"/>
+    <path d="M205 215v44M180 237h54" stroke="#fff" stroke-width="3"/>
+  </g>
+  <!-- storefront -->
+  <g>
+    <rect x="820" y="160" width="300" height="140" fill="#ffffff"/><rect x="1080" y="160" width="40" height="140" fill="#e3e8ef"/>
+    <rect x="812" y="150" width="316" height="16" fill="#16181c"/>
+    <rect x="840" y="182" width="220" height="30" rx="3" fill="#16181c"/>
+    <rect x="840" y="226" width="96" height="74" fill="url(#glass)"/><rect x="950" y="226" width="110" height="74" fill="url(#glass)"/>
+    <path d="M1005 226v74" stroke="#fff" stroke-width="3"/>
+    <rect x="862" y="193" width="176" height="8" rx="4" fill="#4d9bff"/>
+  </g>
+  <!-- van -->
+  <g transform="translate(470 222)">
+    <ellipse cx="150" cy="80" rx="150" ry="8" fill="#000" opacity=".15"/>
+    <path d="M10 70V18Q10 6 22 6h180q14 0 24 10l42 34q12 8 12 20v4H10z" fill="#ffffff" stroke="#16181c" stroke-width="3"/>
+    <path d="M206 14l40 34h-46V14z" fill="url(#glass)"/>
+    <rect x="10" y="46" width="270" height="10" fill="#0a64e6"/>
+    <text x="26" y="36" font-family="Montserrat,sans-serif" font-weight="800" font-size="22" fill="#16181c">PROFLOW</text>
+    <circle cx="62" cy="74" r="17" fill="#16181c"/><circle cx="62" cy="74" r="7" fill="#9aa3ae"/>
+    <circle cx="222" cy="74" r="17" fill="#16181c"/><circle cx="222" cy="74" r="7" fill="#9aa3ae"/>
+  </g>
+  <!-- underground cutaway -->
+  <rect y="320" width="1240" height="110" fill="url(#dirt)"/><rect y="320" width="1240" height="110" fill="url(#hatch)"/>
+  <rect y="318" width="1240" height="4" fill="#4a4338"/>
+  <path d="M60 376H1180" stroke="#2f3640" stroke-width="22" stroke-linecap="round"/>
+  <path d="M60 376H1180" stroke="#0a64e6" stroke-width="14" stroke-linecap="round"/>
+  <path class="flow" d="M60 376H1180" stroke="#9cc6ff" stroke-width="4" stroke-dasharray="26 34" stroke-linecap="round"/>
+  <path d="M300 300V376M960 300V376" stroke="#2f3640" stroke-width="16"/><path d="M300 300V376M960 300V376" stroke="#0a64e6" stroke-width="9"/>
+  <g fill="#16181c"><rect x="288" y="338" width="24" height="14" rx="3"/><rect x="948" y="338" width="24" height="14" rx="3"/><rect x="600" y="364" width="18" height="24" rx="3"/></g>
+</svg>
 
 <section class="band dark" id="services"><div class="wrap">
   <div class="head"><h2>Plumbing services for homes, remodels and businesses</h2><p class="mute">From a dripping faucet to the rough-in for a new restaurant, one crew handles it. Tell us about the job and we'll give you a straight quote before any work starts.</p></div>
