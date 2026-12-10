@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://proflownwa.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Plumber","name":"ProFlow Plumbing & Supply","url":"https://proflownwa.com","telephone":"+1-479-871-5200","areaServed":["Bentonville AR","Rogers AR","Springdale AR","Fayetteville AR","Lowell AR","Bella Vista AR","Centerton AR","Cave Springs AR","Siloam Springs AR","Farmington AR","Pea Ridge AR","Prairie Grove AR"],"sameAs":["https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Plumber","name":"ProFlow Plumbing & Supply","url":"https://proflownwa.com","telephone":"+1-479-871-5200","areaServed":"Northwest Arkansas","sameAs":["https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/"]}</script>
 <style>
 /* VOICE  occasion: a local trades website, confident and plain-spoken
    IDEA   the side of a fresh work van: black and white livery, the PF mark, one water-blue stripe
@@ -152,7 +152,6 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 </style>
 </head>
 <body>
-<div class="note">Website preview. Highlighted text <span class="tbd">like this</span> is a placeholder we still need to confirm with ProFlow.</div>
 <header><div class="hd">
   <a class="brand" href="#top" aria-label="ProFlow Plumbing &amp; Supply home"><img src="mark.png" alt="" width="38" height="38"><span><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></span></a>
   <nav aria-label="Main"><a href="#services">Services</a><a href="#areas">Service areas</a><a href="#about">About</a><a href="#careers">Careers</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
@@ -275,14 +274,9 @@ footer{background:#000;color:#c9d0da;font-size:15px}
   </div>
 </div></section>
 
-<section class="band areas" id="areas"><div class="wrap agrid">
-  <div>
-    <h2>Serving all of Northwest Arkansas</h2>
-    <p class="mute" style="margin-top:14px">ProFlow is based in NWA and works up and down the I-49 corridor in Benton and Washington counties. If you're nearby and don't see your town, call. We likely cover it.</p>
-    <div class="chips" id="chips"></div>
-    <p class="mute" style="margin-top:18px;font-size:15px">Service radius: <span class="tbd">confirm which outlying towns ProFlow will travel to</span></p>
-  </div>
-  <ol class="route" id="route"></ol>
+<section class="band areas" id="areas"><div class="wrap head" style="margin-bottom:0">
+  <h2>Serving all of Northwest Arkansas</h2>
+  <p class="mute">ProFlow is based in NWA and works across Benton and Washington counties, for homes, remodels and commercial spaces. Not sure if you're in range? Give us a call at <a href="tel:+14798715200">479-871-5200</a>.</p>
 </div></section>
 
 <section class="band" id="about"><div class="wrap about">
@@ -350,7 +344,7 @@ footer{background:#000;color:#c9d0da;font-size:15px}
     <label>Name<input id="q-name" name="name" autocomplete="name" required></label>
     <label>Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label>
     <label>Email<input id="q-email" name="email" type="email" autocomplete="email"></label>
-    <label>City<select id="q-city" name="city"></select></label>
+    <label>City<input id="q-city" name="city" autocomplete="address-level2"></label>
     <label class="full">Type of work<select id="q-type" name="type"><option>Residential repair or service</option><option>Remodel</option><option>Commercial</option><option>Tenant finish-out</option><option>Water heater</option><option>Something else</option></select></label>
     <label class="full">What's going on?<textarea id="q-msg" name="message" placeholder="For example: kitchen sink drains slowly, home built around 2005"></textarea></label>
     <p class="err" id="err">Please add your name and a phone number so we can call you back.</p>
@@ -380,11 +374,6 @@ const svcs=[
 ];
 document.getElementById('svc').innerHTML=svcs.map(s=>`<article><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${s.i}</svg><h3>${s.t}</h3><p class="mute">${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 
-const route=[['Bella Vista','Northern Benton County'],['Bentonville','Downtown, Centerton line and new builds'],['Rogers','Homes, Pinnacle Hills and commercial'],['Lowell','Between Rogers and Springdale'],['Springdale','Residential and commercial'],['Fayetteville','Homes, rentals and businesses'],['Farmington','Southwest of Fayetteville']];
-document.getElementById('route').innerHTML=route.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
-const more=['Centerton','Cave Springs','Pea Ridge','Siloam Springs','Gentry','Garfield','Tontitown','Elm Springs','Johnson','Goshen','Elkins','Prairie Grove','West Fork','Greenland'];
-document.getElementById('chips').innerHTML=more.map(c=>`<span>${c}</span>`).join('');
-document.getElementById('q-city').innerHTML=[...route.map(r=>r[0]),...more,'Other'].map(c=>`<option>${c}</option>`).join('');
 
 const jobs=[['Journeyman plumber','Lead residential and commercial jobs. Arkansas journeyman license required.'],['Plumbing apprentice','Learn the trade on real jobs. We\'ll help you work toward your license.'],['Service technician','Run service calls across NWA. Clean driving record required.']];
 document.getElementById('jobs').innerHTML=jobs.map(([t,d])=>`<div class="job"><h3>${t}</h3><p>${d}</p><p><span class="tbd">Confirm this opening</span></p><a class="btn ghost" href="#apply" data-role="${t}">Apply</a></div>`).join('');
@@ -392,7 +381,7 @@ document.getElementById('jobs').innerHTML=jobs.map(([t,d])=>`<div class="job"><h
 const faqs=[
  ['How quickly can you come out?','Most regular service calls are scheduled within a couple of days. Call 479-871-5200 and we\'ll give you the first opening.'],
  ['Do you post your prices?','Every job is different, so we quote it before we start. Our pricing is competitive, and you\'ll know the cost up front.'],
- ['Which areas do you serve?','Northwest Arkansas, including Bentonville, Rogers, Springdale, Fayetteville, Bella Vista, Lowell, Centerton, Siloam Springs and nearby towns.'],
+ ['Which areas do you serve?','All of Northwest Arkansas. If you\'re not sure whether you\'re in range, call 479-871-5200 and we\'ll let you know.'],
  ['Do you work on commercial projects?','Yes. We do commercial service and installs, and tenant finish-out plumbing for new retail, office and restaurant spaces. We\'re used to working with general contractors and their schedules.'],
  ['Are you licensed and insured?','Yes. ProFlow is fully insured, and our work is done under Arkansas Master Plumber License MP7136.'],
  ['Do you help with remodels?','Yes. We handle kitchen and bathroom remodel plumbing, from moving lines for a new layout to installing the final fixtures.']
