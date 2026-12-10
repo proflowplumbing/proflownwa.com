@@ -53,15 +53,15 @@ nav a:hover{color:var(--blue)}
 /* hero */
 .hero{background:linear-gradient(180deg,#b9d6ff 0%,#dbe9ff 55%,#eef5ff 100%);color:#0e1013;padding-top:clamp(32px,5vw,64px)}
 .htext{padding-inline:max(5vw,16px);box-sizing:content-box;position:relative;z-index:1}
-.hero h1{font-size:clamp(38px,5.4vw,66px);max-width:17em}
-.hero p.lede{font-size:clamp(17px,1.5vw,19px);color:#2b3644;margin-top:16px;max-width:46em}
+.hero h1{font-size:clamp(38px,5vw,62px);max-width:12.5em}
+.hero p.lede{font-size:clamp(17px,1.5vw,19px);color:#2b3644;margin-top:16px;max-width:34em}
 .hero .btn.ghost{color:#0e1013;border-color:#0e1013;background:rgba(255,255,255,.55)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .trust{border-bottom:1px solid var(--line);padding:22px max(5vw,16px)}
 .facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px}
 .facts li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
 .facts svg{flex:none;margin-top:3px}
-.scene{display:block;position:relative;width:100%;height:clamp(230px,30vw,500px);margin-top:clamp(-56px,-3.5vw,-12px)}
+.scene{display:block;position:relative;width:100%;aspect-ratio:1440/480;height:auto;min-height:220px;max-height:620px;margin-top:clamp(-190px,-12vw,-24px)}
 /* services */
 .dark{background:var(--blk);color:#eef1f5}
 .dark .mute{color:#a9b1bc}
@@ -166,53 +166,90 @@ footer{background:#000;color:#c9d0da;font-size:15px}
   <p class="lede">From quick repairs to full installations, ProFlow keeps the water moving and your property running smoothly. Homes, remodels, commercial work and tenant finish-outs in Bentonville, Rogers, Springdale, Fayetteville and the rest of NWA.</p>
   <div class="ctas"><a class="btn" href="#contact">Request a quote</a><a class="btn ghost" href="tel:+14798715200">Call 479-871-5200</a></div>
 </div>
-<svg class="scene" viewBox="0 0 1240 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a home and a storefront in the Ozark hills, joined by a water line running underground, with a ProFlow van parked between them">
+<svg class="scene" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a Northwest Arkansas street: a farmhouse and a storefront in the Ozark hills, joined by a water line running underground, with a ProFlow service van parked out front">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ff"/><stop offset="1" stop-color="#f4f8ff"/></linearGradient>
-    <linearGradient id="dirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2620"/><stop offset="1" stop-color="#15130f"/></linearGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd8ff"/><stop offset="1" stop-color="#6fa6f0"/></linearGradient>
-    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="10" fill="#ffffff" opacity=".05"/></pattern>
+    <linearGradient id="dirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3128"/><stop offset="1" stop-color="#1c1814"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6e8ff"/><stop offset=".55" stop-color="#8fbaf2"/><stop offset="1" stop-color="#5f93dd"/></linearGradient>
+    <linearGradient id="pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d9bff"/><stop offset=".45" stop-color="#0a64e6"/><stop offset="1" stop-color="#0646a8"/></linearGradient>
+    <linearGradient id="pipev" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4d9bff"/><stop offset=".45" stop-color="#0a64e6"/><stop offset="1" stop-color="#0646a8"/></linearGradient>
+    <linearGradient id="vanbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e9f0"/></linearGradient>
+    <radialGradient id="sun"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#fff7d6"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></radialGradient>
+    <g id="cloud"><rect x="0" y="14" width="120" height="26" rx="13"/><circle cx="40" cy="18" r="18"/><circle cx="72" cy="12" r="22"/></g>
+    <g id="wheel"><circle r="21" fill="#16181c"/><circle r="11" fill="#c9d0da"/><circle r="4" fill="#5b636e"/></g>
   </defs>
-  <circle cx="1040" cy="80" r="44" fill="#fff" opacity=".9"/>
-  <path d="M0 230 C140 150 260 175 380 140 S620 120 760 160 1000 110 1240 150 V320 H0Z" fill="#9fbbe0"/>
-  <path d="M0 270 C160 210 300 240 450 200 S720 205 860 225 1080 190 1240 215 V320 H0Z" fill="#7c9ccc"/>
-  <g id="trees" fill="#5d7fb3"></g>
-  <rect y="300" width="1240" height="20" fill="#cfd5dd"/>
-  <!-- house -->
+  <!-- sky details -->
+  <circle cx="1255" cy="118" r="70" fill="url(#sun)"/>
+  <circle cx="1255" cy="118" r="34" fill="#fff6cf"/>
+  <g fill="#fff" opacity=".85"><use href="#cloud" transform="translate(1010 70) scale(.9)"/><use href="#cloud" transform="translate(880 150) scale(.6)"/></g>
+  <!-- hills -->
+  <path d="M0 300 C180 268 330 282 520 262 S860 214 1040 222 1300 186 1440 196 V380 H0Z" fill="#a9c6ef"/>
+  <path d="M0 336 C200 318 380 330 560 300 S900 262 1080 270 1320 240 1440 250 V380 H0Z" fill="#86a9dc"/>
+  <g id="trees"></g>
+  <!-- street -->
+  <rect y="362" width="1440" height="18" fill="#d5dbe3"/>
+  <rect y="362" width="1440" height="3" fill="#eef1f5"/>
+  <!-- hydrant + lamp on the left, kept low -->
+  <g transform="translate(250 330)"><rect x="-9" y="6" width="18" height="26" rx="4" fill="#d93a2b"/><rect x="-13" y="12" width="26" height="6" rx="3" fill="#b52d20"/><path d="M-8 6a8 8 0 0 1 16 0z" fill="#b52d20"/><rect x="-11" y="30" width="22" height="4" rx="2" fill="#8c2318"/></g>
+  <g transform="translate(470 250)"><rect x="-2.5" y="0" width="5" height="114" fill="#2a2f37"/><path d="M-16 0h32l-6 -14h-20z" fill="#2a2f37"/><rect x="-10" y="0" width="20" height="5" fill="#fff3c4"/></g>
+  <!-- farmhouse -->
   <g>
-    <path d="M150 300V190h230v110z" fill="#ffffff"/><path d="M330 190h50v110h-50z" fill="#e3e8ef"/>
-    <path d="M130 196 265 112 400 196z" fill="#16181c"/><path d="M265 112 400 196h-28L265 128z" fill="#2c3037"/>
-    <rect x="180" y="215" width="54" height="44" rx="3" fill="url(#glass)"/><rect x="270" y="215" width="40" height="85" rx="2" fill="#16181c"/>
-    <rect x="341" y="222" width="28" height="30" rx="2" fill="url(#glass)"/>
-    <path d="M205 215v44M180 237h54" stroke="#fff" stroke-width="3"/>
+    <rect x="566" y="248" width="236" height="116" fill="#ffffff"/>
+    <g stroke="#e3e8ef" stroke-width="2"><path d="M590 260v104M614 260v104M638 260v104M662 260v104M686 260v104M710 260v104M734 260v104M758 260v104M782 260v104"/></g>
+    <path d="M740 248h62v116h-62z" fill="#000" opacity=".06"/>
+    <path d="M548 256 684 166 820 256z" fill="#1d2026"/>
+    <path d="M684 166 820 256h-22L684 180z" fill="#353a43"/>
+    <path d="M548 256h272" stroke="#111317" stroke-width="5"/>
+    <rect x="590" y="280" width="46" height="56" rx="2" fill="#16181c"/><rect x="594" y="284" width="38" height="48" fill="url(#glass)"/><path d="M613 284v48M594 308h38" stroke="#16181c" stroke-width="2.5"/>
+    <rect x="746" y="280" width="40" height="50" rx="2" fill="#16181c"/><rect x="750" y="284" width="32" height="42" fill="url(#glass)"/><path d="M766 284v42" stroke="#16181c" stroke-width="2.5"/>
+    <path d="M664 300h52v64h-52z" fill="#1d2026"/><circle cx="706" cy="334" r="2.5" fill="#c9a24a"/>
+    <path d="M652 292h76l-6 -10h-64z" fill="#1d2026"/>
+    <circle cx="684" cy="216" r="11" fill="#16181c"/><circle cx="684" cy="216" r="7.5" fill="url(#glass)"/>
+    <g fill="#5d7fb3"><ellipse cx="578" cy="362" rx="22" ry="12"/><ellipse cx="792" cy="362" rx="20" ry="11"/></g>
   </g>
   <!-- storefront -->
   <g>
-    <rect x="820" y="160" width="300" height="140" fill="#ffffff"/><rect x="1080" y="160" width="40" height="140" fill="#e3e8ef"/>
-    <rect x="812" y="150" width="316" height="16" fill="#16181c"/>
-    <rect x="840" y="182" width="220" height="30" rx="3" fill="#16181c"/>
-    <rect x="840" y="226" width="96" height="74" fill="url(#glass)"/><rect x="950" y="226" width="110" height="74" fill="url(#glass)"/>
-    <path d="M1005 226v74" stroke="#fff" stroke-width="3"/>
-    <rect x="862" y="193" width="176" height="8" rx="4" fill="#4d9bff"/>
+    <rect x="1120" y="232" width="290" height="132" fill="#ffffff"/>
+    <rect x="1372" y="232" width="38" height="132" fill="#000" opacity=".06"/>
+    <rect x="1112" y="222" width="306" height="14" rx="2" fill="#1d2026"/>
+    <rect x="1140" y="248" width="210" height="26" rx="3" fill="#1d2026"/>
+    <rect x="1158" y="258" width="174" height="6" rx="3" fill="#4d9bff"/>
+    <path d="M1134 282h228l-10 18h-208z" fill="#0a64e6"/>
+    <g fill="#ffffff" opacity=".9"><path d="M1160 282h20l-4 18h-20zM1200 282h20l-4 18h-20zM1240 282h20l-4 18h-20zM1280 282h20l-4 18h-20zM1320 282h20l-4 18h-20z"/></g>
+    <rect x="1144" y="302" width="96" height="62" fill="url(#glass)"/><rect x="1254" y="302" width="96" height="62" fill="url(#glass)"/>
+    <path d="M1144 302h96v62h-96zM1254 302h96v62h-96zM1192 302v62M1302 302v62" fill="none" stroke="#1d2026" stroke-width="3"/>
+    <rect x="1360" y="300" width="30" height="64" fill="#1d2026"/>
   </g>
-  <!-- van -->
-  <g transform="translate(470 222)">
-    <ellipse cx="150" cy="80" rx="150" ry="8" fill="#000" opacity=".15"/>
-    <path d="M10 70V18Q10 6 22 6h180q14 0 24 10l42 34q12 8 12 20v4H10z" fill="#ffffff" stroke="#16181c" stroke-width="3"/>
-    <path d="M206 14l40 34h-46V14z" fill="url(#glass)"/>
-    <rect x="10" y="46" width="270" height="10" fill="#0a64e6"/>
-    <text x="26" y="36" font-family="Montserrat,sans-serif" font-weight="800" font-size="22" fill="#16181c">PROFLOW</text>
-    <circle cx="62" cy="74" r="17" fill="#16181c"/><circle cx="62" cy="74" r="7" fill="#9aa3ae"/>
-    <circle cx="222" cy="74" r="17" fill="#16181c"/><circle cx="222" cy="74" r="7" fill="#9aa3ae"/>
+  <!-- service van -->
+  <g transform="translate(818 262) scale(.9)">
+    <ellipse cx="150" cy="122" rx="168" ry="7" fill="#0e1013" opacity=".16"/>
+    <path d="M300 112V18q0-14-14-14H92q-10 0-16 7L42 52q-4 4-10 5L14 60Q4 62 4 74v26q0 12 12 12z" fill="url(#vanbody)" stroke="#1d2026" stroke-width="2.5"/>
+    <path d="M86 14h-2q-6 0-10 5L48 52h40z" fill="url(#glass)" stroke="#1d2026" stroke-width="2"/>
+    <rect x="96" y="14" width="44" height="38" rx="4" fill="url(#glass)" stroke="#1d2026" stroke-width="2"/>
+    <path d="M150 10v100M226 10v100" stroke="#c9d0da" stroke-width="1.5"/>
+    <path d="M4 90h296v8H4z" fill="#0a64e6"/>
+    <path d="M150 90h150v8H150z" fill="#0646a8" opacity=".35"/>
+    <image href="mark.png" x="160" y="24" width="30" height="30"/>
+    <text x="196" y="45" font-family="Montserrat,sans-serif" font-weight="800" font-size="19" fill="#16181c">PROFLOW</text>
+    <text x="197" y="58" font-family="Montserrat,sans-serif" font-weight="600" font-size="7" letter-spacing="1.6" fill="#16181c">PLUMBING &amp; SUPPLY</text>
+    <text x="160" y="80" font-family="Inter,sans-serif" font-weight="600" font-size="11" fill="#0a64e6">479-871-5200</text>
+    <rect x="4" y="70" width="12" height="9" rx="3" fill="#fff3c4" stroke="#1d2026" stroke-width="1.5"/>
+    <rect x="294" y="24" width="6" height="22" rx="2" fill="#d93a2b"/>
+    <path d="M44 50l-8 -6v10z" fill="#1d2026"/>
+    <rect x="120" y="58" width="12" height="3" rx="1.5" fill="#8a929d"/>
+    <path d="M30 112a30 30 0 0 1 60 0M210 112a30 30 0 0 1 60 0" fill="#e4e9f0" stroke="#1d2026" stroke-width="2.5"/>
+    <use href="#wheel" x="60" y="112"/><use href="#wheel" x="240" y="112"/>
   </g>
   <!-- underground cutaway -->
-  <rect y="320" width="1240" height="110" fill="url(#dirt)"/><rect y="320" width="1240" height="110" fill="url(#hatch)"/>
-  <rect y="318" width="1240" height="4" fill="#4a4338"/>
-  <path d="M60 376H1180" stroke="#2f3640" stroke-width="22" stroke-linecap="round"/>
-  <path d="M60 376H1180" stroke="#0a64e6" stroke-width="14" stroke-linecap="round"/>
-  <path class="flow" d="M60 376H1180" stroke="#9cc6ff" stroke-width="4" stroke-dasharray="26 34" stroke-linecap="round"/>
-  <path d="M300 300V376M960 300V376" stroke="#2f3640" stroke-width="16"/><path d="M300 300V376M960 300V376" stroke="#0a64e6" stroke-width="9"/>
-  <g fill="#16181c"><rect x="288" y="338" width="24" height="14" rx="3"/><rect x="948" y="338" width="24" height="14" rx="3"/><rect x="600" y="364" width="18" height="24" rx="3"/></g>
+  <rect y="380" width="1440" height="100" fill="url(#dirt)"/>
+  <rect y="378" width="1440" height="4" fill="#5a4c3e"/>
+  <g id="stones" fill="#ffffff" opacity=".06"></g>
+  <rect x="0" y="430" width="1440" height="18" fill="url(#pipe)"/>
+  <path class="flow" d="M0 436H1440" stroke="#bfdcff" stroke-width="3" stroke-dasharray="22 38" stroke-linecap="round" opacity=".9"/>
+  <g fill="#1d2026"><rect x="320" y="426" width="14" height="26" rx="3"/><rect x="1000" y="426" width="14" height="26" rx="3"/></g>
+  <rect x="698" y="364" width="12" height="70" fill="url(#pipev)"/>
+  <rect x="1258" y="364" width="12" height="70" fill="url(#pipev)"/>
+  <g fill="#1d2026"><rect x="692" y="424" width="24" height="12" rx="3"/><rect x="1252" y="424" width="24" height="12" rx="3"/><rect x="694" y="396" width="20" height="8" rx="2"/><rect x="1254" y="396" width="20" height="8" rx="2"/></g>
+  <circle cx="704" cy="388" r="6" fill="#d93a2b"/><rect x="702" y="378" width="4" height="8" fill="#d93a2b"/>
 </svg>
 </section>
 <section class="trust"><div class="wrap">
@@ -376,8 +413,11 @@ wire('apply','a-ok','a-err','a-name','a-phone','Preview only: nothing was sent. 
 document.getElementById('jobs').addEventListener('click',e=>{const a=e.target.closest('[data-role]');if(a){const s=document.getElementById('a-role');[...s.options].forEach(o=>{if(o.text===a.dataset.role)s.value=o.text})}});
 
 let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
-const tr=[];for(let k=0;k<46;k++){const x=r()*1240,base=200+ (x>420&&x<800?25:10)+r()*60,h=18+r()*26;tr.push(`<path d="M${x.toFixed(0)} ${(base-h).toFixed(0)} l${(h*.38).toFixed(0)} ${h.toFixed(0)} h-${(h*.76).toFixed(0)}z"/>`)}
+const hp=[[0,336],[560,300],[1080,270],[1440,250]],hy=x=>{for(let k=1;k<hp.length;k++)if(x<=hp[k][0]){const[a,b]=hp[k-1],[c,d]=hp[k];return b+(d-b)*(x-a)/(c-a)}return 250};
+const tr=[];for(let k=0;k<40;k++){const x=r()*1440,h=(x<520?16:22)+r()*24,y=hy(x)+4+r()*10,c=r()<.5?'#6f93cc':'#5d7fb3';tr.push(`<rect x="${(x-1.5).toFixed(1)}" y="${(y-h*.45).toFixed(1)}" width="3" height="${(h*.45).toFixed(1)}" fill="#4a6596"/><circle cx="${x.toFixed(1)}" cy="${(y-h*.6).toFixed(1)}" r="${(h*.38).toFixed(1)}" fill="${c}"/>`)}
 document.getElementById('trees').innerHTML=tr.join('');
+const st=[];for(let k=0;k<70;k++)st.push(`<ellipse cx="${(r()*1440).toFixed(0)}" cy="${(388+r()*88).toFixed(0)}" rx="${(2+r()*5).toFixed(1)}" ry="${(1.5+r()*3).toFixed(1)}"/>`);
+document.getElementById('stones').innerHTML=st.join('');
 }
 </script>
 </body>
