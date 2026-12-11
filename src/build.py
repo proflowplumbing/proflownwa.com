@@ -283,7 +283,7 @@ areas = f'''<section class="band areas"><div class="wrap agrid">
   </div>
   <div class="corr">
     {part('shield.html')}
-    <ol class="line" id="line"></ol>
+    <div class="rail"><div class="pipe"></div><i class="drop" id="drop" aria-hidden="true"></i><ol class="line" id="line"></ol></div>
   </div>
 </div></section>
 '''
