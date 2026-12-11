@@ -4,274 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ProFlow Plumbing &amp; Supply | Plumber in Northwest Arkansas</title>
-<meta name="claude:search" content="A preview of a complete small-business website for a local plumbing company: home, services, service areas, about, careers, FAQ and a quote request form. Bold black and white with water-blue accents and an illustrated neighbourhood scene with pipes running under a house and a storefront. Similar to a contractor or trades landing page.">
 <meta name="description" content="ProFlow Plumbing &amp; Supply: residential, remodel, commercial and tenant finish-out plumbing in Northwest Arkansas. Bentonville, Rogers, Springdale, Fayetteville and nearby. Call 479-871-5200.">
-<link rel="icon" href="favicon.png">
 <link rel="canonical" href="https://proflownwa.com/">
+<link rel="icon" href="/favicon.png">
+<meta property="og:title" content="ProFlow Plumbing &amp; Supply | Plumber in Northwest Arkansas"><meta property="og:description" content="ProFlow Plumbing &amp; Supply: residential, remodel, commercial and tenant finish-out plumbing in Northwest Arkansas. Bentonville, Rogers, Springdale, Fayetteville and nearby. Call 479-871-5200."><meta property="og:image" content="https://proflownwa.com/logo.png"><meta property="og:url" content="https://proflownwa.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Plumber","name":"ProFlow Plumbing & Supply","url":"https://proflownwa.com","telephone":"+1-479-871-5200","areaServed":"Northwest Arkansas","sameAs":["https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/"]}</script>
-<style>
-/* VOICE  occasion: a local trades website, confident and plain-spoken
-   IDEA   the side of a fresh work van: black and white livery, the PF mark, one water-blue stripe
-   PICTURE an Ozark-hills street in cutaway: a home and a storefront joined by a blue water line underground, the van parked between
-   COLOUR white ground, near-black bands, water blue #0a64e6 as the single working colour
-   TYPE   Montserrat 800 (matches the logo lettering) + Inter
-   LAYOUT laptop: header, title across the top with facts beside it, scene full width beneath; phone: title, scene, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1015);--ink:light-dark(#101214,#eef1f5);--mute:light-dark(#4b525c,#a9b1bc);--line:light-dark(#dfe3e8,#262c35);--soft:light-dark(#f1f5fb,#151a22);--blue:light-dark(#0a64e6,#4d9bff);--blk:#0e1013;--tbd:light-dark(#fff2b8,#4a3d06)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
-h3{font-size:20px;font-weight:700}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.tbd{background:var(--tbd);border-bottom:2px dotted #b08a00;padding:0 3px;border-radius:2px}
-.note{background:var(--tbd);color:var(--ink);font-size:14px;text-align:center;padding:8px 16px}
-/* header */
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;gap:20px;padding-block:10px;padding-inline:max(5vw,16px,calc((100% - 1240px) / 2))}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{height:38px;width:auto}
-.brand b{font:800 20px/1 Montserrat,sans-serif;letter-spacing:.01em}
-.brand small{display:block;font:600 9.5px/1.4 Montserrat,sans-serif;letter-spacing:.28em}
-nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto;font-weight:500;font-size:15px}
-nav a{text-decoration:none;padding:6px 0}
-nav a:hover{color:var(--blue)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font:700 15px/1 Montserrat,sans-serif;text-decoration:none;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;white-space:nowrap}
-.btn:hover{filter:brightness(1.1)}
-.phone{font:700 16px/1 Montserrat,sans-serif;text-decoration:none;white-space:nowrap}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand img,:root:not([data-theme=light]) .lockup:not(.foot) img{filter:invert(1)}}
-:root[data-theme=dark] .brand img,:root[data-theme=dark] .lockup:not(.foot) img{filter:invert(1)}
-/* hero */
-.hero{background:linear-gradient(180deg,#b9d6ff 0%,#dbe9ff 55%,#eef5ff 100%);color:#0e1013;padding-top:clamp(32px,5vw,64px)}
-.htext{padding-inline:max(5vw,16px);box-sizing:content-box;position:relative;z-index:1}
-.hero h1{font-size:clamp(38px,5vw,62px);max-width:12.5em}
-.hero p.lede{font-size:clamp(17px,1.5vw,19px);color:#2b3644;margin-top:16px;max-width:34em}
-.hero .btn.ghost{color:#0e1013;border-color:#0e1013;background:rgba(255,255,255,.55)}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.trust{border-bottom:1px solid var(--line);padding:22px max(5vw,16px)}
-.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px}
-.facts li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
-.facts svg{flex:none;margin-top:3px}
-.scene{display:block;position:relative;width:100%;aspect-ratio:1440/480;height:auto;min-height:220px;max-height:620px;margin-top:clamp(-190px,-12vw,-24px)}
-/* services */
-.dark{background:var(--blk);color:#eef1f5}
-.dark .mute{color:#a9b1bc}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:36px}
-.mute{color:var(--mute)}
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#2a2f37;border:2px solid #2a2f37}
-.svc article{background:var(--blk);padding:28px 24px;display:flex;flex-direction:column;gap:12px}
-.svc ul{margin:0;padding-left:18px;color:#c9d0da;font-size:15px}
-.svc li{margin:3px 0}
-.ico{width:48px;height:48px}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
-.step{border-top:4px solid var(--blue);padding-top:18px}
-.step p{color:var(--mute);margin-top:8px}
-/* areas */
-.areas{background:var(--soft)}
-/* areas */
-.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 56px;align-items:start}
-.acopy p{margin-top:14px}
-.zip{display:block;margin-top:28px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px}
-.zip label{font:700 18px/1.3 Montserrat,sans-serif}
-.ziprow{display:flex;gap:10px;margin-top:12px}
-.ziprow input{flex:1 1 auto;max-width:240px}
-.zipres{margin-top:12px;font-weight:500;min-height:1.6em}
-.zipres.yes{color:light-dark(#0b7a3b,#5fd68f)}.zipres.no{color:var(--mute)}
-.corr{position:relative}
-.shield{display:flex;align-items:center;gap:10px;font:700 15px Montserrat,sans-serif;color:var(--mute);margin-bottom:10px}
-.line{list-style:none;margin:0;padding:0 0 0 40px;position:relative}
-.line::before{content:"";position:absolute;left:15px;top:14px;bottom:18px;width:8px;border-radius:4px;background:var(--blue)}
-.line>li{position:relative;padding:9px 0}
-.line>li::before{content:"";position:absolute;left:-33px;top:13px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:4px solid var(--blue);transition:transform .2s}
-.line>li.major::before{width:20px;height:20px;left:-36px;top:10px;border-width:5px}
-.line b{font:700 18px/1.3 Montserrat,sans-serif}
-.line li.major b{font-size:21px}
-.line .br{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.line .br span{font-size:14px;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:3px 11px}
-.line li.hit::before{background:var(--blue);transform:scale(1.25)}
-.line li.hit>b,.line .br span.hit{color:var(--blue)}
-.line .br span.hit{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg));font-weight:600}
-@media(prefers-reduced-motion:reduce){.line>li::before{transition:none}}
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.about p+p{margin-top:14px}
-.lockup{display:grid;justify-items:center;justify-self:center;text-align:center;gap:6px}
-.lockup img{width:clamp(110px,14vw,170px);height:auto}
-.lockup b{font:800 clamp(40px,5.4vw,64px)/1 Montserrat,sans-serif;letter-spacing:.01em;margin-top:10px}
-.lockup small{font:600 clamp(12px,1.4vw,17px)/1.3 Montserrat,sans-serif;letter-spacing:.3em;padding-left:.3em}
-.lockup.foot{justify-items:start;justify-self:start;text-align:left}
-.lockup.foot img{width:56px;filter:invert(1)}.lockup.foot b{font-size:30px;color:#fff;margin-top:6px}.lockup.foot small{font-size:10.5px;color:#fff;padding-left:0}
-.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
-.vals b{display:block;font:700 17px/1.3 Montserrat,sans-serif}
-.vals span{color:var(--mute);font-size:15px}
-/* reviews */
-.rev{background:var(--blue);color:#fff}
-.revin{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-.revin>div{flex:1 1 420px}
-.rev .btn{background:#fff;color:#0a3f94;border-color:#fff}
-.rev p{max-width:38em;margin-top:8px;opacity:.92}
-/* quotes */
-.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.quotes figure{margin:0;background:var(--soft);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:18px}
-.quotes blockquote{margin:0;font:600 clamp(18px,1.7vw,21px)/1.45 Montserrat,sans-serif;letter-spacing:-.01em}
-.quotes figcaption{margin-top:auto;display:flex;flex-direction:column;font-size:15px}
-.quotes figcaption span{color:var(--mute)}
-@media(max-width:760px){.quotes{grid-template-columns:minmax(0,1fr)}}
-/* careers */
-.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
-.job{border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:8px}
-.job p{color:var(--mute);font-size:15px}
-.job .btn{margin-top:auto;align-self:flex-start}
-.perks{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;color:var(--mute);font-size:15px}
-.perks span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:8px;vertical-align:1px}
-/* faq */
-.faq{max-width:860px}
-details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{cursor:pointer;font:700 18px/1.35 Montserrat,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
-summary::after{content:"+";font-size:26px;color:var(--blue);flex:none}
-details[open] summary::after{content:"\2013"}
-details p{color:var(--mute);margin-top:8px;max-width:62ch}
-/* contact */
-.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
-.big{font:800 clamp(30px,4vw,44px)/1.1 Montserrat,sans-serif;color:#fff;text-decoration:none;white-space:nowrap;display:inline-block;margin-top:18px}
-.cinfo{display:grid;gap:16px;margin-top:24px}
-.cinfo b{display:block;font:600 14px/1.4 Inter,sans-serif;color:#a9b1bc}
-form.apply{border:1px solid var(--line);margin-top:32px;max-width:860px}
-form{background:var(--bg);color:var(--ink);border-radius:10px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-form h3,form .full{grid-column:1/-1}
-label{display:grid;gap:6px;font-weight:600;font-size:14px}
-input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-height:46px}
-textarea{min-height:110px;resize:vertical}
-.ok{grid-column:1/-1;background:var(--soft);border-left:4px solid var(--blue);padding:12px 14px;font-size:15px;display:none}
-.ok.on{display:block}
-.err{grid-column:1/-1;color:#c62828;font-size:14px;display:none}
-.err.on{display:block}
-footer{background:#000;color:#c9d0da;font-size:15px}
-.ft{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:32px}
-.ft h4{margin:0 0 10px;font:700 15px Montserrat,sans-serif;color:#fff}
-.ft ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-.ft a{text-decoration:none}.ft a:hover{color:#fff}
-.legal{border-top:1px solid #23272e;margin-top:32px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px;color:#8b94a1}
-@media(max-width:980px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.ft{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){nav{display:none}.hd .phone{margin-left:auto}}
-@media(max-width:440px){.hd .phone{display:none}.hd .btn{margin-left:auto}}
-@media(max-width:760px){.head,.agrid,.about,.cgrid{grid-template-columns:minmax(0,1fr)}.steps,.jobs{grid-template-columns:minmax(0,1fr)}.lockup{max-width:220px}}
-@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.svc,.vals,form{grid-template-columns:minmax(0,1fr)}.brand small{display:none}.hd .btn{padding:0 14px}.ft{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none!important}}
-@keyframes flow{to{stroke-dashoffset:-60}}
-.flow{animation:flow 2.4s linear infinite}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Plumber", "name": "ProFlow Plumbing & Supply", "url": "https://proflownwa.com", "logo": "https://proflownwa.com/logo.png", "telephone": "+1-479-871-5200", "email": "info@proflownwa.com", "areaServed": [{"@type": "AdministrativeArea", "name": "Benton County, Arkansas"}, {"@type": "AdministrativeArea", "name": "Washington County, Arkansas"}], "foundingDate": "2023-10-26", "sameAs": ["https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/"]}</script>
 </head>
 <body>
 <header><div class="hd">
-  <a class="brand" href="#top" aria-label="ProFlow Plumbing &amp; Supply home"><img src="mark.png" alt="" width="38" height="38"><span><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></span></a>
-  <nav aria-label="Main"><a href="#services">Services</a><a href="#areas">Service areas</a><a href="#about">About</a><a href="#careers">Careers</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <a class="brand" href="/" aria-label="ProFlow Plumbing &amp; Supply home"><img src="/mark.png" alt="" width="38" height="38"><span><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></span></a>
+  <nav aria-label="Main"><a href="/residential/">Residential</a><a href="/commercial/">Commercial</a><a href="/service-areas/">Service areas</a><a href="/about/">About</a><a href="/careers/">Careers</a></nav>
   <a class="phone" href="tel:+14798715200">479-871-5200</a>
-  <a class="btn" href="#contact">Schedule service</a>
-</div></header>
-
-<main id="top">
-<section class="hero"><div class="wrap htext">
-  <h1>Reliable plumbing, done right, across Northwest Arkansas.</h1>
-  <p class="lede">From quick repairs to full installations, ProFlow keeps the water moving and your property running smoothly. Homes, remodels, commercial work and tenant finish-outs in Bentonville, Rogers, Springdale, Fayetteville and the rest of NWA.</p>
-  <div class="ctas"><a class="btn" href="#contact">Request a quote</a><a class="btn ghost" href="tel:+14798715200">Call 479-871-5200</a></div>
+  <a class="btn" href="/request-a-quote/">Request a quote</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 </div>
-<svg class="scene" viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a Northwest Arkansas street: a farmhouse and a storefront in the Ozark hills, joined by a water line running underground, with a ProFlow service van parked out front">
-  <defs>
-    <linearGradient id="dirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3128"/><stop offset="1" stop-color="#1c1814"/></linearGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6e8ff"/><stop offset=".55" stop-color="#8fbaf2"/><stop offset="1" stop-color="#5f93dd"/></linearGradient>
-    <linearGradient id="pipe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d9bff"/><stop offset=".45" stop-color="#0a64e6"/><stop offset="1" stop-color="#0646a8"/></linearGradient>
-    <linearGradient id="pipev" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4d9bff"/><stop offset=".45" stop-color="#0a64e6"/><stop offset="1" stop-color="#0646a8"/></linearGradient>
-    <linearGradient id="vanbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4e9f0"/></linearGradient>
-    <radialGradient id="sun"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#fff7d6"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></radialGradient>
-    <g id="cloud"><rect x="0" y="14" width="120" height="26" rx="13"/><circle cx="40" cy="18" r="18"/><circle cx="72" cy="12" r="22"/></g>
-    <g id="wheel"><circle r="21" fill="#16181c"/><circle r="11" fill="#c9d0da"/><circle r="4" fill="#5b636e"/></g>
-  </defs>
-  <!-- sky details -->
-  <circle cx="1255" cy="118" r="70" fill="url(#sun)"/>
-  <circle cx="1255" cy="118" r="34" fill="#fff6cf"/>
-  <g fill="#fff" opacity=".85"><use href="#cloud" transform="translate(1010 70) scale(.9)"/><use href="#cloud" transform="translate(880 150) scale(.6)"/></g>
-  <!-- hills -->
-  <path d="M0 300 C180 268 330 282 520 262 S860 214 1040 222 1300 186 1440 196 V380 H0Z" fill="#a9c6ef"/>
-  <path d="M0 336 C200 318 380 330 560 300 S900 262 1080 270 1320 240 1440 250 V380 H0Z" fill="#86a9dc"/>
-  <g id="trees"></g>
-  <!-- street -->
-  <rect y="362" width="1440" height="18" fill="#d5dbe3"/>
-  <rect y="362" width="1440" height="3" fill="#eef1f5"/>
-  <!-- hydrant + lamp on the left, kept low -->
-  <g transform="translate(250 330)"><rect x="-9" y="6" width="18" height="26" rx="4" fill="#d93a2b"/><rect x="-13" y="12" width="26" height="6" rx="3" fill="#b52d20"/><path d="M-8 6a8 8 0 0 1 16 0z" fill="#b52d20"/><rect x="-11" y="30" width="22" height="4" rx="2" fill="#8c2318"/></g>
-  <g transform="translate(470 250)"><rect x="-2.5" y="0" width="5" height="114" fill="#2a2f37"/><path d="M-16 0h32l-6 -14h-20z" fill="#2a2f37"/><rect x="-10" y="0" width="20" height="5" fill="#fff3c4"/></g>
-  <!-- farmhouse -->
-  <g>
-    <rect x="566" y="248" width="236" height="116" fill="#ffffff"/>
-    <g stroke="#e3e8ef" stroke-width="2"><path d="M590 260v104M614 260v104M638 260v104M662 260v104M686 260v104M710 260v104M734 260v104M758 260v104M782 260v104"/></g>
-    <path d="M740 248h62v116h-62z" fill="#000" opacity=".06"/>
-    <path d="M548 256 684 166 820 256z" fill="#1d2026"/>
-    <path d="M684 166 820 256h-22L684 180z" fill="#353a43"/>
-    <path d="M548 256h272" stroke="#111317" stroke-width="5"/>
-    <rect x="590" y="280" width="46" height="56" rx="2" fill="#16181c"/><rect x="594" y="284" width="38" height="48" fill="url(#glass)"/><path d="M613 284v48M594 308h38" stroke="#16181c" stroke-width="2.5"/>
-    <rect x="746" y="280" width="40" height="50" rx="2" fill="#16181c"/><rect x="750" y="284" width="32" height="42" fill="url(#glass)"/><path d="M766 284v42" stroke="#16181c" stroke-width="2.5"/>
-    <path d="M664 300h52v64h-52z" fill="#1d2026"/><circle cx="706" cy="334" r="2.5" fill="#c9a24a"/>
-    <path d="M652 292h76l-6 -10h-64z" fill="#1d2026"/>
-    <circle cx="684" cy="216" r="11" fill="#16181c"/><circle cx="684" cy="216" r="7.5" fill="url(#glass)"/>
-    <g fill="#5d7fb3"><ellipse cx="578" cy="362" rx="22" ry="12"/><ellipse cx="792" cy="362" rx="20" ry="11"/></g>
-  </g>
-  <!-- storefront -->
-  <g>
-    <rect x="1120" y="232" width="290" height="132" fill="#ffffff"/>
-    <rect x="1372" y="232" width="38" height="132" fill="#000" opacity=".06"/>
-    <rect x="1112" y="222" width="306" height="14" rx="2" fill="#1d2026"/>
-    <rect x="1140" y="248" width="210" height="26" rx="3" fill="#1d2026"/>
-    <rect x="1158" y="258" width="174" height="6" rx="3" fill="#4d9bff"/>
-    <path d="M1134 282h228l-10 18h-208z" fill="#0a64e6"/>
-    <g fill="#ffffff" opacity=".9"><path d="M1160 282h20l-4 18h-20zM1200 282h20l-4 18h-20zM1240 282h20l-4 18h-20zM1280 282h20l-4 18h-20zM1320 282h20l-4 18h-20z"/></g>
-    <rect x="1144" y="302" width="96" height="62" fill="url(#glass)"/><rect x="1254" y="302" width="96" height="62" fill="url(#glass)"/>
-    <path d="M1144 302h96v62h-96zM1254 302h96v62h-96zM1192 302v62M1302 302v62" fill="none" stroke="#1d2026" stroke-width="3"/>
-    <rect x="1360" y="300" width="30" height="64" fill="#1d2026"/>
-  </g>
-  <!-- service van -->
-  <g transform="translate(818 262) scale(.9)">
-    <ellipse cx="150" cy="122" rx="168" ry="7" fill="#0e1013" opacity=".16"/>
-    <path d="M300 112V18q0-14-14-14H92q-10 0-16 7L42 52q-4 4-10 5L14 60Q4 62 4 74v26q0 12 12 12z" fill="url(#vanbody)" stroke="#1d2026" stroke-width="2.5"/>
-    <path d="M86 14h-2q-6 0-10 5L48 52h40z" fill="url(#glass)" stroke="#1d2026" stroke-width="2"/>
-    <rect x="96" y="14" width="44" height="38" rx="4" fill="url(#glass)" stroke="#1d2026" stroke-width="2"/>
-    <path d="M150 10v80" stroke="#c9d0da" stroke-width="1.5"/>
-    <path d="M4 90h296v8H4z" fill="#0a64e6"/>
-    <path d="M150 90h150v8H150z" fill="#0646a8" opacity=".35"/>
-    <image href="mark.png" x="160" y="24" width="30" height="30"/>
-    <text x="194" y="44" font-family="Montserrat,sans-serif" font-weight="800" font-size="16.5" fill="#16181c">PROFLOW</text>
-    <text x="195" y="56" font-family="Montserrat,sans-serif" font-weight="600" font-size="6.4" letter-spacing="1.3" fill="#16181c">PLUMBING &amp; SUPPLY</text>
-    <text x="160" y="80" font-family="Inter,sans-serif" font-weight="600" font-size="11" fill="#0a64e6">479-871-5200</text>
-    <rect x="4" y="70" width="12" height="9" rx="3" fill="#fff3c4" stroke="#1d2026" stroke-width="1.5"/>
-    <rect x="296" y="22" width="4" height="18" rx="1.5" fill="#d93a2b"/>
-    <path d="M44 50l-8 -6v10z" fill="#1d2026"/>
-    <rect x="120" y="58" width="12" height="3" rx="1.5" fill="#8a929d"/>
-    <path d="M30 112a30 30 0 0 1 60 0M210 112a30 30 0 0 1 60 0" fill="#e4e9f0" stroke="#1d2026" stroke-width="2.5"/>
-    <use href="#wheel" x="60" y="112"/><use href="#wheel" x="240" y="112"/>
-  </g>
-  <!-- underground cutaway -->
-  <rect y="380" width="1440" height="100" fill="url(#dirt)"/>
-  <rect y="378" width="1440" height="4" fill="#5a4c3e"/>
-  <g id="stones" fill="#ffffff" opacity=".06"></g>
-  <rect x="0" y="430" width="1440" height="18" fill="url(#pipe)"/>
-  <path class="flow" d="M0 436H1440" stroke="#bfdcff" stroke-width="3" stroke-dasharray="22 38" stroke-linecap="round" opacity=".9"/>
-  <g fill="#1d2026"><rect x="320" y="426" width="14" height="26" rx="3"/><rect x="1000" y="426" width="14" height="26" rx="3"/></g>
-  <rect x="698" y="364" width="12" height="70" fill="url(#pipev)"/>
-  <rect x="1258" y="364" width="12" height="70" fill="url(#pipev)"/>
-  <g fill="#1d2026"><rect x="692" y="424" width="24" height="12" rx="3"/><rect x="1252" y="424" width="24" height="12" rx="3"/><rect x="694" y="396" width="20" height="8" rx="2"/><rect x="1254" y="396" width="20" height="8" rx="2"/></g>
-  <circle cx="704" cy="388" r="6" fill="#d93a2b"/><rect x="702" y="378" width="4" height="8" fill="#d93a2b"/>
-</svg>
-</section>
+<nav class="mnav" id="mnav" aria-label="Mobile"><a href="/residential/">Residential</a><a href="/commercial/">Commercial</a><a href="/service-areas/">Service areas</a><a href="/about/">About</a><a href="/careers/">Careers</a><a href="/request-a-quote/">Request a quote</a><a class="phone" href="tel:+14798715200">Call 479-871-5200</a></nav>
+</header>
+<main>
+<section class="hero"><div class="wrap hgrid">
+  <div>
+    <h1>Reliable plumbing, done right, across Northwest Arkansas.</h1>
+    <p class="lede">From quick repairs to full installations, ProFlow keeps the water moving and your property running smoothly. Homes, remodels and commercial spaces in Bentonville, Rogers, Springdale, Fayetteville and the rest of NWA.</p>
+    <div class="ctas"><a class="btn" href="/request-a-quote/">Request a quote</a><a class="btn ghost" href="tel:+14798715200">Call 479-871-5200</a></div>
+    <div class="tline"><span>Licensed master plumber</span><span>Springdale based</span><span>Booked in a couple of days</span></div>
+  </div>
+  <div class="photo "><span class="tbd">Photo: Austin with the ProFlow truck</span></div>
+</div></section>
 <section class="trust"><div class="wrap">
   <ul class="facts">
     <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="var(--blue)"/><path d="m8 12 3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none"/></svg>Licensed and insured in Arkansas</li>
@@ -281,187 +42,142 @@ footer{background:#000;color:#c9d0da;font-size:15px}
   </ul>
 </div></section>
 
-<section class="band dark" id="services"><div class="wrap">
-  <div class="head"><h2>Plumbing services for homes, remodels and businesses</h2><p class="mute">From a dripping faucet to the rough-in for a new restaurant, one crew handles it. Tell us about the job and we'll give you a straight quote before any work starts.</p></div>
-  <div class="svc" id="svc"></div>
+<section class="band dark"><div class="wrap">
+  <div class="head"><h2>Plumbing for homes and businesses</h2><p class="mute">From a dripping faucet to the rough-in for a new restaurant, one crew handles it. Tell us about the job and we'll give you a straight quote before any work starts.</p></div>
+  <div class="svc2">
+    <a href="/residential/">
+      <h3>Residential</h3><p class="mute">Repairs, service and remodels for homes across NWA.</p>
+      <div class="cols"><div><h4>Repairs and service</h4><ul><li>Leaks, clogs and slow drains</li><li>Water heaters</li><li>Faucets, toilets and fixtures</li></ul></div>
+      <div><h4>Remodels</h4><ul><li>Kitchen and bath rough-in</li><li>Shower and tub installs</li><li>Fixture moves and upgrades</li></ul></div></div>
+      <span class="more">Residential plumbing</span>
+    </a>
+    <a href="/commercial/">
+      <h3>Commercial</h3><p class="mute">Service, installs and build-outs for businesses and new spaces.</p>
+      <div class="cols"><div><h4>Commercial service</h4><ul><li>Restrooms and break rooms</li><li>Commercial water heaters</li><li>Backflow and gas lines</li></ul></div>
+      <div><h4>Tenant finish-out</h4><ul><li>Shell-space build-outs</li><li>Restaurant and salon layouts</li><li>Works to GC schedules</li></ul></div></div>
+      <span class="more">Commercial plumbing</span>
+    </a>
+  </div>
 </div></section>
+
+<section class="band howto"><div class="wrap">
+  <h2 style="max-width:16em">Getting a plumber shouldn't take a week</h2>
+  <div class="steps n" style="margin-top:32px"><div class="step"><div class="num">1</div><h3>Call or request online</h3><p>Phone 479-871-5200 or send the quote form. Tell us what's going on and where.</p></div><div class="step"><div class="num">2</div><h3>Get on the schedule fast</h3><p>Most regular service calls are booked within a couple of days, at a time that works for you.</p></div><div class="step"><div class="num">3</div><h3>Know the price, then we start</h3><p>You get a clear, competitive quote up front. We fix it, test it and clean up before we leave.</p></div></div>
+</div>
+<svg class="street" viewBox="0 340 1280 356" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Line drawing of a Northwest Arkansas street: a house and a storefront joined by a blue water main, with the ProFlow truck parked between them"><circle cx="1120" cy="150" r="48" fill="#ffe3a1" transform="translate(4 3)"/><circle cx="1120" cy="150" r="48" class="ln"/>
+<g class="drift"><path d="M820 132h112a20 20 0 0 0-22-26 28 28 0 0 0-50-10 22 22 0 0 0-36 12 14 14 0 0 0-4 24z" class="ln"/></g>
+<path d="M-10 446C200 416 420 424 640 398C860 370 1040 348 1290 362V586H-10Z" fill="#ffffff"/><path d="M-10 446C200 416 420 424 640 398C860 370 1040 348 1290 362V586H-10Z" fill="#e9f1fc" transform="translate(4 3)"/><path d="M-10 446C200 416 420 424 640 398C860 370 1040 348 1290 362V586H-10Z" class="ln"/>
+<path d="M-10 500C220 478 440 498 700 468C920 442 1100 456 1290 436V586H-10Z" fill="#ffffff"/><path d="M-10 500C220 478 440 498 700 468C920 442 1100 456 1290 436V586H-10Z" fill="#d3e4fa" transform="translate(4 3)"/><path d="M-10 500C220 478 440 498 700 468C920 442 1100 456 1290 436V586H-10Z" class="ln"/>
+<path d="M58 496V478" class="ln"/><circle cx="58" cy="456" r="22" fill="#ffffff"/><circle cx="58" cy="456" r="22" fill="#bcd5f5" transform="translate(4 3)"/><circle cx="58" cy="456" r="22" class="ln"/>
+<path d="M792 458V442" class="ln"/><circle cx="792" cy="420" r="22" fill="#ffffff"/><circle cx="792" cy="420" r="22" fill="#bcd5f5" transform="translate(4 3)"/><circle cx="792" cy="420" r="22" class="ln"/>
+<path d="M1168 447V429" class="ln"/><circle cx="1168" cy="405" r="24" fill="#ffffff"/><circle cx="1168" cy="405" r="24" fill="#bcd5f5" transform="translate(4 3)"/><circle cx="1168" cy="405" r="24" class="ln"/>
+<path d="M1212 446V432" class="ln"/><circle cx="1212" cy="418" r="14" fill="#ffffff"/><circle cx="1212" cy="418" r="14" fill="#bcd5f5" transform="translate(4 3)"/><circle cx="1212" cy="418" r="14" class="ln"/>
+<rect x="-10" y="576" width="1300" height="130" fill="#ffffff"/>
+<path d="M-10 576H1290" class="ln"/><path d="M-10 604H1290" class="ln"/>
+<rect x="-10" y="605" width="1300" height="100" fill="#f3f6fa"/>
+<path d="M20 590H58" class="ln thin"/>
+<path d="M110 590H148" class="ln thin"/>
+<path d="M200 590H238" class="ln thin"/>
+<path d="M290 590H328" class="ln thin"/>
+<path d="M380 590H418" class="ln thin"/>
+<path d="M470 590H508" class="ln thin"/>
+<path d="M560 590H598" class="ln thin"/>
+<path d="M650 590H688" class="ln thin"/>
+<path d="M740 590H778" class="ln thin"/>
+<path d="M830 590H868" class="ln thin"/>
+<path d="M920 590H958" class="ln thin"/>
+<path d="M1010 590H1048" class="ln thin"/>
+<path d="M1100 590H1138" class="ln thin"/>
+<path d="M1190 590H1228" class="ln thin"/>
+<rect x="236" y="604" width="10" height="38" fill="#0a64e6"/><rect x="236" y="604" width="10" height="38" class="ln"/>
+<rect x="970" y="604" width="10" height="38" fill="#0a64e6"/><rect x="970" y="604" width="10" height="38" class="ln"/>
+<rect x="-10" y="640" width="1300" height="16" rx="8" fill="#0a64e6"/><rect x="-10" y="640" width="1300" height="16" rx="8" class="ln"/>
+<path class="flow" d="M-10 648H1290" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 26"/>
+<rect x="140" y="486" width="200" height="90" fill="#ffffff"/><rect x="140" y="486" width="200" height="90" fill="#ffffff" transform="translate(4 3)"/><rect x="140" y="486" width="200" height="90" class="ln"/>
+<path d="M156 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M170 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M184 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M198 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M212 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M226 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M240 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M254 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M268 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M282 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M296 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M310 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M324 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<path d="M338 492V576" stroke="#1c2228" stroke-opacity=".18" stroke-width="1.2"/>
+<rect x="298" y="418" width="20" height="44" fill="#ffffff"/><rect x="298" y="418" width="20" height="44" fill="#ffffff" transform="translate(4 3)"/><rect x="298" y="418" width="20" height="44" class="ln"/>
+<path d="M124 490L240 410L356 490Z" fill="#ffffff"/><path d="M124 490L240 410L356 490Z" fill="#0a64e6" transform="translate(4 3)"/><path d="M124 490L240 410L356 490Z" class="ln"/>
+<circle cx="240" cy="458" r="11" fill="#ffffff"/><circle cx="240" cy="458" r="11" fill="#d3e4fa" transform="translate(4 3)"/><circle cx="240" cy="458" r="11" class="ln"/>
+<rect x="160" y="508" width="36" height="38" rx="2" fill="#ffffff"/><rect x="160" y="508" width="36" height="38" rx="2" fill="#d3e4fa" transform="translate(4 3)"/><rect x="160" y="508" width="36" height="38" rx="2" class="ln"/>
+<path d="M178 508V546M160 527H196" class="ln"/>
+<rect x="284" y="508" width="36" height="38" rx="2" fill="#ffffff"/><rect x="284" y="508" width="36" height="38" rx="2" fill="#d3e4fa" transform="translate(4 3)"/><rect x="284" y="508" width="36" height="38" rx="2" class="ln"/>
+<path d="M302 508V546M284 527H320" class="ln"/>
+<path d="M222 576V540A18 18 0 0 1 258 540V576Z" fill="#0a64e6"/><path d="M222 576V540A18 18 0 0 1 258 540V576Z" class="ln"/>
+<path d="M206 506H274" class="ln"/>
+<path d="M752 576V508" class="ln"/><path d="M740 508H764L760 498H744Z" fill="#ffffff"/><path d="M740 508H764L760 498H744Z" fill="#ffe3a1" transform="translate(4 3)"/><path d="M740 508H764L760 498H744Z" class="ln"/>
+<rect x="846" y="470" width="260" height="106" fill="#ffffff"/><rect x="846" y="470" width="260" height="106" fill="#ffffff" transform="translate(4 3)"/><rect x="846" y="470" width="260" height="106" class="ln"/>
+<path d="M838 470H1114" class="ln"/><path d="M842 462H1110V470H842Z" class="ln"/>
+<rect x="882" y="480" width="188" height="22" rx="3" fill="#ffffff"/><rect x="882" y="480" width="188" height="22" rx="3" fill="#d3e4fa" transform="translate(4 3)"/><rect x="882" y="480" width="188" height="22" rx="3" class="ln"/>
+<text x="976" y="495.5" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.4" fill="#1c2228">MAIN STREET MARKET</text>
+<path d="M862 512H1090V532H862Z" fill="#ffffff"/><path d="M862 512h12v20a6 6 0 0 1-12 0z" fill="#0a64e6"/><path d="M886 512h12v20a6 6 0 0 1-12 0z" fill="#0a64e6"/><path d="M910 512h12v20a6 6 0 0 1-12 0z" fill="#0a64e6"/><path d="M934 512h12v20a6 6 0 0 1-12 0z" fill="#0a64e6"/><path d="M958 512h12v20a6 6 0 0 1-12 0z" fill="#0a64e6"/><path d="M982 512h12v20a6 6 0 0 1-12 0z" fill="#0a64e6"/><path d="M1006 512h12v20a6 6 0 0 1-12 0z" fill="#0a64e6"/><path d="M1030 512h12v20a6 6 0 0 1-12 0z" fill="#0a64e6"/><path d="M1054 512h12v20a6 6 0 0 1-12 0z" fill="#0a64e6"/><path d="M1078 512h12v20a6 6 0 0 1-12 0z" fill="#0a64e6"/>
+<path class="ln" d="M862 512H1090V532a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0a6 6 0 0 1-12 0V512"/>
+<rect x="864" y="544" width="78" height="32" fill="#ffffff"/><rect x="864" y="544" width="78" height="32" fill="#d3e4fa" transform="translate(4 3)"/><rect x="864" y="544" width="78" height="32" class="ln"/>
+<rect x="1010" y="544" width="78" height="32" fill="#ffffff"/><rect x="1010" y="544" width="78" height="32" fill="#d3e4fa" transform="translate(4 3)"/><rect x="1010" y="544" width="78" height="32" class="ln"/>
+<rect x="956" y="540" width="40" height="36" fill="#ffffff"/><rect x="956" y="540" width="40" height="36" fill="#d3e4fa" transform="translate(4 3)"/><rect x="956" y="540" width="40" height="36" class="ln"/><path d="M976 540V576M970 560H972M980 560H982" class="ln"/>
+<g transform="translate(430 458)"><g class="truck">
+<path d="M12 96H250Q256 96 256 90V58H164V36Q164 30 158 30H108Q102 30 99 35L83 58H16Q8 58 7 65L6 90Q6 96 12 96Z" fill="#ffffff"/>
+<path d="M6 84H256V88H6Z" fill="#0a64e6"/>
+<path d="M25 96A25 25 0 0 1 75 96Z" fill="#ffffff"/>
+<path d="M187 96A25 25 0 0 1 237 96Z" fill="#ffffff"/>
+<path d="M12 96H250Q256 96 256 90V58H164V36Q164 30 158 30H108Q102 30 99 35L83 58H16Q8 58 7 65L6 90Q6 96 12 96Z" class="ln"/>
+<path d="M90 56L102 38Q104 35 108 35H128V56Z" fill="#ffffff"/><path d="M90 56L102 38Q104 35 108 35H128V56Z" fill="#d3e4fa" transform="translate(4 3)"/><path d="M90 56L102 38Q104 35 108 35H128V56Z" class="ln"/>
+<path d="M134 35H155Q159 35 159 39V56H134Z" fill="#ffffff"/><path d="M134 35H155Q159 35 159 39V56H134Z" fill="#d3e4fa" transform="translate(4 3)"/><path d="M134 35H155Q159 35 159 39V56H134Z" class="ln"/>
+<path d="M131 58V94M164 58V94M86 60V94M170 64H250M250 60V94" class="ln thin"/>
+<path d="M120 64H126M152 64H158" class="ln"/>
+<rect x="6" y="66" width="7" height="6" rx="1.5" fill="#ffe3a1"/>
+<image href="/mark.png" x="97" y="61" width="20" height="20"/>
+<path class="ln" d="M25 96A25 25 0 0 1 75 96"/>
+<circle cx="50" cy="98" r="18" fill="#1c2228"/><circle cx="50" cy="98" r="10" fill="#e9eef4"/><circle cx="50" cy="98" r="3" fill="#1c2228"/>
+<path class="ln" d="M187 96A25 25 0 0 1 237 96"/>
+<circle cx="212" cy="98" r="18" fill="#1c2228"/><circle cx="212" cy="98" r="10" fill="#e9eef4"/><circle cx="212" cy="98" r="3" fill="#1c2228"/>
+</g></g></svg>
+</section>
 
 <section class="band"><div class="wrap">
-  <div class="head"><h2>Getting a plumber shouldn't take a week</h2><p class="mute">Here's how a typical service call goes with ProFlow.</p></div>
-  <div class="steps">
-    <div class="step"><h3>Call or request online</h3><p>Phone 479-871-5200 or send the quote form. Tell us what's going on and where.</p></div>
-    <div class="step"><h3>Get on the schedule fast</h3><p>Most regular service calls are booked within a couple of days, at a time that works for you.</p></div>
-    <div class="step"><h3>Know the price, then we start</h3><p>You get a clear, competitive quote up front. We fix it, test it and clean up before we leave.</p></div>
-  </div>
-</div></section>
-
-<section class="band areas" id="areas"><div class="wrap agrid">
-  <div class="acopy">
-    <h2>Serving all of Northwest Arkansas</h2>
-    <p class="mute">From Bella Vista to Farmington and out to Siloam Springs, ProFlow covers every town in Benton and Washington counties, up and down the I-49 corridor.</p>
-    <form class="zip" id="zipf" novalidate>
-      <label for="zip">Do we serve your area?</label>
-      <div class="ziprow"><input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="Enter your ZIP code" autocomplete="postal-code"><button class="btn" type="submit">Check</button></div>
-      <p class="zipres" id="zipres" role="status" aria-live="polite"></p>
-    </form>
-  </div>
-  <div class="corr">
-    <div class="shield" aria-hidden="true"><svg viewBox="0 0 100 100" width="52" height="52"><defs><clipPath id="i49c"><path d="M13 11Q31 5 50 13Q69 5 87 11V41Q87 74 50 90Q13 74 13 41Z"/></clipPath></defs><path d="M8 6Q30 -1 50 7Q70 -1 92 6V41Q92 79 50 96Q8 79 8 41Z" fill="#fff" stroke="#1d2026" stroke-width="1.5"/><g clip-path="url(#i49c)"><rect x="0" y="0" width="100" height="100" fill="#0b3f91"/><rect x="0" y="0" width="100" height="31" fill="#b3202e"/><rect x="0" y="31" width="100" height="3.5" fill="#fff"/></g><text x="50" y="26" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="9" letter-spacing=".4" fill="#fff">INTERSTATE</text><text x="50" y="74" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="38" fill="#fff">49</text></svg><span>I-49 corridor</span></div>
-    <ol class="line" id="line"></ol>
-  </div>
-</div></section>
-
-<section class="band" id="about"><div class="wrap about">
-  <div>
-    <h2>A local crew that answers the phone</h2>
-    <p class="mute" style="margin-top:16px">ProFlow Plumbing &amp; Supply is a Northwest Arkansas plumbing company built for the way this area is growing: new homes, remodels, and a steady stream of shops, offices and restaurants moving into new spaces. We handle the whole range, from service calls in a single bathroom to commercial build-outs.</p>
-    <p class="mute">ProFlow opened its doors in October 2023, based in Springdale and led by Arkansas master plumber Austin Stamps. Customers keep saying the same thing: Austin picks up the phone, shows up when he says he will, and charges a fair price.</p>
-    <p class="mute">Austin has been a licensed plumber since 2018. He spent more than five years as a journeyman before starting ProFlow, and he now holds an Arkansas master plumber license, the highest level the state issues.</p>
-    <div class="vals">
-      <div><b>Licensed and insured</b><span>Arkansas Master Plumber License MP7136.</span></div>
-      <div><b>Straight pricing</b><span>Competitive quotes before we start, with no surprise add-ons.</span></div>
-      <div><b>Quick scheduling</b><span>Regular service usually within a couple of days.</span></div>
-      <div><b>Clean job sites</b><span>We protect floors, test our work and haul off the mess.</span></div>
-    </div>
-  </div>
-  <div class="lockup" role="img" aria-label="ProFlow Plumbing &amp; Supply logo"><img src="mark.png" alt=""><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></div>
-</div></section>
-
-<section class="band" id="reviews"><div class="wrap">
-  <div class="head"><h2>What customers are saying</h2><p class="mute">Real reviews from ProFlow's Facebook page.</p></div>
+  <div class="head"><h2>What customers are saying</h2><p class="mute">Real reviews from ProFlow's Facebook page. <a class="textlink" href="/about/#reviews">Leave a review</a></p></div>
   <div class="quotes">
     <figure><blockquote>“Great company. Austin shows up when he says he’ll be there and will fix your problem fast and efficiently. Highly recommend!”</blockquote><figcaption><b>Mark B.</b><span>Facebook review, January 2024</span></figcaption></figure>
     <figure><blockquote>“I was very impressed with Austin from ProFlow Plumbing Solutions. He was extremely easy to ahold of, showed up on time, completed the job and charged a fair price. I will use him in the future!”</blockquote><figcaption><b>Stewart O.</b><span>Facebook review, January 2024</span></figcaption></figure>
   </div>
 </div></section>
-<section class="band rev"><div class="wrap revin">
-  <div><h2>Worked with ProFlow?</h2><p>A quick Google review helps neighbors find a plumber they can trust, and it means a lot to a young local business.</p></div>
-  <a class="btn" href="#contact">Leave a Google review</a><span class="tbd" style="color:var(--ink)">Link once the Google Business Profile is live</span>
-</div></section>
 
-<section class="band" id="careers"><div class="wrap">
-  <div class="head"><h2>Careers at ProFlow</h2><p class="mute">We're growing and looking for people who take pride in clean, code-right work. Experienced or just starting out, we'd like to hear from you.</p></div>
-  <div class="jobs" id="jobs"></div>
-  <div class="perks"><span class="tbd">Confirm perks: pay range, benefits, company vehicle, training</span><span>Steady work across NWA</span><span>Residential and commercial experience</span></div>
-  <form id="apply" name="careers" method="POST" action="/thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company" novalidate class="apply">
-    <input type="hidden" name="form-name" value="careers"><p hidden><label>Leave blank<input name="company"></label></p>
-    <h3>Apply to join the crew</h3>
-    <label>Name<input id="a-name" name="name" autocomplete="name" required></label>
-    <label>Phone<input id="a-phone" name="phone" type="tel" autocomplete="tel" required></label>
-    <label>Email<input id="a-email" name="email" type="email" autocomplete="email"></label>
-    <label>Position<select id="a-role" name="position"><option>Journeyman plumber</option><option>Plumbing apprentice</option><option>Service technician</option><option>Other / not sure</option></select></label>
-    <label>Arkansas license<select id="a-lic" name="license"><option>None yet</option><option>Apprentice</option><option>Journeyman</option><option>Master</option></select></label>
-    <label>Years in the trade<input id="a-yrs" name="years" inputmode="numeric"></label>
-    <label class="full">Resume (optional, PDF or Word)<input id="a-file" name="resume" type="file" accept=".pdf,.doc,.docx"></label>
-    <label class="full">Tell us about yourself<textarea id="a-msg" name="message" placeholder="Where you've worked, what kind of jobs you like, when you can start"></textarea></label>
-    <p class="err" id="a-err">Please add your name and a phone number.</p>
-    <button class="btn full" type="submit">Send application</button>
-    <p class="ok" id="a-ok" role="status"></p>
-  </form>
-</div></section>
-
-<section class="band areas" id="faq"><div class="wrap faq">
-  <h2 style="margin-bottom:12px">Common questions</h2>
-  <div id="faqs"></div>
-</div></section>
-
-<section class="band dark" id="contact"><div class="wrap cgrid">
+<section class="band areas"><div class="wrap tease">
   <div>
-    <h2>Request a quote</h2>
-    <p class="mute" style="margin-top:14px">Send a few details and we'll call you back to schedule. For anything urgent, the phone is fastest.</p>
-    <a class="big" href="tel:+14798715200">479-871-5200</a>
-    <div class="cinfo">
-      <div><b>Email</b><a href="mailto:info@proflownwa.com">info@proflownwa.com</a></div>
-      <div><b>Hours</b><span class="tbd">Mon–Fri, 7:30 am–5:00 pm</span></div>
-      <div><b>Service area</b>Bentonville, Rogers, Springdale, Fayetteville and surrounding Northwest Arkansas</div>
-      <div><b>Office address</b><span class="tbd">Street address, or service-area only</span></div>
-    </div>
+    <h2>Serving all of Northwest Arkansas</h2>
+    <p class="mute" style="margin-top:14px">From Bella Vista to Farmington and out to Siloam Springs, ProFlow covers every town in Benton and Washington counties.</p>
+    <p style="margin-top:18px"><a class="textlink" href="/service-areas/">See the full service area</a></p>
   </div>
-  <form id="quote" name="quote" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company" novalidate>
-    <input type="hidden" name="form-name" value="quote"><p hidden><label>Leave blank<input name="company"></label></p>
-    <h3>Tell us about the job</h3>
-    <p class="full mute" style="font-size:14px"><span class="tbd">Will be swapped for ProFlow's Jobber request form once we have the embed code</span></p>
-    <label>Name<input id="q-name" name="name" autocomplete="name" required></label>
-    <label>Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label>
-    <label>Email<input id="q-email" name="email" type="email" autocomplete="email"></label>
-    <label>City<input id="q-city" name="city" autocomplete="address-level2"></label>
-    <label class="full">Type of work<select id="q-type" name="type"><option>Residential repair or service</option><option>Remodel</option><option>Commercial</option><option>Tenant finish-out</option><option>Water heater</option><option>Something else</option></select></label>
-    <label class="full">What's going on?<textarea id="q-msg" name="message" placeholder="For example: kitchen sink drains slowly, home built around 2005"></textarea></label>
-    <p class="err" id="err">Please add your name and a phone number so we can call you back.</p>
-    <button class="btn full" type="submit">Send request</button>
-    <p class="ok" id="ok" role="status"></p>
-  </form>
+  <form class="zip" id="zipf" novalidate>
+      <label for="zip">Do we serve your area?</label>
+      <div class="ziprow"><input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="Enter your ZIP code" autocomplete="postal-code"><button class="btn" type="submit">Check</button></div>
+      <p class="zipres" id="zipres" role="status" aria-live="polite"></p>
+    </form>
 </div></section>
-</main>
 
+</main>
 <footer class="band"><div class="wrap">
   <div class="ft">
-    <div><div class="lockup foot" role="img" aria-label="ProFlow Plumbing &amp; Supply"><img src="mark.png" alt=""><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></div><p style="margin-top:14px">Residential, remodel and commercial plumbing in Northwest Arkansas.</p></div>
-    <div><h4>Services</h4><ul><li><a href="#services">Residential</a></li><li><a href="#services">Remodels</a></li><li><a href="#services">Commercial</a></li><li><a href="#services">Tenant finish-out</a></li></ul></div>
-    <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#careers">Careers</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/">Facebook</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="tel:+14798715200">479-871-5200</a></li><li><a href="mailto:info@proflownwa.com">info@proflownwa.com</a></li><li>Northwest Arkansas</li></ul></div>
+    <div><div class="lockup foot" role="img" aria-label="ProFlow Plumbing &amp; Supply"><img src="/mark.png" alt=""><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></div><p style="margin-top:14px">Residential, remodel and commercial plumbing in Northwest Arkansas.</p></div>
+    <div><h4>Services</h4><ul><li><a href="/residential/">Residential repairs</a></li><li><a href="/residential/#remodels">Remodels</a></li><li><a href="/commercial/">Commercial</a></li><li><a href="/commercial/#tenant-finish-out">Tenant finish-out</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/careers/">Careers</a></li><li><a href="/request-a-quote/#faq">FAQ</a></li><li><a href="https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/">Facebook</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="tel:+14798715200">479-871-5200</a></li><li><a href="mailto:info@proflownwa.com">info@proflownwa.com</a></li><li><a href="/request-a-quote/">Request a quote</a></li><li>Northwest Arkansas</li></ul></div>
   </div>
   <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply. Licensed and insured in Arkansas. Arkansas Master Plumber License MP7136</span><span>proflownwa.com</span></div>
 </div></footer>
-
-<script>
-{
-const svcs=[
- {t:'Residential plumbing',d:'Repairs and service for homes across NWA.',l:['Leaks, clogs and slow drains','Water heaters, tank and tankless','Faucets, toilets and fixtures','Water lines and repipes'],i:'<path d="M6 40V22L24 8l18 14v18z" fill="none" stroke="#4d9bff" stroke-width="3"/><path d="M24 22v8a4 4 0 1 1-4 4c0-3 4-8 4-12z" fill="#4d9bff"/>'},
- {t:'Remodel plumbing',d:'Kitchen and bath remodels, from rough-in to finish.',l:['Rough-in for new layouts','Fixture moves and upgrades','Shower and tub installs','Work alongside your contractor'],i:'<rect x="8" y="12" width="32" height="28" rx="3" fill="none" stroke="#4d9bff" stroke-width="3"/><path d="M8 24h32M20 12v28" stroke="#4d9bff" stroke-width="3"/>'},
- {t:'Commercial plumbing',d:'Service and installs for businesses and new builds.',l:['Restrooms and break rooms','Commercial water heaters','Backflow and gas lines','Scheduled service and repairs'],i:'<path d="M8 40V14h20v26M28 22h12v18" fill="none" stroke="#4d9bff" stroke-width="3"/><path d="M14 20h8M14 27h8M14 34h8M33 28h2M33 34h2" stroke="#4d9bff" stroke-width="3"/>'},
- {t:'Tenant finish-out',d:'In-fill plumbing for retail, office and restaurant spaces.',l:['Shell-space build-outs','Restaurant and salon layouts','Works to GC schedules','Inspection-ready rough-ins'],i:'<path d="M6 40h36M10 40V16h28v24" fill="none" stroke="#4d9bff" stroke-width="3"/><path d="M16 40V28h16v12" fill="none" stroke="#4d9bff" stroke-width="3" stroke-dasharray="4 3"/>'}
-];
-document.getElementById('svc').innerHTML=svcs.map(s=>`<article><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${s.i}</svg><h3>${s.t}</h3><p class="mute">${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-
-
-const towns=[['Bella Vista',1,['Pea Ridge','Garfield']],['Bentonville',1,['Centerton','Gravette','Decatur','Gentry']],['Rogers',1,['Avoca','Cave Springs']],['Lowell',0,[]],['Springdale',1,['Tontitown','Elm Springs','Johnson','Siloam Springs']],['Fayetteville',1,['Goshen','Greenland','Elkins']],['Farmington',0,['Prairie Grove','Lincoln','West Fork']]];
-document.getElementById('line').innerHTML=towns.map(([t,big,br])=>`<li class="${big?'major':''}" data-t="${t}"><b>${t}</b>${br.length?`<div class="br">${br.map(x=>`<span data-t="${x}">${x}</span>`).join('')}</div>`:''}</li>`).join('');
-const zips={72701:'Fayetteville',72702:'Fayetteville',72703:'Fayetteville',72704:'Fayetteville',72711:'Avoca',72712:'Bentonville',72713:'Bentonville',72716:'Bentonville',72714:'Bella Vista',72715:'Bella Vista',72717:'Canehill',72718:'Cave Springs',72719:'Centerton',72722:'Decatur',72727:'Elkins',72728:'Elm Springs',72729:'Evansville',72730:'Farmington',72732:'Garfield',72733:'Gateway',72734:'Gentry',72735:'Goshen',72736:'Gravette',72737:'Greenland',72739:'Hiwasse',72741:'Johnson',72744:'Lincoln',72745:'Lowell',72747:'Maysville',72749:'Morrow',72751:'Pea Ridge',72753:'Prairie Grove',72756:'Rogers',72757:'Rogers',72758:'Rogers',72761:'Siloam Springs',72762:'Springdale',72764:'Springdale',72765:'Springdale',72766:'Springdale',72768:'Sulphur Springs',72769:'Summers',72770:'Tontitown',72774:'West Fork',72959:'Winslow'};
-const zf=document.getElementById('zipf'),zi=document.getElementById('zip'),zr=document.getElementById('zipres');
-zi.addEventListener('input',()=>{zi.value=zi.value.replace(/\D/g,'').slice(0,5)});
-zf.addEventListener('submit',e=>{e.preventDefault();
-  document.querySelectorAll('#line .hit').forEach(n=>n.classList.remove('hit'));
-  const z=zi.value.trim();zr.className='zipres';
-  if(!/^\d{5}$/.test(z)){zr.textContent='Enter a 5-digit ZIP code.';zr.classList.add('no');return}
-  const t=zips[z];
-  if(t){zr.textContent=`Yes! We serve ${t}. Call 479-871-5200 or request a quote below.`;zr.classList.add('yes');
-    const n=document.querySelector(`#line [data-t="${t}"]`);if(n){n.classList.add('hit');n.closest('li')?.classList.add('hit')}}
-  else{zr.textContent='That ZIP is outside our usual area, but give us a call at 479-871-5200 and we\'ll see what we can do.';zr.classList.add('no')}
-});
-const jobs=[['Journeyman plumber','Lead residential and commercial jobs. Arkansas journeyman license required.'],['Plumbing apprentice','Learn the trade on real jobs. We\'ll help you work toward your license.'],['Service technician','Run service calls across NWA. Clean driving record required.']];
-document.getElementById('jobs').innerHTML=jobs.map(([t,d])=>`<div class="job"><h3>${t}</h3><p>${d}</p><p><span class="tbd">Confirm this opening</span></p><a class="btn ghost" href="#apply" data-role="${t}">Apply</a></div>`).join('');
-
-const faqs=[
- ['How quickly can you come out?','Most regular service calls are scheduled within a couple of days. Call 479-871-5200 and we\'ll give you the first opening.'],
- ['Do you post your prices?','Every job is different, so we quote it before we start. Our pricing is competitive, and you\'ll know the cost up front.'],
- ['Which areas do you serve?','All of Northwest Arkansas. If you\'re not sure whether you\'re in range, call 479-871-5200 and we\'ll let you know.'],
- ['Do you work on commercial projects?','Yes. We do commercial service and installs, and tenant finish-out plumbing for new retail, office and restaurant spaces. We\'re used to working with general contractors and their schedules.'],
- ['Are you licensed and insured?','Yes. ProFlow is fully insured, and our work is done under Arkansas Master Plumber License MP7136.'],
- ['Do you help with remodels?','Yes. We handle kitchen and bathroom remodel plumbing, from moving lines for a new layout to installing the final fixtures.']
-];
-document.getElementById('faqs').innerHTML=faqs.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
-
-const live=/(proflownwa\.com|netlify\.app)$/.test(location.hostname);
-const wire=(id,okId,errId,nId,pId,msg)=>{const f=document.getElementById(id),ok=document.getElementById(okId),err=document.getElementById(errId);
-  f.addEventListener('submit',e=>{
-    const n=document.getElementById(nId).value.trim(),ph=document.getElementById(pId).value.trim();
-    if(!n||!ph){e.preventDefault();err.classList.add('on');ok.classList.remove('on');return}
-    err.classList.remove('on');
-    if(live)return;
-    e.preventDefault();ok.textContent=msg;ok.classList.add('on');
-  });};
-wire('quote','ok','err','q-name','q-phone','Preview only: nothing was sent. On the live site this goes to ProFlow (and later straight into Jobber). For now, call 479-871-5200.');
-wire('apply','a-ok','a-err','a-name','a-phone','Preview only: nothing was sent. On the live site this application, resume included, is emailed to ProFlow.');
-document.getElementById('jobs').addEventListener('click',e=>{const a=e.target.closest('[data-role]');if(a){const s=document.getElementById('a-role');[...s.options].forEach(o=>{if(o.text===a.dataset.role)s.value=o.text})}});
-
-let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
-const hp=[[0,336],[560,300],[1080,270],[1440,250]],hy=x=>{for(let k=1;k<hp.length;k++)if(x<=hp[k][0]){const[a,b]=hp[k-1],[c,d]=hp[k];return b+(d-b)*(x-a)/(c-a)}return 250};
-const tr=[];for(let k=0;k<40;k++){const x=r()*1440,h=(x<520?16:22)+r()*24,y=hy(x)+4+r()*10,c=r()<.5?'#6f93cc':'#5d7fb3';tr.push(`<rect x="${(x-1.5).toFixed(1)}" y="${(y-h*.45).toFixed(1)}" width="3" height="${(h*.45).toFixed(1)}" fill="#4a6596"/><circle cx="${x.toFixed(1)}" cy="${(y-h*.6).toFixed(1)}" r="${(h*.38).toFixed(1)}" fill="${c}"/>`)}
-document.getElementById('trees').innerHTML=tr.join('');
-const st=[];for(let k=0;k<70;k++)st.push(`<ellipse cx="${(r()*1440).toFixed(0)}" cy="${(388+r()*88).toFixed(0)}" rx="${(2+r()*5).toFixed(1)}" ry="${(1.5+r()*3).toFixed(1)}"/>`);
-document.getElementById('stones').innerHTML=st.join('');
-}
-</script>
+<div class="callbar" aria-label="Contact ProFlow"><a class="btn ghost" href="tel:+14798715200">Call</a><a class="btn" href="/request-a-quote/">Request a quote</a></div>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

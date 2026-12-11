@@ -1,0 +1,48 @@
+/* ProFlow shared script: mobile menu, call bar, ZIP checker, forms, old-link redirects */
+(()=>{
+const $=id=>document.getElementById(id);
+/* old one-page links (proflownwa.com/#careers) land on the new pages */
+const old={'#services':'/residential/','#areas':'/service-areas/','#about':'/about/','#reviews':'/about/#reviews','#careers':'/careers/','#apply':'/careers/#apply','#faq':'/request-a-quote/#faq','#contact':'/request-a-quote/'};
+if((location.pathname==='/'||location.pathname==='/index.html')&&old[location.hash])location.replace(old[location.hash]);
+/* mobile menu */
+const hd=document.querySelector('header'),mb=$('menu');
+if(mb)mb.addEventListener('click',()=>{const o=hd.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+/* hide the sticky call bar while someone is typing in a form */
+document.addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))document.body.classList.add('typing')});
+document.addEventListener('focusout',()=>document.body.classList.remove('typing'));
+/* I-49 corridor line + ZIP checker */
+const towns=[['Bella Vista',1,['Pea Ridge','Garfield']],['Bentonville',1,['Centerton','Gravette','Decatur','Gentry']],['Rogers',1,['Avoca','Cave Springs']],['Lowell',0,[]],['Springdale',1,['Tontitown','Elm Springs','Johnson','Siloam Springs']],['Fayetteville',1,['Goshen','Greenland','Elkins']],['Farmington',0,['Prairie Grove','Lincoln','West Fork']]];
+const line=$('line');
+if(line)line.innerHTML=towns.map(([t,big,br])=>`<li class="${big?'major':''}" data-t="${t}"><b>${t}</b>${br.length?`<div class="br">${br.map(x=>`<span data-t="${x}">${x}</span>`).join('')}</div>`:''}</li>`).join('');
+const zips={72701:'Fayetteville',72702:'Fayetteville',72703:'Fayetteville',72704:'Fayetteville',72711:'Avoca',72712:'Bentonville',72713:'Bentonville',72716:'Bentonville',72714:'Bella Vista',72715:'Bella Vista',72717:'Canehill',72718:'Cave Springs',72719:'Centerton',72722:'Decatur',72727:'Elkins',72728:'Elm Springs',72729:'Evansville',72730:'Farmington',72732:'Garfield',72733:'Gateway',72734:'Gentry',72735:'Goshen',72736:'Gravette',72737:'Greenland',72739:'Hiwasse',72741:'Johnson',72744:'Lincoln',72745:'Lowell',72747:'Maysville',72749:'Morrow',72751:'Pea Ridge',72753:'Prairie Grove',72756:'Rogers',72757:'Rogers',72758:'Rogers',72761:'Siloam Springs',72762:'Springdale',72764:'Springdale',72765:'Springdale',72766:'Springdale',72768:'Sulphur Springs',72769:'Summers',72770:'Tontitown',72774:'West Fork',72959:'Winslow'};
+const zf=$('zipf');
+if(zf){const zi=$('zip'),zr=$('zipres');
+zi.addEventListener('input',()=>{zi.value=zi.value.replace(/\D/g,'').slice(0,5)});
+zf.addEventListener('submit',e=>{e.preventDefault();
+  document.querySelectorAll('#line .hit').forEach(n=>n.classList.remove('hit'));
+  const z=zi.value.trim();zr.className='zipres';
+  if(!/^\d{5}$/.test(z)){zr.textContent='Enter a 5-digit ZIP code.';zr.classList.add('no');return}
+  const t=zips[z];
+  if(t){zr.innerHTML=`Yes! We serve ${t}. Call <a href="tel:+14798715200">479-871-5200</a> or <a href="/request-a-quote/">request a quote</a>.`;zr.classList.add('yes');
+    const n=document.querySelector(`#line [data-t="${t}"]`);if(n){n.classList.add('hit');n.closest('li')?.classList.add('hit')}}
+  else{zr.innerHTML='That ZIP is outside our usual area, but give us a call at <a href="tel:+14798715200">479-871-5200</a> and we\'ll see what we can do.';zr.classList.add('no')}
+});}
+/* forms: required fields; on a local preview nothing is sent */
+const live=/(proflownwa\.com|netlify\.app)$/.test(location.hostname);
+const wire=(id,okId,errId,nId,pId,msg)=>{const f=$(id);if(!f)return;const ok=$(okId),err=$(errId);
+  f.addEventListener('submit',e=>{
+    const n=$(nId).value.trim(),ph=$(pId).value.trim();
+    if(!n||!ph){e.preventDefault();err.classList.add('on');ok.classList.remove('on');return}
+    err.classList.remove('on');
+    if(live)return;
+    e.preventDefault();ok.textContent=msg;ok.classList.add('on');
+  });};
+wire('quote','ok','err','q-name','q-phone','Preview only: nothing was sent. On the live site this goes to ProFlow (and later straight into Jobber). For now, call 479-871-5200.');
+wire('apply','a-ok','a-err','a-name','a-phone','Preview only: nothing was sent. On the live site this application, resume included, is emailed to ProFlow.');
+/* careers: an Apply button picks the role in the form */
+const jobs=$('jobs');
+if(jobs)jobs.addEventListener('click',e=>{const a=e.target.closest('[data-role]');if(a){const s=$('a-role');[...s.options].forEach(o=>{if(o.text===a.dataset.role)s.value=o.text})}});
+/* quote form: ?type=commercial preselects the kind of work */
+const qt=$('q-type'),want=new URLSearchParams(location.search).get('type');
+if(qt&&want)[...qt.options].forEach(o=>{if(o.dataset.k===want)qt.value=o.text});
+})();

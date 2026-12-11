@@ -1,0 +1,384 @@
+"""Build the ProFlow site: one shared header, footer and head for every page.
+
+Run from the repo root:  python3 src/build.py
+It writes index.html and one folder per page (residential/index.html, ...).
+Edit the page text here (or the partials), never the generated HTML.
+"""
+import json, os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'src'))
+import street
+
+PHONE, TEL = '479-871-5200', 'tel:+14798715200'
+EMAIL = 'info@proflownwa.com'
+FB = 'https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/'
+SITE = 'https://proflownwa.com'
+part = lambda n: open(os.path.join(ROOT, 'src', 'partials', n)).read().strip()
+
+NAV = [('/residential/', 'Residential'), ('/commercial/', 'Commercial'), ('/service-areas/', 'Service areas'),
+       ('/about/', 'About'), ('/careers/', 'Careers')]
+
+BUSINESS = {"@context": "https://schema.org", "@type": "Plumber", "name": "ProFlow Plumbing & Supply", "url": SITE,
+            "logo": SITE + "/logo.png", "telephone": "+1-479-871-5200", "email": EMAIL,
+            "areaServed": [{"@type": "AdministrativeArea", "name": n} for n in ("Benton County, Arkansas", "Washington County, Arkansas")],
+            "foundingDate": "2023-10-26", "sameAs": [FB]}
+
+
+def page(path, title, desc, body, schema=None):
+    cur = lambda href: ' aria-current="page"' if href == path else ''
+    nav = ''.join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in NAV)
+    ld = json.dumps(schema or BUSINESS, ensure_ascii=False)
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{SITE}{path}">
+<link rel="icon" href="/favicon.png">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}/logo.png"><meta property="og:url" content="{SITE}{path}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{ld}</script>
+</head>
+<body>
+<header><div class="hd">
+  <a class="brand" href="/" aria-label="ProFlow Plumbing &amp; Supply home"><img src="/mark.png" alt="" width="38" height="38"><span><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></span></a>
+  <nav aria-label="Main">{nav}</nav>
+  <a class="phone" href="{TEL}">{PHONE}</a>
+  <a class="btn" href="/request-a-quote/">Request a quote</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</div>
+<nav class="mnav" id="mnav" aria-label="Mobile">{nav}<a href="/request-a-quote/"{cur('/request-a-quote/')}>Request a quote</a><a class="phone" href="{TEL}">Call {PHONE}</a></nav>
+</header>
+<main>
+{body}
+</main>
+<footer class="band"><div class="wrap">
+  <div class="ft">
+    <div><div class="lockup foot" role="img" aria-label="ProFlow Plumbing &amp; Supply"><img src="/mark.png" alt=""><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></div><p style="margin-top:14px">Residential, remodel and commercial plumbing in Northwest Arkansas.</p></div>
+    <div><h4>Services</h4><ul><li><a href="/residential/">Residential repairs</a></li><li><a href="/residential/#remodels">Remodels</a></li><li><a href="/commercial/">Commercial</a></li><li><a href="/commercial/#tenant-finish-out">Tenant finish-out</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/careers/">Careers</a></li><li><a href="/request-a-quote/#faq">FAQ</a></li><li><a href="{FB}">Facebook</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="/request-a-quote/">Request a quote</a></li><li>Northwest Arkansas</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply. Licensed and insured in Arkansas. Arkansas Master Plumber License MP7136</span><span>proflownwa.com</span></div>
+</div></footer>
+<div class="callbar" aria-label="Contact ProFlow"><a class="btn ghost" href="{TEL}">Call</a><a class="btn" href="/request-a-quote/">Request a quote</a></div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+'''
+
+
+def photo(label, cls=''):
+    return f'<div class="photo {cls}"><span class="tbd">Photo: {label}</span></div>'
+
+
+def ctas(quote='/request-a-quote/'):
+    return f'<div class="ctas"><a class="btn" href="{quote}">Request a quote</a><a class="btn ghost" href="{TEL}">Call {PHONE}</a></div>'
+
+
+def checks(items):
+    return '<ul class="checks">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
+
+
+def faq(items, open_first=True):
+    return ''.join(f'<details{" open" if (i == 0 and open_first) else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(items))
+
+
+def cta_band(h, p, quote='/request-a-quote/'):
+    return f'''<section class="band cta"><div class="wrap ctain">
+  <div><h2>{h}</h2><p>{p}</p></div>
+  {ctas(quote)}
+</div></section>'''
+
+
+STEPS = [('Call or request online', f'Phone {PHONE} or send the quote form. Tell us what\'s going on and where.'),
+         ('Get on the schedule fast', 'Most regular service calls are booked within a couple of days, at a time that works for you.'),
+         ('Know the price, then we start', 'You get a clear, competitive quote up front. We fix it, test it and clean up before we leave.')]
+STREET = ('<svg class="street" viewBox="0 340 1280 356" preserveAspectRatio="xMidYMax slice" role="img" '
+          'aria-label="Line drawing of a Northwest Arkansas street: a house and a storefront joined by a blue water main, with the ProFlow truck parked between them">'
+          + street.scene() + '</svg>')
+
+REVIEWS = '''<div class="quotes">
+    <figure><blockquote>“Great company. Austin shows up when he says he’ll be there and will fix your problem fast and efficiently. Highly recommend!”</blockquote><figcaption><b>Mark B.</b><span>Facebook review, January 2024</span></figcaption></figure>
+    <figure><blockquote>“I was very impressed with Austin from ProFlow Plumbing Solutions. He was extremely easy to ahold of, showed up on time, completed the job and charged a fair price. I will use him in the future!”</blockquote><figcaption><b>Stewart O.</b><span>Facebook review, January 2024</span></figcaption></figure>
+  </div>'''
+
+ZIPFORM = '''<form class="zip" id="zipf" novalidate>
+      <label for="zip">Do we serve your area?</label>
+      <div class="ziprow"><input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="Enter your ZIP code" autocomplete="postal-code"><button class="btn" type="submit">Check</button></div>
+      <p class="zipres" id="zipres" role="status" aria-live="polite"></p>
+    </form>'''
+
+FAQ_GENERAL = [
+    ('How quickly can you come out?', f'Most regular service calls are scheduled within a couple of days. Call {PHONE} and we\'ll give you the first opening.'),
+    ('Do you post your prices?', 'Every job is different, so we quote it before we start. Our pricing is competitive, and you\'ll know the cost up front.'),
+    ('Which areas do you serve?', f'All of Northwest Arkansas, across Benton and Washington counties. Check your ZIP on our <a href="/service-areas/">service areas</a> page, or call {PHONE}.'),
+    ('Are you licensed and insured?', 'Yes. ProFlow is fully insured, and our work is done under Arkansas Master Plumber License MP7136.'),
+    ('Do you work on commercial projects?', 'Yes. We do commercial service and installs, and tenant finish-out plumbing for new retail, office and restaurant spaces. See <a href="/commercial/">commercial plumbing</a>.'),
+    ('Do you help with remodels?', 'Yes. We handle kitchen and bathroom remodel plumbing, from moving lines for a new layout to installing the final fixtures. See <a href="/residential/#remodels">remodels</a>.'),
+]
+
+# ---------------------------------------------------------------- home
+home = f'''<section class="hero"><div class="wrap hgrid">
+  <div>
+    <h1>Reliable plumbing, done right, across Northwest Arkansas.</h1>
+    <p class="lede">From quick repairs to full installations, ProFlow keeps the water moving and your property running smoothly. Homes, remodels and commercial spaces in Bentonville, Rogers, Springdale, Fayetteville and the rest of NWA.</p>
+    {ctas()}
+    <div class="tline"><span>Licensed master plumber</span><span>Springdale based</span><span>Booked in a couple of days</span></div>
+  </div>
+  {photo('Austin with the ProFlow truck')}
+</div></section>
+<section class="trust"><div class="wrap">
+  {part('facts.html')}
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <div class="head"><h2>Plumbing for homes and businesses</h2><p class="mute">From a dripping faucet to the rough-in for a new restaurant, one crew handles it. Tell us about the job and we'll give you a straight quote before any work starts.</p></div>
+  <div class="svc2">
+    <a href="/residential/">
+      <h3>Residential</h3><p class="mute">Repairs, service and remodels for homes across NWA.</p>
+      <div class="cols"><div><h4>Repairs and service</h4><ul><li>Leaks, clogs and slow drains</li><li>Water heaters</li><li>Faucets, toilets and fixtures</li></ul></div>
+      <div><h4>Remodels</h4><ul><li>Kitchen and bath rough-in</li><li>Shower and tub installs</li><li>Fixture moves and upgrades</li></ul></div></div>
+      <span class="more">Residential plumbing</span>
+    </a>
+    <a href="/commercial/">
+      <h3>Commercial</h3><p class="mute">Service, installs and build-outs for businesses and new spaces.</p>
+      <div class="cols"><div><h4>Commercial service</h4><ul><li>Restrooms and break rooms</li><li>Commercial water heaters</li><li>Backflow and gas lines</li></ul></div>
+      <div><h4>Tenant finish-out</h4><ul><li>Shell-space build-outs</li><li>Restaurant and salon layouts</li><li>Works to GC schedules</li></ul></div></div>
+      <span class="more">Commercial plumbing</span>
+    </a>
+  </div>
+</div></section>
+
+<section class="band howto"><div class="wrap">
+  <h2 style="max-width:16em">Getting a plumber shouldn't take a week</h2>
+  <div class="steps n" style="margin-top:32px">{''.join(f'<div class="step"><div class="num">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(STEPS))}</div>
+</div>
+{STREET}
+</section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><h2>What customers are saying</h2><p class="mute">Real reviews from ProFlow's Facebook page. <a class="textlink" href="/about/#reviews">Leave a review</a></p></div>
+  {REVIEWS}
+</div></section>
+
+<section class="band areas"><div class="wrap tease">
+  <div>
+    <h2>Serving all of Northwest Arkansas</h2>
+    <p class="mute" style="margin-top:14px">From Bella Vista to Farmington and out to Siloam Springs, ProFlow covers every town in Benton and Washington counties.</p>
+    <p style="margin-top:18px"><a class="textlink" href="/service-areas/">See the full service area</a></p>
+  </div>
+  {ZIPFORM}
+</div></section>
+'''
+
+# ---------------------------------------------------------------- residential
+residential = f'''<section class="hero phero"><div class="wrap hgrid">
+  <div>
+    <span class="eyebrow">Residential plumbing</span>
+    <h1>Home plumbing repairs and remodels in Northwest Arkansas</h1>
+    <p class="lede">Leaks, clogs, water heaters and full kitchen or bath remodels. Most service calls are booked within a couple of days, and you get a straight quote before any work starts.</p>
+    {ctas('/request-a-quote/?type=residential')}
+  </div>
+  {photo('Austin at work in a customer\'s home')}
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="split" id="repairs">
+    <div><h2>Repairs and service</h2><p class="mute">When something's leaking, backing up or running cold, you want someone who picks up the phone and shows up when he says he will. That's what ProFlow's customers say about Austin.</p></div>
+    <div>{checks(['Leaks, clogs and slow drains', 'Water heaters, tank and tankless', 'Faucets, toilets and fixtures', 'Water lines and repipes'])}</div>
+  </div>
+  <div class="split" id="remodels">
+    <div><h2>Remodels</h2><p class="mute">Kitchen and bath remodels, from rough-in to the last fixture. We work with you or alongside your contractor, so the plumbing is ready when the cabinets and tile go in.</p></div>
+    <div>{checks(['Rough-in for new layouts', 'Fixture moves and upgrades', 'Shower and tub installs', 'Work alongside your contractor', 'Final fixture installs and testing'])}</div>
+  </div>
+</div></section>
+
+<section class="band howto"><div class="wrap">
+  <h2 style="max-width:16em">How a service call works</h2>
+  <div class="steps n" style="margin-top:32px">{''.join(f'<div class="step"><div class="num">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(STEPS))}</div>
+</div>
+{STREET}
+</section>
+
+<section class="band areas" id="faq"><div class="wrap faq">
+  <h2 style="margin-bottom:12px">Home plumbing questions</h2>
+  {faq([FAQ_GENERAL[0], FAQ_GENERAL[1], FAQ_GENERAL[5], ('Do you work with my remodel contractor?', 'Yes. We can work straight for you or as the plumber on your contractor\'s crew, and we\'ll fit the rough-in and finish visits to their schedule.'), FAQ_GENERAL[3]])}
+</div></section>
+{cta_band('Need a plumber at home?', 'Tell us what\'s going on and we\'ll get you on the schedule, usually within a couple of days.', '/request-a-quote/?type=residential')}
+'''
+
+# ---------------------------------------------------------------- commercial
+commercial = f'''<section class="hero phero"><div class="wrap hgrid">
+  <div>
+    <span class="eyebrow">Commercial plumbing</span>
+    <h1>Commercial plumbing and tenant finish-outs in Northwest Arkansas</h1>
+    <p class="lede">Service and installs for shops, offices and restaurants, plus the plumbing for new spaces as NWA keeps growing. We work to your schedule and your general contractor's.</p>
+    {ctas('/request-a-quote/?type=commercial')}
+  </div>
+  {photo('ProFlow crew on a commercial build-out')}
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="split" id="commercial-service">
+    <div><h2>Commercial service</h2><p class="mute">Repairs, installs and scheduled service for businesses that can't afford a restroom out of order. Tell us your hours and we'll plan around them.</p></div>
+    <div>{checks(['Restrooms and break rooms', 'Commercial water heaters', 'Backflow and gas lines', 'Scheduled service and repairs'])}</div>
+  </div>
+  <div class="split" id="tenant-finish-out">
+    <div><h2>Tenant finish-out</h2><p class="mute">In-fill plumbing for retail, office and restaurant spaces moving into new buildings. We rough in to your layout, work to the GC's schedule and leave it ready for inspection.</p></div>
+    <div>{checks(['Shell-space build-outs', 'Restaurant and salon layouts', 'Works to GC schedules', 'Inspection-ready rough-ins'])}</div>
+  </div>
+</div></section>
+
+<section class="band areas" id="faq"><div class="wrap faq">
+  <h2 style="margin-bottom:12px">Commercial plumbing questions</h2>
+  {faq([('Do you work with general contractors?', 'Yes. On a tenant finish-out we\'re the plumber on the GC\'s team, and we plan our rough-in and finish visits around their schedule.'), ('Can you work around our business hours?', 'Tell us when the space is open and we\'ll plan service visits to keep the disruption small.'), FAQ_GENERAL[1], FAQ_GENERAL[3], FAQ_GENERAL[2]])}
+</div></section>
+{cta_band('Planning a build-out or need service?', 'Send us the address and what you need, and we\'ll come back with a straight quote.', '/request-a-quote/?type=commercial')}
+'''
+
+# ---------------------------------------------------------------- service areas
+areas = f'''<section class="band areas"><div class="wrap agrid">
+  <div class="acopy">
+    <span class="eyebrow">Service areas</span>
+    <h1 style="font-size:clamp(32px,4vw,48px)">Serving all of Northwest Arkansas</h1>
+    <p class="mute">From Bella Vista to Farmington and out to Siloam Springs, ProFlow covers every town in Benton and Washington counties, up and down the I-49 corridor. We're based in Springdale, right in the middle of it.</p>
+    {ZIPFORM}
+    {ctas()}
+  </div>
+  <div class="corr">
+    {part('shield.html')}
+    <ol class="line" id="line"></ol>
+  </div>
+</div></section>
+'''
+
+# ---------------------------------------------------------------- about
+about = f'''<section class="band"><div class="wrap about">
+  <div>
+    <span class="eyebrow">About ProFlow</span>
+    <h1 style="font-size:clamp(32px,4vw,48px)">A local crew that answers the phone</h1>
+    <p class="mute" style="margin-top:16px">ProFlow Plumbing &amp; Supply is a Northwest Arkansas plumbing company built for the way this area is growing: new homes, remodels, and a steady stream of shops, offices and restaurants moving into new spaces. We handle the whole range, from service calls in a single bathroom to commercial build-outs.</p>
+    <p class="mute">ProFlow opened its doors in October 2023, based in Springdale and led by Arkansas master plumber Austin Stamps. Customers keep saying the same thing: Austin picks up the phone, shows up when he says he will, and charges a fair price.</p>
+    <p class="mute">Austin has been a licensed plumber since 2018. He spent more than five years as a journeyman before starting ProFlow, and he now holds an Arkansas master plumber license, the highest level the state issues.</p>
+  </div>
+  {photo('Austin Stamps, owner and master plumber')}
+</div></section>
+<section class="band areas"><div class="wrap">
+  <h2>What you can count on</h2>
+  <div class="vals" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div><b>Licensed and insured</b><span>Arkansas Master Plumber License MP7136.</span></div>
+    <div><b>Straight pricing</b><span>Competitive quotes before we start, with no surprise add-ons.</span></div>
+    <div><b>Quick scheduling</b><span>Regular service usually within a couple of days.</span></div>
+    <div><b>Clean job sites</b><span>We protect floors, test our work and haul off the mess.</span></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <div class="head"><h2>The crew</h2><p class="mute">Real photos of the ProFlow team are coming soon.</p></div>
+  <div class="quotes">{photo('the ProFlow crew with the truck')}{photo('a tech on a job, in ProFlow shirts')}</div>
+</div></section>
+<section class="band areas" id="reviews"><div class="wrap">
+  <div class="head"><h2>What customers are saying</h2><p class="mute">Real reviews from ProFlow's Facebook page.</p></div>
+  {REVIEWS}
+</div></section>
+<section class="band rev"><div class="wrap revin">
+  <div><h2>Worked with ProFlow?</h2><p>A quick Google review helps neighbors find a plumber they can trust, and it means a lot to a young local business.</p></div>
+  <a class="btn" href="/request-a-quote/">Leave a Google review</a><span class="tbd" style="color:var(--ink)">Link once the Google Business Profile is live</span>
+</div></section>
+'''
+
+# ---------------------------------------------------------------- careers
+JOBS = [('Journeyman plumber', 'Lead residential and commercial jobs. Arkansas journeyman license required.'),
+        ('Plumbing apprentice', "Learn the trade on real jobs. We'll help you work toward your license."),
+        ('Service technician', 'Run service calls across NWA. Clean driving record required.')]
+careers = f'''<section class="band"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Careers</span><h1 style="font-size:clamp(32px,4vw,48px)">Careers at ProFlow</h1></div><p class="mute">We're growing and looking for people who take pride in clean, code-right work. Experienced or just starting out, we'd like to hear from you.</p></div>
+  <div class="jobs" id="jobs">{''.join(f'<div class="job"><h3>{t}</h3><p>{d}</p><p><span class="tbd">Confirm this opening</span></p><a class="btn ghost" href="#apply" data-role="{t}">Apply</a></div>' for t, d in JOBS)}</div>
+  <div class="perks"><span class="tbd">Confirm perks: pay range, benefits, company vehicle, training</span><span>Steady work across NWA</span><span>Residential and commercial experience</span></div>
+  <form id="apply" name="careers" method="POST" action="/thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company" novalidate class="apply">
+    <input type="hidden" name="form-name" value="careers"><p hidden><label>Leave blank<input name="company"></label></p>
+    <h3>Apply to join the crew</h3>
+    <label>Name<input id="a-name" name="name" autocomplete="name" required></label>
+    <label>Phone<input id="a-phone" name="phone" type="tel" autocomplete="tel" required></label>
+    <label>Email<input id="a-email" name="email" type="email" autocomplete="email"></label>
+    <label>Position<select id="a-role" name="position"><option>Journeyman plumber</option><option>Plumbing apprentice</option><option>Service technician</option><option>Other / not sure</option></select></label>
+    <label>Arkansas license<select id="a-lic" name="license"><option>None yet</option><option>Apprentice</option><option>Journeyman</option><option>Master</option></select></label>
+    <label>Years in the trade<input id="a-yrs" name="years" inputmode="numeric"></label>
+    <label class="full">Resume (optional, PDF or Word)<input id="a-file" name="resume" type="file" accept=".pdf,.doc,.docx"></label>
+    <label class="full">Tell us about yourself<textarea id="a-msg" name="message" placeholder="Where you've worked, what kind of jobs you like, when you can start"></textarea></label>
+    <p class="err" id="a-err">Please add your name and a phone number.</p>
+    <button class="btn full" type="submit">Send application</button>
+    <p class="ok" id="a-ok" role="status"></p>
+  </form>
+</div></section>
+'''
+
+# ---------------------------------------------------------------- request a quote
+quote = f'''<section class="band dark"><div class="wrap cgrid">
+  <div>
+    <span class="eyebrow" style="color:#4d9bff">Request a quote</span>
+    <h1 style="font-size:clamp(32px,4vw,48px)">Tell us about the job</h1>
+    <p class="mute" style="margin-top:14px">Send a few details and we'll call you back to schedule. For anything urgent, the phone is fastest.</p>
+    <a class="big" href="{TEL}">{PHONE}</a>
+    <div class="cinfo">
+      <div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+      <div><b>Hours</b><span class="tbd">Mon–Fri, 7:30 am–5:00 pm</span></div>
+      <div><b>Service area</b>Bentonville, Rogers, Springdale, Fayetteville and the rest of <a href="/service-areas/">Northwest Arkansas</a></div>
+      <div><b>Office address</b><span class="tbd">Street address, or service-area only</span></div>
+    </div>
+  </div>
+  <form id="quote" name="quote" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company" novalidate>
+    <input type="hidden" name="form-name" value="quote"><p hidden><label>Leave blank<input name="company"></label></p>
+    <h2 style="font-size:24px" class="full">Request a quote</h2>
+    <p class="full mute" style="font-size:14px"><span class="tbd">Will be swapped for ProFlow's Jobber request form once we have the embed code</span></p>
+    <label>Name<input id="q-name" name="name" autocomplete="name" required></label>
+    <label>Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label>
+    <label>Email<input id="q-email" name="email" type="email" autocomplete="email"></label>
+    <label>City<input id="q-city" name="city" autocomplete="address-level2"></label>
+    <label class="full">Type of work<select id="q-type" name="type"><option data-k="residential">Residential repair or service</option><option data-k="remodel">Remodel</option><option data-k="commercial">Commercial</option><option data-k="tenant">Tenant finish-out</option><option>Water heater</option><option>Something else</option></select></label>
+    <label class="full">What's going on?<textarea id="q-msg" name="message" placeholder="For example: kitchen sink drains slowly, home built around 2005"></textarea></label>
+    <p class="err" id="err">Please add your name and a phone number so we can call you back.</p>
+    <button class="btn full" type="submit">Send request</button>
+    <p class="ok" id="ok" role="status"></p>
+  </form>
+</div></section>
+<section class="band areas" id="faq"><div class="wrap faq">
+  <h2 style="margin-bottom:12px">Common questions</h2>
+  {faq(FAQ_GENERAL)}
+</div></section>
+'''
+
+T = ' | ProFlow Plumbing &amp; Supply'
+svc_schema = lambda name, desc, path: {"@context": "https://schema.org", "@type": "Service", "name": name, "description": desc,
+                                       "url": SITE + path, "areaServed": "Northwest Arkansas", "provider": BUSINESS}
+PAGES = [
+    ('/', 'index.html', 'ProFlow Plumbing &amp; Supply | Plumber in Northwest Arkansas',
+     'ProFlow Plumbing &amp; Supply: residential, remodel, commercial and tenant finish-out plumbing in Northwest Arkansas. Bentonville, Rogers, Springdale, Fayetteville and nearby. Call 479-871-5200.', home, None),
+    ('/residential/', 'residential/index.html', 'Residential Plumbing &amp; Remodels in NWA' + T,
+     'Home plumbing repairs, water heaters, drains and kitchen or bath remodel plumbing across Northwest Arkansas. Licensed Arkansas master plumber. Call 479-871-5200.', residential,
+     svc_schema('Residential plumbing and remodels', 'Home plumbing repairs, water heaters, drains and remodel plumbing in Northwest Arkansas.', '/residential/')),
+    ('/commercial/', 'commercial/index.html', 'Commercial Plumbing &amp; Tenant Finish-Out in NWA' + T,
+     'Commercial plumbing service, installs and tenant finish-out for retail, office and restaurant spaces in Northwest Arkansas. Works to GC schedules. Call 479-871-5200.', commercial,
+     svc_schema('Commercial plumbing and tenant finish-out', 'Commercial plumbing service, installs and tenant finish-out in Northwest Arkansas.', '/commercial/')),
+    ('/service-areas/', 'service-areas/index.html', 'Service Areas: All of Northwest Arkansas' + T,
+     'ProFlow serves every town in Benton and Washington counties along the I-49 corridor, from Bella Vista to Farmington. Check your ZIP code.', areas, None),
+    ('/about/', 'about/index.html', 'About ProFlow' + T,
+     'ProFlow Plumbing &amp; Supply is a Springdale-based plumbing company led by Arkansas master plumber Austin Stamps, serving Northwest Arkansas since 2023.', about, None),
+    ('/careers/', 'careers/index.html', 'Plumbing Jobs in Northwest Arkansas' + T,
+     'Join the ProFlow crew. Journeyman plumber, apprentice and service technician openings in Northwest Arkansas. Apply online.', careers, None),
+    ('/request-a-quote/', 'request-a-quote/index.html', 'Request a Quote' + T,
+     'Request a plumbing quote from ProFlow Plumbing &amp; Supply, or call 479-871-5200. Serving all of Northwest Arkansas.', quote, None),
+]
+
+if __name__ == '__main__':
+    for path, out, title, desc, body, schema in PAGES:
+        f = os.path.join(ROOT, out)
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        open(f, 'w').write(page(path, title, desc, body, schema))
+    urls = ''.join(f'<url><loc>{SITE}{p[0]}</loc></url>' for p in PAGES)
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    print('built', len(PAGES), 'pages')

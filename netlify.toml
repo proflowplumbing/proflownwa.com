@@ -6,3 +6,21 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Old and short links to the new pages
+[[redirects]]
+  from = "/services"
+  to = "/residential/"
+  status = 301
+[[redirects]]
+  from = "/contact"
+  to = "/request-a-quote/"
+  status = 301
+[[redirects]]
+  from = "/quote"
+  to = "/request-a-quote/"
+  status = 301
+[[redirects]]
+  from = "/faq"
+  to = "/request-a-quote/#faq"
+  status = 301
