@@ -1,4 +1,4 @@
-"""Line-art street scene (E3 design): house, ProFlow truck, storefront, water main."""
+"""Line-art street scene (E3 design): house, ProFlow van, storefront, water main."""
 INK='#1c2228'; BL='#0a64e6'; PALE='#d3e4fa'; PALE2='#e9f1fc'; SUN='#ffe3a1'; LEAF='#bcd5f5'
 O=(4,3)  # print offset for colour
 def fill(shape,f): return shape.replace('/>',f' fill="{f}" transform="translate({O[0]} {O[1]})"/>')
@@ -31,7 +31,29 @@ def truck(kind="R", mark="/mark.png"):
         o.append(f'<circle cx="{cx}" cy="98.5" r="17.5" fill="{TIRE}"/><circle cx="{cx}" cy="98.5" r="11.5" fill="{RIM}" stroke="{INK}" stroke-width="1.2"/><circle cx="{cx}" cy="98.5" r="6.5" fill="none" stroke="{INK}" stroke-opacity=".45" stroke-width="1"/><circle cx="{cx}" cy="98.5" r="2.6" fill="{INK}"/>')
     return ''.join(o)
 
-def scene(kind="R"):
+def van(mark="/mark.png"):
+    """ProFlow step van, side view facing left, ground at y=116 (proportions from Chase's reference):
+    short sloped nose, tall flat-roofed box, about 195 long and 120 tall."""
+    o=[]
+    TIRE,RIM='#1c2228','#c3ccd6'
+    F,R=38.6,163.9
+    body=(f'<path d="M4 94.5H{F-20.5}A21 21 0 0 1 {F+20.5} 94.5H{R-20.5}A21 21 0 0 1 {R+20.5} 94.5'
+          'H190Q194.5 94.5 194.5 90V2Q194.5 -4 188.5 -4H46Q42 -4 41 0L27 43L3.5 55Q0 57 0 61V90Q0 94.5 4 94.5Z"/>')
+    o.append(body.replace('/>',' fill="#ffffff"/>'))
+    o.append(f'<path d="M0.6 60H194V64.5H0.6Z" fill="{BL}"/>')
+    o.append(line(body))
+    for w in ('<path d="M29.5 41L40.6 4Q41.2 2.5 42.8 2.5H44.5L34.5 41Z"/>','<path d="M39 41L47 11.5Q47.6 9.5 49.6 9.5H60Q61.5 9.5 61.5 11V41Z"/>'):
+        o.append(w.replace('/>',f' fill="{PALE}"/>')+line(w))
+    o.append(line('<path d="M66 -3.5V93M34 46V93M66 3H194"/>').replace('class="ln"','class="ln thin"'))
+    o.append(f'<path d="M53 51H59" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>')
+    o.append(f'<circle cx="7.5" cy="70" r="3.4" fill="{SUN}" stroke="{INK}" stroke-width="1.2"/>')
+    o.append(f'<rect x="-2.5" y="85" width="16" height="9" rx="2" fill="#4a5462"/><rect x="186" y="87.5" width="11" height="7" rx="2" fill="#4a5462"/>')
+    o.append(f'<image href="{mark}" x="112" y="14" width="34" height="34"/>')
+    for cx in (F,R):
+        o.append(f'<circle cx="{cx}" cy="98.8" r="17.2" fill="{TIRE}"/><circle cx="{cx}" cy="98.8" r="10" fill="{RIM}" stroke="{INK}" stroke-width="1.2"/><circle cx="{cx}" cy="98.8" r="2.6" fill="{INK}"/>')
+    return ''.join(o)
+
+def scene(kind="V"):
     o=[]
     sun='<circle cx="1120" cy="150" r="48"/>'
     o.append(both(sun,SUN))
@@ -78,7 +100,8 @@ def scene(kind="R"):
     for x in (864,1010):
         o.append(both(f'<rect x="{x}" y="544" width="78" height="32"/>',PALE,True))
     o.append(both('<rect x="956" y="540" width="40" height="36"/>',PALE,True)+line('<path d="M976 540V576M970 560H972M980 560H982"/>'))
-    o.append('<g transform="translate(430 458)"><g class="truck">'+truck(kind)+'</g></g>')
+    if kind=='V': o.append('<g transform="translate(461 458)"><g class="truck">'+van()+'</g></g>')
+    else: o.append('<g transform="translate(430 458)"><g class="truck">'+truck(kind)+'</g></g>')
     return '\n'.join(o)
 CSS='''.ln{fill:none;stroke:#1c2228;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .thin{stroke-width:1.4;stroke-opacity:.35}

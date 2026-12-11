@@ -99,7 +99,7 @@ STEPS = [('Call or request online', f'Phone {PHONE} or send the quote form. Tell
          ('Get on the schedule fast', 'Most regular service calls are booked within a couple of days, at a time that works for you.'),
          ('Know the price, then we start', 'You get a clear, competitive quote up front. We fix it, test it and clean up before we leave.')]
 STREET = ('<svg class="street" viewBox="0 340 1280 356" preserveAspectRatio="xMidYMax slice" role="img" '
-          'aria-label="Line drawing of a Northwest Arkansas street: a house and a storefront joined by a blue water main, with the ProFlow truck parked between them">'
+          'aria-label="Line drawing of a Northwest Arkansas street: a house and a storefront joined by a blue water main, with the ProFlow van parked between them">'
           + street.scene() + '</svg>')
 
 REVIEWS = '''<div class="quotes">
@@ -130,7 +130,7 @@ home = f'''<section class="hero"><div class="wrap hgrid">
     {ctas()}
     <div class="tline"><span>Licensed master plumber</span><span>Springdale based</span><span>Booked in a couple of days</span></div>
   </div>
-  {photo('Austin with the ProFlow truck')}
+  {photo('Austin with the ProFlow work vehicle')}
 </div></section>
 <section class="trust"><div class="wrap">
   {part('facts.html')}
