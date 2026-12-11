@@ -4,6 +4,7 @@ Run from the repo root:  python3 src/build.py
 It writes index.html and one folder per page (residential/index.html, ...).
 Edit the page text here (or the partials), never the generated HTML.
 """
+import street
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
@@ -97,8 +98,9 @@ def cta_band(h, p, quote='/request-a-quote/'):
 STEPS = [('Call or request online', f'Phone {PHONE} or send the quote form. Tell us what\'s going on and where.'),
          ('Get on the schedule fast', 'Most regular service calls are booked within a couple of days, at a time that works for you.'),
          ('Know the price, then we start', 'You get a clear, competitive quote up front. We fix it, test it and clean up before we leave.')]
-STREET = ('<img class="street" src="/assets/street.svg" width="2138" height="736" loading="lazy" decoding="async" '
-          'alt="Illustrated Northwest Arkansas street: a house and Main Street Market with the ProFlow van driving between them, and a blue water main under the road">')
+STREET = ('<svg class="street" viewBox="0 0 2138 736" preserveAspectRatio="xMidYMax slice" role="img" '
+          'aria-label="Illustrated Northwest Arkansas street: a house and Main Street Market with the ProFlow van driving between them, and a blue water main under the road">'
+          + street.scene() + '</svg>')
 
 REVIEWS = '''<div class="quotes">
     <figure><blockquote>“Great company. Austin shows up when he says he’ll be there and will fix your problem fast and efficiently. Highly recommend!”</blockquote><figcaption><b>Mark B.</b><span>Facebook review, January 2024</span></figcaption></figure>
