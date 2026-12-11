@@ -45,7 +45,7 @@ def van(mark="/mark.png"):
     o.append(line(body))
     for w in ('<path d="M29.5 41L40.6 4Q41.2 2.5 42.8 2.5H44.5L34.5 41Z"/>','<path d="M39 41L47 11.5Q47.6 9.5 49.6 9.5H60Q61.5 9.5 61.5 11V41Z"/>'):
         o.append(both(w,PALE,True))
-    o.append(line('<path d="M66 -3.5V93M34 46V93M66 3H194"/>').replace('class="ln"','class="ln thin"'))
+    o.append(line('<path d="M66 -3.5V93M34 46V74M66 3H194"/>').replace('class="ln"','class="ln thin"'))
     o.append(f'<path d="M53 51H59" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>')
     o.append(fill('<circle cx="7.5" cy="70" r="3.4"/>',SUN)+f'<circle cx="7.5" cy="70" r="3.4" fill="none" stroke="{INK}" stroke-width="1.2"/>')
     o.append(f'<rect x="-2.5" y="85" width="16" height="9" rx="2" fill="#4a5462"/><rect x="186" y="87.5" width="11" height="7" rx="2" fill="#4a5462"/>')
@@ -54,10 +54,98 @@ def van(mark="/mark.png"):
     o.append(f'<image href="{mark}" x="{112+O[0]}" y="{14+O[1]}" width="34" height="34" filter="url(#pfblue)"/>')
     o.append(f'<image href="{mark}" x="112" y="14" width="34" height="34"/>')
     for cx in (F,R):
+        o.append(fill(f'<circle cx="{cx}" cy="98.8" r="17.2"/>',LEAF))
         o.append(f'<circle cx="{cx}" cy="98.8" r="17.2" fill="{TIRE}"/><circle cx="{cx}" cy="98.8" r="10" fill="{RIM}" stroke="{INK}" stroke-width="1.2"/><circle cx="{cx}" cy="98.8" r="2.6" fill="{INK}"/>')
     return ''.join(o)
 
-def scene(kind="V"):
+def tech():
+    """A ProFlow tech walking left toward the house with a toolbox. Feet at y=0, about 56 tall.
+    Built from the scene's own parts: 2px ink outline, flat fill, light offset print colour.
+    No facial features on purpose."""
+    o=[]
+    PANTS='#4a5462'
+    def limb(d,col,w):
+        # an outlined thick stroke: offset colour, ink outline, then the fill colour inside
+        return (f'<path d="{d}" stroke="{LEAF}" stroke-width="{w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate({O[0]} {O[1]})"/>'
+                f'<path d="{d}" stroke="{INK}" stroke-width="{w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+                f'<path d="{d}" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>')
+    def solid(shape,col):
+        return fill(shape,LEAF)+shape.replace('/>',f' fill="{col}"/>')+line(shape)
+    # far arm swings forward, behind the body
+    o.append(limb('M-2 -37L-9 -27',BL,4.5))
+    # legs mid-stride
+    o.append(limb('M2.5 -22L6.5 -4',PANTS,5.5))
+    o.append(limb('M-2.5 -22L-8 -4',PANTS,5.5))
+    # boots
+    o.append(solid('<path d="M-14 0V-1.5Q-14 -5 -10.5 -5H-5.5V0Z"/>',INK))
+    o.append(solid('<path d="M2.5 0V-1.5Q2.5 -5 6 -5H10V0Z"/>',INK))
+    # shirt
+    o.append(solid('<path d="M-6 -42H6Q8.5 -42 8.5 -39.5V-21H-8.5V-39.5Q-8.5 -42 -6 -42Z"/>',BL))
+    # head and cap
+    o.append(solid('<circle cx="-0.5" cy="-49.5" r="6.2"/>','#ffffff'))
+    cap='<path d="M-6.7 -50.2A6.2 6.2 0 0 1 5.7 -50.2Z"/>'
+    o.append(cap.replace('/>',f' fill="{BL}"/>')+line(cap))
+    o.append(f'<path d="M-6.7 -50.2H-11" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>')
+    # near arm down at the side, carrying the toolbox
+    o.append(limb('M3.5 -38L5 -24',BL,4.5))
+    o.append(line('<path d="M1.5 -19.5V-22.5Q1.5 -24.5 3.5 -24.5H8Q10 -24.5 10 -22.5V-19.5"/>'))
+    o.append(solid('<rect x="-1.5" y="-19.5" width="14" height="10" rx="1.5"/>',SUN))
+    o.append(line('<path d="M-1.5 -15.5H12.5"/>').replace('class="ln"','class="ln thin"'))
+    return ''.join(o)
+
+def toon():
+    """Mock only: a ProFlow tech drawn in the big-head cartoon style of Chase's reference sheet
+    (oversized cap and head, big eyes, skinny limbs, chunky sneakers), kept to the scene's palette,
+    2px line and light offset. Standing and waving, wrench in the other hand. Feet at y=0, about 76 tall."""
+    o=[]
+    PANTS='#4a5462'; SKIN='#f4c7a1'; STEEL='#c3ccd6'
+    def limb(d,col,w,off=True):
+        r=''
+        if off: r+=f'<path d="{d}" stroke="{LEAF}" stroke-width="{w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate({O[0]} {O[1]})"/>'
+        return r+(f'<path d="{d}" stroke="{INK}" stroke-width="{w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+                  f'<path d="{d}" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>')
+    def solid(shape,col,off=True):
+        return (fill(shape,LEAF) if off else '')+shape.replace('/>',f' fill="{col}"/>')+line(shape)
+    # hanging arm with a wrench
+    o.append(limb('M-11 -40L-14 -28',SKIN,3.2))
+    o.append(limb('M-14.5 -27L-16.5 -15',STEEL,2.2,False))
+    o.append(solid('<path d="M-19.5 -15.5A3.6 3.6 0 1 0 -13.5 -13.8L-15.6 -14.8L-16.3 -12.5Z"/>',STEEL,False))
+    o.append(solid('<circle cx="-14.3" cy="-27" r="2.7"/>',SKIN,False))
+    # legs and sneakers
+    o.append(limb('M-4.5 -27L-5.5 -6',PANTS,5.5))
+    o.append(limb('M4.5 -27L6.5 -6',PANTS,5.5))
+    o.append(solid('<path d="M-13 0H-1V-2.5Q-1 -6.5 -4.5 -6.5H-8.5Q-13 -6.5 -13 -2Z"/>','#ffffff'))
+    o.append(solid('<path d="M2.5 0H15Q15 -5.5 10.5 -6.5H6Q2.5 -6.5 2.5 -2.5Z"/>','#ffffff'))
+    o.append(f'<path d="M-12.5 -1.5H-1.5M3 -1.5H14.5" stroke="{BL}" stroke-width="1.6"/>')
+    # shirt
+    o.append(solid('<path d="M-8 -46H8Q11.5 -46 12 -42.5L12.8 -25H-12.8L-12 -42.5Q-11.5 -46 -8 -46Z"/>',BL))
+    o.append(line('<path d="M-12.6 -30H12.6"/>').replace('class="ln"','class="ln thin"'))
+    # waving arm: short sleeve, bent elbow, open hand
+    o.append(limb('M11 -42L18.5 -47L20 -58',SKIN,3.2))
+    o.append(solid('<path d="M9 -45.5L13.5 -48.5L16 -44L11.5 -41Z"/>',BL,False))
+    o.append(solid('<ellipse cx="16.9" cy="-59.4" rx="1.6" ry="2.6" transform="rotate(-35 16.9 -59.4)"/>',SKIN,False))
+    o.append(solid('<ellipse cx="20.4" cy="-61.6" rx="3.5" ry="4.6" transform="rotate(10 20.4 -61.6)"/>',SKIN,False))
+    o.append(f'<path d="M19.6 -65.2V-62.6M21.8 -64.9L21.4 -62.4" stroke="{INK}" stroke-width="1" stroke-linecap="round"/>')
+    o.append(f'<path d="M24 -65L26 -66.6M25.4 -61.6H28" stroke="{INK}" stroke-width="1.3" stroke-linecap="round"/>')
+    # big head: ear, face, hair, oversized cap
+    o.append(solid('<circle cx="10.3" cy="-57" r="2.9"/>',SKIN,False))
+    o.append(solid('<ellipse cx="-0.5" cy="-58" rx="12" ry="12.5"/>',SKIN))
+    o.append(f'<path d="M5 -67Q12.5 -66.5 12.2 -58.5L9.6 -61.2L8.4 -57.8Q7.5 -63 5 -67Z" fill="{INK}"/>')
+    o.append(f'<path d="M-11.6 -61.5Q-11 -66 -8 -66.5L-7.6 -62.6L-5.2 -65.6L-3.8 -62.8L-2 -65.8Z" fill="{INK}"/>')
+    cap='<path d="M-13.5 -63.5Q-13 -77 0 -77Q13 -77 13.5 -63.5Z"/>'
+    o.append(solid(cap,BL))
+    o.append(solid('<path d="M-13.5 -63.5Q-22 -64 -25.5 -60.5Q-18 -58.3 -10 -61.2Z"/>',BL,False))
+    o.append(line('<path d="M-2 -76.6Q-5 -70 -4 -63.5"/>').replace('class="ln"','class="ln thin"'))
+    o.append(solid('<circle cx="0" cy="-77.2" r="1.4"/>',BL,False))
+    # face: big eyes, brows, nose, open smile
+    for ex in (-6.5,1.5):
+        o.append(f'<ellipse cx="{ex}" cy="-56.6" rx="2.7" ry="3.4" fill="#ffffff" stroke="{INK}" stroke-width="1.3"/><circle cx="{ex-0.7}" cy="-56.1" r="1.5" fill="{INK}"/>')
+    o.append(f'<path d="M-9 -61.4Q-6.6 -62.9 -4.2 -61.7M-0.8 -61.7Q1.6 -62.9 4 -61.4" stroke="{INK}" stroke-width="1.4" stroke-linecap="round" fill="none"/>')
+    o.append(f'<path d="M-2.6 -54Q-4 -52.6 -2.3 -52.1" stroke="{INK}" stroke-width="1.2" stroke-linecap="round" fill="none"/>')
+    o.append(f'<path d="M-7 -50.6Q-2.6 -50.2 1.6 -51Q0.6 -46.6 -3 -46.6Q-6.2 -46.8 -7 -50.6Z" fill="{INK}"/><path d="M-4.8 -47.4Q-3 -48.8 -0.8 -47.6Q-2.4 -46.7 -3.2 -46.7Q-4.4 -46.7 -4.8 -47.4Z" fill="#e8838a"/>')
+    return ''.join(o)
+
+def scene(kind="V",people=False):
     o=[]
     sun='<circle cx="1120" cy="150" r="48"/>'
     o.append(both(sun,SUN))
@@ -106,6 +194,8 @@ def scene(kind="V"):
     for x in (864,1010):
         o.append(both(f'<rect x="{x}" y="544" width="78" height="32"/>',PALE,True))
     o.append(both('<rect x="956" y="540" width="40" height="36"/>',PALE,True)+line('<path d="M976 540V576M970 560H972M980 560H982"/>'))
+    if people=='toon': o.append('<g transform="translate(424 576)">'+toon()+'</g>')
+    elif people: o.append('<g transform="translate(418 576) scale(1.12)">'+tech()+'</g>')
     if kind=='V': o.append('<g transform="translate(461 458)"><g class="truck">'+van()+'</g></g>')
     else: o.append('<g transform="translate(430 458)"><g class="truck">'+truck(kind)+'</g></g>')
     return '\n'.join(o)
