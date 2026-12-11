@@ -7,7 +7,6 @@ Edit the page text here (or the partials), never the generated HTML.
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
-import street
 
 PHONE, TEL = '479-871-5200', 'tel:+14798715200'
 EMAIL = 'info@proflownwa.com'
@@ -98,9 +97,8 @@ def cta_band(h, p, quote='/request-a-quote/'):
 STEPS = [('Call or request online', f'Phone {PHONE} or send the quote form. Tell us what\'s going on and where.'),
          ('Get on the schedule fast', 'Most regular service calls are booked within a couple of days, at a time that works for you.'),
          ('Know the price, then we start', 'You get a clear, competitive quote up front. We fix it, test it and clean up before we leave.')]
-STREET = ('<svg class="street" viewBox="0 0 2138 736" preserveAspectRatio="xMidYMax slice" role="img" '
-          'aria-label="Line drawing of a Northwest Arkansas street: a house and a storefront joined by a blue water main, with the ProFlow van parked between them">'
-          + street.scene() + '</svg>')
+STREET = ('<img class="street" src="/assets/street.svg" width="2138" height="736" loading="lazy" decoding="async" '
+          'alt="Illustrated Northwest Arkansas street: a house and Main Street Market with the ProFlow van driving between them, and a blue water main under the road">')
 
 REVIEWS = '''<div class="quotes">
     <figure><blockquote>“Great company. Austin shows up when he says he’ll be there and will fix your problem fast and efficiently. Highly recommend!”</blockquote><figcaption><b>Mark B.</b><span>Facebook review, January 2024</span></figcaption></figure>
