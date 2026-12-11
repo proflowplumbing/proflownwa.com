@@ -15,8 +15,17 @@ FB = 'https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/'
 SITE = 'https://proflownwa.com'
 part = lambda n: open(os.path.join(ROOT, 'src', 'partials', n)).read().strip()
 
-NAV = [('/residential/', 'Residential'), ('/commercial/', 'Commercial'), ('/service-areas/', 'Service areas'),
-       ('/about/', 'About'), ('/careers/', 'Careers')]
+NAV = [('/service-areas/', 'Service areas'), ('/about/', 'About'), ('/careers/', 'Careers')]
+# Services menu: (overview page, group label, [(link, title, line, icon path)])
+_I = lambda d: f'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+SVC = [('/residential/', 'For homes', [
+          ('/residential/#repairs', 'Repairs and service', 'Leaks, clogs, water heaters and fixtures', 'M12 3c3.5 4.4 5.5 7.6 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.6 8.5 7.4 12 3z'),
+          ('/residential/#remodels', 'Remodels', 'Kitchen and bath, rough-in to final fixture', 'M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2')]),
+       ('/commercial/', 'For businesses', [
+          ('/commercial/#commercial-service', 'Commercial service', 'Repairs and scheduled service for businesses', 'M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h2M14 10h2M8 13h2M14 13h2M2 21h20'),
+          ('/commercial/#tenant-finish-out', 'Tenant finish-out', 'Plumbing for new retail, office and restaurant spaces', 'M3 4h18v16H3zM3 9h7v11M10 14h11M15 4v5')])]
+CHEV = '<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+PHONE_IC = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.5a11 11 0 0 0 6.9 6.9l1.5-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16.6 16.6 0 0 1 5 5.5a2 2 0 0 1 1.6-2z" fill="currentColor"/></svg>'
 
 BUSINESS = {"@context": "https://schema.org", "@type": "Plumber", "name": "ProFlow Plumbing & Supply", "url": SITE,
             "logo": SITE + "/logo.png", "telephone": "+1-479-871-5200", "email": EMAIL,
@@ -27,6 +36,13 @@ BUSINESS = {"@context": "https://schema.org", "@type": "Plumber", "name": "ProFl
 def page(path, title, desc, body, schema=None):
     cur = lambda href: ' aria-current="page"' if href == path else ''
     nav = ''.join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in NAV)
+    insvc = path in ('/residential/', '/commercial/')
+    item = lambda h, t, d, ic: f'<a class="si" href="{h}"><span class="sic">{_I(ic)}</span><span><b>{t}</b><small>{d}</small></span></a>'
+    ddcols = ''.join(f'<div class="ddc"><a class="ddh" href="{o}"{cur(o)}>{g} <span aria-hidden="true">&rarr;</span></a>' + ''.join(item(*x) for x in xs) + '</div>' for o, g, xs in SVC)
+    dd = (f'<div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="svcmenu"{" data-current" if insvc else ""}>Services{CHEV}</button>'
+          f'<div class="ddp" id="svcmenu"><div class="ddg">{ddcols}</div>'
+          f'<div class="ddf"><span>Not sure what you need? Just tell us what\'s going on.</span><a class="textlink" href="/request-a-quote/">Request a quote</a></div></div></div>')
+    mcols = ''.join(f'<p class="mh"><a href="{o}"{cur(o)}>{g}</a></p>' + ''.join(item(*x) for x in xs) for o, g, xs in SVC)
     ld = json.dumps(schema or BUSINESS, ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -46,12 +62,16 @@ def page(path, title, desc, body, schema=None):
 <body>
 <header><div class="hd">
   <a class="brand" href="/" aria-label="ProFlow Plumbing &amp; Supply home"><img src="/mark.png" alt="" width="38" height="38"><span><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></span></a>
-  <nav aria-label="Main">{nav}</nav>
-  <a class="phone" href="{TEL}">{PHONE}</a>
+  <nav aria-label="Main">{dd}{nav}</nav>
+  <a class="phone" href="{TEL}"><span class="pic">{PHONE_IC}</span><span><small>Call us</small>{PHONE}</span></a>
   <a class="btn" href="/request-a-quote/">Request a quote</a>
-  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
-<nav class="mnav" id="mnav" aria-label="Mobile">{nav}<a href="/request-a-quote/"{cur('/request-a-quote/')}>Request a quote</a><a class="phone" href="{TEL}">Call {PHONE}</a></nav>
+<nav class="mnav" id="mnav" aria-label="Mobile"><div class="mwrap">
+  <p class="mlab">Services</p>{mcols}
+  <div class="mlinks">{nav}</div>
+  <div class="mcta"><a class="btn ghost" href="{TEL}">{PHONE_IC}Call {PHONE}</a><a class="btn" href="/request-a-quote/">Request a quote</a></div>
+</div></nav>
 </header>
 <main>
 {body}

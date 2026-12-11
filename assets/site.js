@@ -6,7 +6,24 @@ const old={'#services':'/residential/','#areas':'/service-areas/','#about':'/abo
 if((location.pathname==='/'||location.pathname==='/index.html')&&old[location.hash])location.replace(old[location.hash]);
 /* mobile menu */
 const hd=document.querySelector('header'),mb=$('menu');
-if(mb)mb.addEventListener('click',()=>{const o=hd.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+const setMenu=o=>{hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.classList.toggle('menu-open',o);
+  if(o)document.documentElement.style.setProperty('--hdh',hd.getBoundingClientRect().bottom+'px')};
+if(mb)mb.addEventListener('click',()=>setMenu(!hd.classList.contains('open')));
+matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches&&hd.classList.contains('open'))setMenu(false)});
+/* header shrinks and gains a shadow once the page scrolls */
+const onScroll=()=>hd.classList.toggle('scrolled',scrollY>8);onScroll();addEventListener('scroll',onScroll,{passive:true});
+/* Services dropdown: opens on hover (with a short grace period) or click; Esc / outside click closes */
+const dd=document.querySelector('.dd'),ddb=dd&&dd.querySelector('.ddb');
+if(dd){let t;const set=o=>{clearTimeout(t);dd.classList.toggle('open',o);ddb.setAttribute('aria-expanded',o)};
+  const hover=matchMedia('(hover:hover)');
+  dd.addEventListener('mouseenter',()=>{if(hover.matches)set(true)});
+  dd.addEventListener('mouseleave',()=>{if(hover.matches){clearTimeout(t);t=setTimeout(()=>set(false),180)}});
+  ddb.addEventListener('click',()=>set(!dd.classList.contains('open')));
+  document.addEventListener('click',e=>{if(!dd.contains(e.target))set(false)});
+  dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){set(false);ddb.focus()}});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open')){setMenu(false);mb.focus()}});
+document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 /* hide the sticky call bar while someone is typing in a form */
 document.addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))document.body.classList.add('typing')});
 document.addEventListener('focusout',()=>document.body.classList.remove('typing'));
