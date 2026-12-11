@@ -185,7 +185,7 @@ header.open .mnav{display:block}
 .howto .mute,.howto .step p{color:#4b525c}
 .num{width:36px;height:36px;border-radius:18px;background:var(--blue);color:#fff;font:800 16px/36px Montserrat,sans-serif;text-align:center}
 .steps.n .step{border:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.street{display:block;width:calc(100% + 2 * max(5vw,16px));max-width:none;margin-inline:calc(-1 * max(5vw,16px));height:auto;aspect-ratio:1280/356;min-height:200px;margin-top:clamp(24px,4vw,40px)}
+.street{display:block;width:calc(100% + 2 * max(5vw,16px));max-width:none;margin-inline:calc(-1 * max(5vw,16px));height:auto;aspect-ratio:2138/736;min-height:220px;margin-top:clamp(24px,4vw,40px)}
 .street .ln{fill:none;stroke:#1c2228;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .street .thin{stroke-width:1.4;stroke-opacity:.35}
 @keyframes flow{to{stroke-dashoffset:-76}}

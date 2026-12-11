@@ -98,7 +98,7 @@ def cta_band(h, p, quote='/request-a-quote/'):
 STEPS = [('Call or request online', f'Phone {PHONE} or send the quote form. Tell us what\'s going on and where.'),
          ('Get on the schedule fast', 'Most regular service calls are booked within a couple of days, at a time that works for you.'),
          ('Know the price, then we start', 'You get a clear, competitive quote up front. We fix it, test it and clean up before we leave.')]
-STREET = ('<svg class="street" viewBox="0 340 1280 356" preserveAspectRatio="xMidYMax slice" role="img" '
+STREET = ('<svg class="street" viewBox="0 0 2138 736" preserveAspectRatio="xMidYMax slice" role="img" '
           'aria-label="Line drawing of a Northwest Arkansas street: a house and a storefront joined by a blue water main, with the ProFlow van parked between them">'
           + street.scene() + '</svg>')
 
