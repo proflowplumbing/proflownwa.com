@@ -41,7 +41,7 @@ def page(path, title, desc, body, schema=None):
     ddcols = ''.join(f'<div class="ddc"><a class="ddh" href="{o}"{cur(o)}>{g} <span aria-hidden="true">&rarr;</span></a>' + ''.join(item(*x) for x in xs) + '</div>' for o, g, xs in SVC)
     dd = (f'<div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="svcmenu"{" data-current" if insvc else ""}>Services{CHEV}</button>'
           f'<div class="ddp" id="svcmenu"><div class="ddg">{ddcols}</div>'
-          f'<div class="ddf"><span>Not sure what you need? Just tell us what\'s going on.</span><a class="textlink" href="/request-a-quote/">Request a quote</a></div></div></div>')
+          f'<div class="ddf"><span>Not sure what you need? Just tell us what\'s going on.</span><a class="textlink" href="/request-a-quote/">Request service</a></div></div></div>')
     mcols = ''.join(f'<p class="mh"><a href="{o}"{cur(o)}>{g}</a></p>' + ''.join(item(*x) for x in xs) for o, g, xs in SVC)
     ld = json.dumps(schema or BUSINESS, ensure_ascii=False)
     return f'''<!DOCTYPE html>
@@ -64,13 +64,13 @@ def page(path, title, desc, body, schema=None):
   <a class="brand" href="/" aria-label="ProFlow Plumbing &amp; Supply home"><img src="/mark.png" alt="" width="38" height="38"><span><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></span></a>
   <nav aria-label="Main">{dd}{nav}</nav>
   <a class="phone" href="{TEL}"><span class="pic">{PHONE_IC}</span><span>{PHONE}</span></a>
-  <a class="btn" href="/request-a-quote/">Request a quote</a>
+  <a class="btn" href="/request-a-quote/">Request service</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
 <nav class="mnav" id="mnav" aria-label="Mobile"><div class="mwrap">
   <p class="mlab">Services</p>{mcols}
   <div class="mlinks">{nav}</div>
-  <div class="mcta"><a class="btn ghost" href="{TEL}">{PHONE_IC}Call {PHONE}</a><a class="btn" href="/request-a-quote/">Request a quote</a></div>
+  <div class="mcta"><a class="btn ghost" href="{TEL}">{PHONE_IC}Call {PHONE}</a><a class="btn" href="/request-a-quote/">Request service</a></div>
 </div></nav>
 </header>
 <main>
@@ -81,11 +81,11 @@ def page(path, title, desc, body, schema=None):
     <div><div class="lockup foot" role="img" aria-label="ProFlow Plumbing &amp; Supply"><img src="/mark.png" alt=""><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></div><p style="margin-top:14px">Residential, remodel and commercial plumbing in Northwest Arkansas.</p></div>
     <div><h4>Services</h4><ul><li><a href="/residential/">Residential repairs</a></li><li><a href="/residential/#remodels">Remodels</a></li><li><a href="/commercial/">Commercial</a></li><li><a href="/commercial/#tenant-finish-out">Tenant finish-out</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/careers/">Careers</a></li><li><a href="/request-a-quote/#faq">FAQ</a></li><li><a href="{FB}">Facebook</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="/request-a-quote/">Request a quote</a></li><li>Northwest Arkansas</li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="/request-a-quote/">Request service or a quote</a></li><li>Northwest Arkansas</li></ul></div>
   </div>
   <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply</span><span>Licensed and insured: Arkansas Master Plumber License MP7136</span></div>
 </div></footer>
-<div class="callbar" aria-label="Contact ProFlow"><a class="btn ghost" href="{TEL}">Call</a><a class="btn" href="/request-a-quote/">Request a quote</a></div>
+<div class="callbar" aria-label="Contact ProFlow"><a class="btn ghost" href="{TEL}">Call</a><a class="btn" href="/request-a-quote/">Request service</a></div>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
@@ -96,8 +96,8 @@ def photo(label, cls=''):
     return f'<div class="photo {cls}"><span class="tbd">Photo: {label}</span></div>'
 
 
-def ctas(quote='/request-a-quote/'):
-    return f'<div class="ctas"><a class="btn" href="{quote}">Request a quote</a><a class="btn ghost" href="{TEL}">Call {PHONE}</a></div>'
+def ctas(quote='/request-a-quote/', label='Request service'):
+    return f'<div class="ctas"><a class="btn" href="{quote}">{label}</a><a class="btn ghost" href="{TEL}">Call {PHONE}</a></div>'
 
 
 def checks(items):
@@ -108,16 +108,18 @@ def faq(items, open_first=True):
     return ''.join(f'<details{" open" if (i == 0 and open_first) else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(items))
 
 
-def cta_band(h, p, quote='/request-a-quote/'):
+def cta_band(h, p, quote='/request-a-quote/', label='Request service'):
     return f'''<section class="band cta"><div class="wrap ctain">
   <div><h2>{h}</h2><p>{p}</p></div>
-  {ctas(quote)}
+  {ctas(quote, label)}
 </div></section>'''
 
 
-STEPS = [('Call or request online', f'Phone {PHONE} or send the quote form. Tell us what\'s going on and where.'),
-         ('Get on the schedule fast', 'Most regular service calls are booked within a couple of days, at a time that works for you.'),
-         ('Know the price, then we start', 'You get a clear, competitive quote up front. We fix it, test it and clean up before we leave.')]
+TBD = lambda t: f'<span class="tbd">{t}</span>'   # wording that waits on Austin confirming how he uses Jobber
+STEPS = [('Request service', f'Call {PHONE} or <a href="/request-a-quote/">request online</a>. Tell us what\'s going on and where{TBD(", and add a photo if you can")}.'),
+         ('Get on the schedule fast', f'Most service calls are booked within a couple of days, at a time that works for you.{TBD(" You\'ll get a text when we\'re on the way.")}'),
+         ('Approve the price first', f'A clear, competitive quote before any work starts{TBD(", right on your phone")}. Nothing happens until you say yes.'),
+         ('Pay and done', f'We fix it, test it and clean up.{TBD(" Pay by card before we leave, and the receipt lands in your inbox.")}')]
 STREET = ('<svg class="street" viewBox="0 0 2138 736" preserveAspectRatio="xMidYMax slice" role="img" '
           'aria-label="Illustrated Northwest Arkansas street: a house and Main Street Market with the ProFlow van driving between them, and a blue water main under the road">'
           + street.scene() + '</svg>')
@@ -238,7 +240,7 @@ commercial = f'''<section class="hero phero"><div class="wrap hgrid">
     <span class="eyebrow">Commercial plumbing</span>
     <h1>Commercial plumbing and tenant finish-outs in Northwest Arkansas</h1>
     <p class="lede">Service and installs for shops, offices and restaurants, plus the plumbing for new spaces as NWA keeps growing. We work to your schedule and your general contractor's.</p>
-    {ctas('/request-a-quote/?type=commercial')}
+    {ctas('/request-a-quote/?type=commercial', 'Get a quote')}
   </div>
   {photo('ProFlow crew on a commercial build-out')}
 </div></section>
@@ -254,11 +256,20 @@ commercial = f'''<section class="hero phero"><div class="wrap hgrid">
   </div>
 </div></section>
 
+<section class="band"><div class="wrap">
+  <div class="head"><h2>Easy to work with on the business side</h2><p class="mute">Property managers, owners and GCs get a plumber who runs like a business, not a guy in a truck.</p></div>
+  <div class="vals" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+    <div><b>Quotes your team can approve</b><span>Clear, itemized quotes by email{TBD(' that a manager can approve online')}.</span></div>
+    <div><b>Invoices that fit your books</b><span>{TBD('Invoices emailed straight to whoever pays them, and card or check accepted.')}</span></div>
+    <div><b>A record of every visit</b><span>{TBD('Job notes and photos kept for each location')}, so the next visit starts where the last one ended.</span></div>
+    <div><b>Planned around your hours</b><span>Service visits scheduled when the space is closed or quiet, to keep the disruption small.</span></div>
+  </div>
+</div></section>
 <section class="band areas" id="faq"><div class="wrap faq">
   <h2 style="margin-bottom:12px">Commercial plumbing questions</h2>
   {faq([('Do you work with general contractors?', 'Yes. On a tenant finish-out we\'re the plumber on the GC\'s team, and we plan our rough-in and finish visits around their schedule.'), ('Can you work around our business hours?', 'Tell us when the space is open and we\'ll plan service visits to keep the disruption small.'), FAQ_GENERAL[1], FAQ_GENERAL[3], FAQ_GENERAL[2]])}
 </div></section>
-{cta_band('Planning a build-out or need service?', 'Send us the address and what you need, and we\'ll come back with a straight quote.', '/request-a-quote/?type=commercial')}
+{cta_band('Planning a build-out or need service?', 'Send us the address and what you need, and we\'ll come back with a straight quote.', '/request-a-quote/?type=commercial', 'Get a quote')}
 '''
 
 # ---------------------------------------------------------------- service areas
@@ -294,6 +305,7 @@ about = f'''<section class="band"><div class="wrap about">
     <div><b>Licensed and insured</b><span>Arkansas Master Plumber License MP7136.</span></div>
     <div><b>Straight pricing</b><span>Competitive quotes before we start, with no surprise add-ons.</span></div>
     <div><b>Quick scheduling</b><span>Regular service usually within a couple of days.</span></div>
+    <div><b>Organized from start to finish</b><span>{TBD('Text updates, quotes and invoices by email, and a record of every job, so the next visit starts where the last one ended.')}</span></div>
     <div><b>Clean job sites</b><span>We protect floors, test our work and haul off the mess.</span></div>
   </div>
 </div></section>
@@ -340,9 +352,10 @@ careers = f'''<section class="band"><div class="wrap">
 # ---------------------------------------------------------------- request a quote
 quote = f'''<section class="band dark"><div class="wrap cgrid">
   <div>
-    <span class="eyebrow" style="color:#4d9bff">Request a quote</span>
+    <span class="eyebrow" style="color:#4d9bff">Request service or a quote</span>
     <h1 style="font-size:clamp(32px,4vw,48px)">Tell us about the job</h1>
     <p class="mute" style="margin-top:14px">Send a few details and we'll call you back to schedule. For anything urgent, the phone is fastest.</p>
+    <ol class="next"><li><b>We call you back</b><span>{TBD('Usually the same business day,')} to ask a few questions and set a time.</span></li><li><b>You get the price first</b><span>A clear quote before any work starts{TBD(', which you can approve on your phone')}.</span></li><li><b>We do the work</b><span>Fixed, tested and cleaned up{TBD(', and you pay on the spot by card')}.</span></li></ol>
     <a class="big" href="{TEL}">{PHONE}</a>
     <div class="cinfo">
       <div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div>
@@ -353,7 +366,7 @@ quote = f'''<section class="band dark"><div class="wrap cgrid">
   </div>
   <form id="quote" name="quote" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company" novalidate>
     <input type="hidden" name="form-name" value="quote"><p hidden><label>Leave blank<input name="company"></label></p>
-    <h2 style="font-size:24px" class="full">Request a quote</h2>
+    <h2 style="font-size:24px" class="full">Request service or a quote</h2>
     <p class="full mute" style="font-size:14px"><span class="tbd">Will be swapped for ProFlow's Jobber request form once we have the embed code</span></p>
     <label>Name<input id="q-name" name="name" autocomplete="name" required></label>
     <label>Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label>
@@ -390,8 +403,8 @@ PAGES = [
      'ProFlow Plumbing &amp; Supply is a Springdale-based plumbing company led by Arkansas master plumber Austin Stamps, serving Northwest Arkansas since 2023.', about, None),
     ('/careers/', 'careers/index.html', 'Plumbing Jobs in Northwest Arkansas' + T,
      'Join the ProFlow crew. Journeyman plumber, apprentice and service technician openings in Northwest Arkansas. Apply online.', careers, None),
-    ('/request-a-quote/', 'request-a-quote/index.html', 'Request a Quote' + T,
-     'Request a plumbing quote from ProFlow Plumbing &amp; Supply, or call 479-871-5200. Serving all of Northwest Arkansas.', quote, None),
+    ('/request-a-quote/', 'request-a-quote/index.html', 'Request Service or a Quote' + T,
+     'Request plumbing service or a quote from ProFlow Plumbing &amp; Supply, or call 479-871-5200. Serving all of Northwest Arkansas.', quote, None),
 ]
 
 if __name__ == '__main__':
