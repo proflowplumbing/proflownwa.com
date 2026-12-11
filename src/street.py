@@ -48,9 +48,9 @@ def van(mark="/mark.png"):
     o.append(f'<path d="M53 51H59" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>')
     o.append(f'<circle cx="7.5" cy="70" r="3.4" fill="{SUN}" stroke="{INK}" stroke-width="1.2"/>')
     o.append(f'<rect x="-2.5" y="85" width="16" height="9" rx="2" fill="#4a5462"/><rect x="186" y="87.5" width="11" height="7" rx="2" fill="#4a5462"/>')
-    # PF mark with the same offset print colour as the rest of the scene (blue copy nudged down-right)
-    o.append(f'<filter id="pfblue" x="0" y="0" width="1" height="1"><feFlood flood-color="{BL}"/><feComposite in2="SourceAlpha" operator="in"/></filter>')
-    o.append(f'<image href="{mark}" x="{112+O[0]*.8}" y="{14+O[1]*.8}" width="34" height="34" filter="url(#pfblue)"/>')
+    # PF mark with the same offset print colour as the rest of the scene (light blue copy nudged down-right, like the market sign)
+    o.append(f'<filter id="pfblue" x="0" y="0" width="1" height="1"><feFlood flood-color="{PALE}"/><feComposite in2="SourceAlpha" operator="in"/></filter>')
+    o.append(f'<image href="{mark}" x="{112+O[0]}" y="{14+O[1]}" width="34" height="34" filter="url(#pfblue)"/>')
     o.append(f'<image href="{mark}" x="112" y="14" width="34" height="34"/>')
     for cx in (F,R):
         o.append(f'<circle cx="{cx}" cy="98.8" r="17.2" fill="{TIRE}"/><circle cx="{cx}" cy="98.8" r="10" fill="{RIM}" stroke="{INK}" stroke-width="1.2"/><circle cx="{cx}" cy="98.8" r="2.6" fill="{INK}"/>')
