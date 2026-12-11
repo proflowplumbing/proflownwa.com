@@ -59,11 +59,11 @@ nav a:hover{color:var(--blue)}
 /* areas */
 .agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 56px;align-items:start}
 .acopy p{margin-top:14px}
-.zip{display:block;margin-top:28px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px}
+form.zip{display:block;margin-top:28px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,2.5vw,28px)}
 .zip label{font:700 18px/1.3 Montserrat,sans-serif}
 .ziprow{display:flex;gap:10px;margin-top:12px}
-.ziprow input{flex:1 1 auto;max-width:240px}
-.zipres{margin-top:12px;font-weight:500;min-height:1.6em}
+.ziprow input{flex:1 1 auto}.ziprow .btn{flex:none}
+.zipres{margin:0;font-weight:500}.zipres:not(:empty){margin-top:12px}.zipres a{white-space:nowrap}
 .zipres.yes{color:light-dark(#0b7a3b,#5fd68f)}.zipres.no{color:var(--mute)}
 .corr{position:relative}
 .shield{display:flex;align-items:center;gap:10px;font:700 15px Montserrat,sans-serif;color:var(--mute);margin-bottom:10px}
