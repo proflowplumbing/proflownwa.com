@@ -283,3 +283,4 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 .next span{color:#a9b1bc}
 .tbd{color:#101214!important}
 .step a{color:inherit}
+.hl{color:var(--blue)}
