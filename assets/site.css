@@ -213,6 +213,8 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 header.scrolled{border-bottom-color:transparent;box-shadow:0 1px 0 rgba(16,18,20,.04),0 6px 20px rgba(16,18,20,.07)}
 header.scrolled .hd{padding-block:6px}
 header.scrolled .brand img{height:32px}
+.brand small{max-height:16px;overflow:hidden;transition:max-height .25s,opacity .2s}
+header.scrolled .brand small{max-height:0;opacity:0}
 nav[aria-label=Main]{display:flex;align-items:center;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
 nav[aria-label=Main]>a,.ddb{position:relative;text-decoration:none;padding:10px 0;white-space:nowrap}
 nav[aria-label=Main]>a::after,.ddb::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
@@ -271,4 +273,4 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
   body.menu-open .callbar{transform:translateY(110%)}
 }
 @media(max-width:860px){.menu{margin-left:auto;margin-right:-8px}}
-@media(prefers-reduced-motion:reduce){header,.hd,.brand img,.ddp,.chev,.menu span,.mnav,nav[aria-label=Main]>a::after,.ddb::after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){header,.hd,.brand img,.brand small,.ddp,.chev,.menu span,.mnav,nav[aria-label=Main]>a::after,.ddb::after{transition:none!important}}
