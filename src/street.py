@@ -88,31 +88,27 @@ def organic(key, light, dark, rim=None, w=L, hi=False):
     return o+f'<path d="{outer}" fill="none" stroke="{rim or NAVY}" stroke-width="{w}" stroke-linejoin="round"/>'
 
 def ctree(key, tx, tw, top):
-    """Tree: straight trunk, canopy built from true circles (fitted to the reference's bumps by
-    measure_street.py) over a core polygon; darker lower half also from circles; navy rim around
-    the union; a thin highlight on the upper-left of each circle that shows on the outline."""
+    """Tree, drawn like the bushes: straight trunk, canopy made only of true circles (outline circles
+    fitted to the reference's bumps by measure_street.py, plus inner circles that fill the middle and
+    never reach the rim). Navy circles at r+L/2 under light circles at r-L/2 give one clean rim around
+    the union; the darker lower half is circles too, clipped inside; a thin highlight sits on each
+    outline circle's upper-left where that circle is the outer edge."""
     import math
     trunk=(f'<path d="M{tx-tw/2-5} 556Q{tx-tw/2} 548 {tx-tw/2} 536V{top}H{tx+tw/2}V536Q{tx+tw/2} 548 {tx+tw/2+5} 556Z" fill="#155fb0" '
            f'stroke="{NAVY}" stroke-width="{L}" stroke-linejoin="round"/>')
-    C=SH[key]['lobes']['c']; core='M'+'L'.join(f'{x} {y}' for x,y in SH[key]['lobes']['core'])+'Z'
-    D=SH[key]['dlobes']['c']; dcore='M'+'L'.join(f'{x} {y}' for x,y in SH[key]['dlobes']['core'])+'Z'
+    C=SH[key]['lobes']['c']; I=SH[key]['lobes']['in']; D=SH[key]['dlobes']['c']
+    dbody=SH[key]['dlobes']['body'][0]   # under the dark bumps, down past the canopy (clipped by it)
     light,dark='#acd1f7','#82b7f1'
     o=trunk+''.join(f'<circle cx="{x}" cy="{y}" r="{r+L/2}" fill="{NAVY}"/>' for x,y,r in C)
-    o+=f'<path d="{core}" fill="{NAVY}" stroke="{NAVY}" stroke-width="{L}" stroke-linejoin="round"/>'
-    o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r-L/2}" fill="{light}"/>' for x,y,r in C)+f'<path d="{core}" fill="{light}"/>'
+    o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r-L/2}" fill="{light}"/>' for x,y,r in C)
+    o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{light}"/>' for x,y,r in I)
     cid=uid('t')
-    o+=f'<clipPath id="{cid}">'+''.join(f'<circle cx="{x}" cy="{y}" r="{r-L/2}"/>' for x,y,r in C)+f'<path d="{core}"/></clipPath><g clip-path="url(#{cid})">'
-    o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{dark}"/>' for x,y,r in D)+f'<path d="{dcore}" fill="{dark}"/>'
-    P=SH[key]['lobes']['core']
-    def in_core(px,py):
-        c=False
-        for (x1,y1),(x2,y2) in zip(P,P[1:]+P[:1]):
-            if (y1>py)!=(y2>py) and px<x1+(py-y1)*(x2-x1)/(y2-y1): c=not c
-        return c
+    o+=(f'<clipPath id="{cid}">'+''.join(f'<circle cx="{x}" cy="{y}" r="{r-L/2}"/>' for x,y,r in C)
+        +''.join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x,y,r in I)+f'</clipPath><g clip-path="url(#{cid})">')
+    o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{dark}"/>' for x,y,r in D)+f'<path d="{dbody}" fill="{dark}"/>'
     for x,y,r in C:   # highlight only where this circle is the outer edge, above the dark half
         a=math.radians(233); px,py=x+(r+2)*math.cos(a),y+(r+2)*math.sin(a)
-        if in_core(px,py) or any((px-u)**2+(py-v)**2<w*w for u,v,w in C if (u,v,w)!=(x,y,r)): continue
-        if any((px-u)**2+(py-v)**2<w*w for u,v,w in D): continue
+        if any((px-u)**2+(py-v)**2<w*w for u,v,w in C+I+D if (u,v,w)!=(x,y,r)): continue
         rr=r-6.5; a0,a1=math.radians(205),math.radians(262)
         o+=(f'<path d="M{x+rr*math.cos(a0):.1f} {y+rr*math.sin(a0):.1f}A{rr} {rr} 0 0 1 {x+rr*math.cos(a1):.1f} {y+rr*math.sin(a1):.1f}" '
             f'fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="3.2" stroke-linecap="round"/>')
