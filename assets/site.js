@@ -68,10 +68,26 @@ zf.addEventListener('submit',e=>{e.preventDefault();
   const z=zi.value.trim();zr.className='zipres';
   if(!/^\d{5}$/.test(z)){zr.textContent='Enter a 5-digit ZIP code.';zr.classList.add('no');return}
   const t=zips[z];
-  if(t){zr.innerHTML=`Yes! We serve ${t}. Call <a href="tel:+14798715200">479-871-5200</a> or <a href="/request-a-quote/">request a quote</a>.`;zr.classList.add('yes');
+  if(t){zr.innerHTML=`Yes! We serve ${t}. Call <a href="tel:+14798715200">479-871-5200</a> or <a href="/request-a-quote/">request service</a>.`;zr.classList.add('yes');
     sendDrop(t)}
   else{zr.innerHTML='That ZIP is outside our usual area, but give us a call at <a href="tel:+14798715200">479-871-5200</a> and we\'ll see what we can do.';zr.classList.add('no')}
-});}
+});
+/* use my location: checked in the browser against the county outlines, nothing is sent anywhere */
+const lb=$('locb');
+if(lb&&!('geolocation' in navigator))lb.hidden=true;
+if(lb)lb.addEventListener('click',()=>{const A=window.PFAREA;if(!A)return;
+  zr.className='zipres';zr.textContent='Finding your location…';lb.setAttribute('aria-busy','true');
+  navigator.geolocation.getCurrentPosition(pos=>{lb.removeAttribute('aria-busy');
+    const la=pos.coords.latitude,lo=pos.coords.longitude;
+    const inside=A.polys.some(P=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[yi,xi]=P[i],[yj,xj]=P[j];if((yi>la)!=(yj>la)&&lo<(xj-xi)*(la-yi)/(yj-yi)+xi)c=!c}return c});
+    const kx=Math.cos(la*Math.PI/180);let best=null,bd=1e9;
+    for(const[n,a,o]of A.towns){const d=(a-la)**2+((o-lo)*kx)**2;if(d<bd){bd=d;best=n}}
+    const miles=Math.sqrt(bd)*69;
+    if(inside){zr.innerHTML=`Yes! You're near ${best}, and we serve your area. Call <a href="tel:+14798715200">479-871-5200</a> or <a href="/request-a-quote/">request service</a>.`;zr.classList.add('yes');sendDrop(best)}
+    else if(miles<15){zr.innerHTML=`You're just outside our usual area, near ${best}. Give us a call at <a href="tel:+14798715200">479-871-5200</a> and we'll see what we can do.`;zr.classList.add('no')}
+    else{zr.innerHTML='Looks like you\'re outside Northwest Arkansas right now. Enter the ZIP code of the property instead.';zr.classList.add('no')}
+  },()=>{lb.removeAttribute('aria-busy');zr.textContent='We couldn\'t get your location. Enter your ZIP code instead.';zr.classList.add('no')},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})});
+}
 /* forms: required fields; on a local preview nothing is sent */
 const live=/(proflownwa\.com|netlify\.app)$/.test(location.hostname);
 const wire=(id,okId,errId,nId,pId,msg)=>{const f=$(id);if(!f)return;const ok=$(okId),err=$(errId);

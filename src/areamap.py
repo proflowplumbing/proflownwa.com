@@ -132,3 +132,10 @@ def town_list():
         names = sorted(t[0] for t in TOWNS if t[3] == co)
         out.append(f'<div><h3>{co} County</h3><p>{", ".join(names)}</p></div>')
     return '<div class="tlist">' + ''.join(out) + '</div>'
+
+def js_data():
+    """Towns + simplified county outlines in lat/lon, for the 'use my location' check (runs in the browser only)."""
+    inv = lambda x, y: [round(LAT0 - y / K, 4), round(x / KX + LON0, 4)]
+    polys = [[inv(x, y) for x, y in ring(poly, 3)] for poly in D['counties'].values()]
+    towns = [[n, la, lo] for n, la, lo, *_ in TOWNS]
+    return 'window.PFAREA=' + json.dumps({'towns': towns, 'polys': polys}, separators=(',', ':')) + ';\n'

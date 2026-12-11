@@ -87,7 +87,7 @@ def page(path, title, desc, body, schema=None):
   <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply</span><span>Licensed and insured: Arkansas Master Plumber License MP7136</span></div>
 </div></footer>
 <div class="callbar" aria-label="Contact ProFlow"><a class="btn ghost" href="{TEL}">Call</a><a class="btn" href="/request-a-quote/">Request Service</a></div>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/area.js" defer></script><script src="/assets/site.js" defer></script>
 </body>
 </html>
 '''
@@ -132,7 +132,7 @@ REVIEWS = '''<div class="quotes">
 
 ZIPFORM = '''<form class="zip" id="zipf" novalidate>
       <label for="zip">Do we serve your area?</label>
-      <div class="ziprow"><input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="Enter your ZIP code" autocomplete="postal-code"><button class="btn" type="submit">Check</button></div>
+      <div class="ziprow"><input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="ZIP code" autocomplete="postal-code" aria-label="ZIP code"><button class="btn" type="submit">Check</button><button class="locb" id="locb" type="button"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>Use my location</button></div>
       <p class="zipres" id="zipres" role="status" aria-live="polite"></p>
     </form>'''
 
@@ -416,5 +416,6 @@ if __name__ == '__main__':
         os.makedirs(os.path.dirname(f), exist_ok=True)
         open(f, 'w').write(page(path, title, desc, body, schema))
     urls = ''.join(f'<url><loc>{SITE}{p[0]}</loc></url>' for p in PAGES)
+    open(os.path.join(ROOT, 'assets', 'area.js'), 'w').write(areamap.js_data())
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     print('built', len(PAGES), 'pages')
