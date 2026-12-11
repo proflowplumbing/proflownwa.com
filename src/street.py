@@ -7,7 +7,31 @@ def both(shape,f,base=False):
     s=''
     if base: s+=shape.replace('/>',' fill="#ffffff"/>')
     return s+fill(shape,f)+line(shape)
-def scene():
+def truck(kind="R", mark="/mark.png"):
+    """ProFlow truck, side view facing left, ground at y=116.
+    Drawn to real full-size crew-cab proportions (about 42 units per metre):
+    5.9 m long, 2 m tall, 3.7 m wheelbase, 0.8 m wheels on 20 in rims."""
+    o=[]
+    TIRE,RIM='#1c2228','#c3ccd6'
+    def arch(x0,x1): return f"L{x0} 97L{x0+2} 80Q{x0+3} 76 {x0+7} 76H{x1-7}Q{x1-3} 76 {x1-2} 80L{x1} 97"
+    body=('<path d="M10 97'+arch(20,68)+'H176'+arch(176,224)+
+          'H250Q255 97 255 92V59H172L170 37Q169 33 165 33H113Q108 33 105 36L84 57L12 60Q6 60.5 5 64L4 90Q4 97 10 97Z"/>')
+    o.append(body.replace('/>',' fill="#ffffff"/>'))
+    o.append(line(body))
+    for w in ('<path d="M92 55L106 38Q108 36 111 36H131V55Z"/>','<path d="M136 36H162Q165 36 165.5 39L167 55H136Z"/>'):
+        o.append(w.replace('/>',f' fill="{PALE}"/>')+line(w))
+    o.append(line('<path d="M88 58V95M133.5 55V95M171 59V95M250 61V95"/>').replace('class="ln"','class="ln thin"'))
+    o.append(f'<path d="M5 62.5H18L17 65.5H4.8Z" fill="{SUN}"/>')
+    o.append(f'<rect x="250.5" y="62" width="3.5" height="10" rx="1" fill="#c8453b"/>')
+    o.append(f'<rect x="1.5" y="85" width="19" height="9" rx="2" fill="#4a5462"/><rect x="244" y="87" width="13" height="7" rx="2" fill="#4a5462"/>')
+    o.append(f'<rect x="85" y="49" width="8" height="6" rx="1.5" fill="#4a5462"/>')
+    o.append(f'<path d="M122 63H128M156 63H162" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>')
+    o.append(f'<image href="{mark}" x="99" y="64" width="20" height="20"/>')
+    for cx in (44,200):
+        o.append(f'<circle cx="{cx}" cy="98.5" r="17.5" fill="{TIRE}"/><circle cx="{cx}" cy="98.5" r="11.5" fill="{RIM}" stroke="{INK}" stroke-width="1.2"/><circle cx="{cx}" cy="98.5" r="6.5" fill="none" stroke="{INK}" stroke-opacity=".45" stroke-width="1"/><circle cx="{cx}" cy="98.5" r="2.6" fill="{INK}"/>')
+    return ''.join(o)
+
+def scene(kind="R"):
     o=[]
     sun='<circle cx="1120" cy="150" r="48"/>'
     o.append(both(sun,SUN))
@@ -54,23 +78,7 @@ def scene():
     for x in (864,1010):
         o.append(both(f'<rect x="{x}" y="544" width="78" height="32"/>',PALE,True))
     o.append(both('<rect x="956" y="540" width="40" height="36"/>',PALE,True)+line('<path d="M976 540V576M970 560H972M980 560H982"/>'))
-    # pickup truck: real proportions, no rack, plain livery
-    o.append('<g transform="translate(430 458)"><g class="truck">')
-    body='<path d="M12 96H250Q256 96 256 90V58H164V36Q164 30 158 30H108Q102 30 99 35L83 58H16Q8 58 7 65L6 90Q6 96 12 96Z"/>'
-    o.append(body.replace('/>',' fill="#ffffff"/>'))
-    o.append(f'<path d="M6 84H256V88H6Z" fill="{BL}"/>')
-    for cx in (50,212): o.append(f'<path d="M{cx-25} 96A25 25 0 0 1 {cx+25} 96Z" fill="#ffffff"/>')
-    o.append(line(body))
-    o.append(both('<path d="M90 56L102 38Q104 35 108 35H128V56Z"/>',PALE,True))
-    o.append(both('<path d="M134 35H155Q159 35 159 39V56H134Z"/>',PALE,True))
-    o.append(line('<path d="M131 58V94M164 58V94M86 60V94M170 64H250M250 60V94"/>').replace('class="ln"','class="ln thin"'))
-    o.append(line('<path d="M120 64H126M152 64H158"/>'))
-    o.append(f'<rect x="6" y="66" width="7" height="6" rx="1.5" fill="{SUN}"/>')
-    o.append('<image href="/mark.png" x="97" y="61" width="20" height="20"/>')
-    for cx in (50,212):
-        o.append(f'<path class="ln" d="M{cx-25} 96A25 25 0 0 1 {cx+25} 96"/>')
-        o.append(f'<circle cx="{cx}" cy="98" r="18" fill="{INK}"/><circle cx="{cx}" cy="98" r="10" fill="#e9eef4"/><circle cx="{cx}" cy="98" r="3" fill="{INK}"/>')
-    o.append('</g></g>')
+    o.append('<g transform="translate(430 458)"><g class="truck">'+truck(kind)+'</g></g>')
     return '\n'.join(o)
 CSS='''.ln{fill:none;stroke:#1c2228;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .thin{stroke-width:1.4;stroke-opacity:.35}
