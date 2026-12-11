@@ -68,7 +68,9 @@ def scene(kind="V"):
     def tree(x,base,r,h):
         # original round canopy; the trunk now runs up to meet the bottom of the leaves
         cy=base-h-r
-        return line(f'<path d="M{x} {base}V{cy+r}"/>')+both(f'<circle cx="{x}" cy="{cy}" r="{r}"/>',LEAF,True)
+        c=f'<circle cx="{x}" cy="{cy}" r="{r}"/>'
+        # colour first, then the trunk, then the outline, so the trunk meets the leaves above the offset colour
+        return c.replace('/>',' fill="#ffffff"/>')+fill(c,LEAF)+line(f'<path d="M{x} {base}V{cy+r}"/>')+line(c)
     for t in ((58,496,22,18),(792,458,22,16),(1168,447,24,18),(1212,446,14,14)): o.append(tree(*t))
     # street + ground
     o.append('<rect x="-10" y="576" width="1300" height="130" fill="#ffffff"/>')
@@ -89,9 +91,9 @@ def scene(kind="V"):
         o.append(both(f'<rect x="{x}" y="508" width="36" height="38" rx="2"/>',PALE,True))
         o.append(line(f'<path d="M{x+18} 508V546M{x} 527H{x+36}"/>'))
     o.append(f'<path d="M222 576V540A18 18 0 0 1 258 540V576Z" fill="{BL}"/>'+line('<path d="M222 576V540A18 18 0 0 1 258 540V576Z"/>'))
-    o.append(line('<path d="M206 506H274"/>'))
     # lamp
-    o.append(line('<path d="M752 576V508"/>')+both('<path d="M740 508H764L760 498H744Z"/>',SUN,True))
+    shade='<path d="M740 508H764L760 498H744Z"/>'
+    o.append(shade.replace('/>',' fill="#ffffff"/>')+fill(shade,SUN)+line('<path d="M752 576V508"/>')+line(shade))
     # storefront
     o.append(both('<rect x="846" y="470" width="260" height="106"/>','#ffffff',True))
     o.append(line('<path d="M838 470H1114"/>')+line('<path d="M842 462H1110V470H842Z"/>'))
