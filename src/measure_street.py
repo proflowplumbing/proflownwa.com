@@ -53,6 +53,48 @@ ZONE=cv2.dilate(WALLS,np.ones((1,41),np.uint8))   # just beside a wall, below th
 def mirror(m,axis):
     out=np.zeros_like(m); xs=np.arange(W); src=np.round(2*axis-xs).astype(int); ok=(src>=0)&(src<W)
     out[:,xs[ok]]=m[:,src[ok]]; return out
+def _circ(seg):
+    x,y=seg[:,0],seg[:,1]; A=np.c_[2*x,2*y,np.ones(len(x))]; sol=np.linalg.lstsq(A,x*x+y*y,rcond=None)[0]
+    cx,cy=sol[0],sol[1]; r=float(np.sqrt(max(sol[2]+cx*cx+cy*cy,0)))
+    return cx,cy,r,float(np.sqrt(np.mean((np.hypot(x-cx,y-cy)-r)**2)))
+def fit_circles(mask, sigma=3.0, max_r=150, tol=1.6):
+    """Rebuild a bumpy outline from true circles: walk the smoothed outline, split it where it turns
+    inward (the valleys between bumps), fit a least-squares circle to each outward bump (splitting a
+    bump again if one circle does not fit it within tol px), and keep a core polygon through the
+    valleys and any flat stretches to fill the middle. Union of circles + core = the shape."""
+    cs,_=cv2.findContours(mask,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+    c=max(cs,key=cv2.contourArea); p=c[:,0,:].astype(float)
+    k=int(sigma*3); w=np.exp(-0.5*(np.arange(-k,k+1)/sigma)**2); w/=w.sum()
+    p=np.stack([np.convolve(np.r_[p[-k:,i],p[:,i],p[:k,i]],w,'valid') for i in (0,1)],1)
+    if cv2.contourArea(p.astype(np.float32))<0: p=p[::-1]
+    n=len(p); h=5
+    v1=p-np.roll(p,h,0); v2=np.roll(p,-h,0)-p
+    turn=np.arctan2(v1[:,0]*v2[:,1]-v1[:,1]*v2[:,0],(v1*v2).sum(1))   # sign = convex or concave
+    sgn=np.sign(turn.mean())
+    convex=(turn*sgn)>0.02
+    # rotate so we start inside a concave run
+    st=int(np.argmin(turn*sgn)); p=np.roll(p,-st,0); convex=np.roll(convex,-st)
+    runs=[]; i=0
+    while i<n:
+        if convex[i]:
+            j=i
+            while j<n and convex[j]: j+=1
+            runs.append((i,j)); i=j
+        else: i+=1
+    circles=[]; core=[]
+    def fit(seg):
+        if len(seg)<7: core.extend(seg[::3].tolist()); return
+        cx,cy,r,e=_circ(seg)
+        if r>max_r or r<6: core.extend(seg[::4].tolist()); return
+        if e>tol and len(seg)>=24:
+            m=len(seg)//2; fit(seg[:m+2]); fit(seg[m-2:]); return
+        circles.append([round(cx,1),round(cy,1),round(r,1)]); core.append(seg[0].tolist()); core.append(seg[len(seg)//2].tolist() if False else seg[-1].tolist())
+    prev=0
+    for a_,b_ in runs:
+        if a_-prev>30: core.extend(p[prev:a_:6].tolist())   # only a long concave stretch is followed; short valleys are where circles meet
+        fit(p[a_:b_]); prev=b_
+    if n-prev>30: core.extend(p[prev::6].tolist())
+    return {'c':circles,'core':[[round(a,1),round(b,1)] for a,b in core]}
 def shaded(seed,bbox,dark_lum,grow=3,wall=None,behind=None,side=1):
     seeds=seed if isinstance(seed[0],tuple) else [seed]
     reg=np.zeros((H,W),np.uint8)
@@ -83,7 +125,11 @@ def shaded(seed,bbox,dark_lum,grow=3,wall=None,behind=None,side=1):
     outer=smooth_path(reg,grow=grow,sigma=2.5,step=6)[:1]
     dark=cv2.morphologyEx(dark,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
     inner=smooth_path(dark,grow=0,sigma=5,step=10)[:4]
-    return {'outer':outer,'dark':inner}
+    out={'outer':outer,'dark':inner}
+    if behind is not None:   # trees: also as true circles
+        if grow: reg=cv2.dilate(reg,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*grow+1,2*grow+1)))
+        out['lobes']=fit_circles(reg); out['dlobes']=fit_circles(dark)
+    return out
 S={}
 S['treeL']=shaded((150,230),(0,150,300,410),192,behind=146)
 S['treeM']=shaded((1370,200),(1200,120,1540,370),192,behind=1395)

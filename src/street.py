@@ -88,9 +88,35 @@ def organic(key, light, dark, rim=None, w=L, hi=False):
     return o+f'<path d="{outer}" fill="none" stroke="{rim or NAVY}" stroke-width="{w}" stroke-linejoin="round"/>'
 
 def ctree(key, tx, tw, top):
+    """Tree: straight trunk, canopy built from true circles (fitted to the reference's bumps by
+    measure_street.py) over a core polygon; darker lower half also from circles; navy rim around
+    the union; a thin highlight on the upper-left of each circle that shows on the outline."""
+    import math
     trunk=(f'<path d="M{tx-tw/2-5} 556Q{tx-tw/2} 548 {tx-tw/2} 536V{top}H{tx+tw/2}V536Q{tx+tw/2} 548 {tx+tw/2+5} 556Z" fill="#155fb0" '
            f'stroke="{NAVY}" stroke-width="{L}" stroke-linejoin="round"/>')
-    return trunk+organic(key,'#acd1f7','#82b7f1',hi=True)
+    C=SH[key]['lobes']['c']; core='M'+'L'.join(f'{x} {y}' for x,y in SH[key]['lobes']['core'])+'Z'
+    D=SH[key]['dlobes']['c']; dcore='M'+'L'.join(f'{x} {y}' for x,y in SH[key]['dlobes']['core'])+'Z'
+    light,dark='#acd1f7','#82b7f1'
+    o=trunk+''.join(f'<circle cx="{x}" cy="{y}" r="{r+L/2}" fill="{NAVY}"/>' for x,y,r in C)
+    o+=f'<path d="{core}" fill="{NAVY}" stroke="{NAVY}" stroke-width="{L}" stroke-linejoin="round"/>'
+    o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r-L/2}" fill="{light}"/>' for x,y,r in C)+f'<path d="{core}" fill="{light}"/>'
+    cid=uid('t')
+    o+=f'<clipPath id="{cid}">'+''.join(f'<circle cx="{x}" cy="{y}" r="{r-L/2}"/>' for x,y,r in C)+f'<path d="{core}"/></clipPath><g clip-path="url(#{cid})">'
+    o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{dark}"/>' for x,y,r in D)+f'<path d="{dcore}" fill="{dark}"/>'
+    P=SH[key]['lobes']['core']
+    def in_core(px,py):
+        c=False
+        for (x1,y1),(x2,y2) in zip(P,P[1:]+P[:1]):
+            if (y1>py)!=(y2>py) and px<x1+(py-y1)*(x2-x1)/(y2-y1): c=not c
+        return c
+    for x,y,r in C:   # highlight only where this circle is the outer edge, above the dark half
+        a=math.radians(233); px,py=x+(r+2)*math.cos(a),y+(r+2)*math.sin(a)
+        if in_core(px,py) or any((px-u)**2+(py-v)**2<w*w for u,v,w in C if (u,v,w)!=(x,y,r)): continue
+        if any((px-u)**2+(py-v)**2<w*w for u,v,w in D): continue
+        rr=r-6.5; a0,a1=math.radians(205),math.radians(262)
+        o+=(f'<path d="M{x+rr*math.cos(a0):.1f} {y+rr*math.sin(a0):.1f}A{rr} {rr} 0 0 1 {x+rr*math.cos(a1):.1f} {y+rr*math.sin(a1):.1f}" '
+            f'fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="3.2" stroke-linecap="round"/>')
+    return o+'</g>'
 
 def lobes(C, light='#8fc0f3', dark='#6aa6ea', base=556):
     """Bush from round lobes (as in the reference): navy rim around the union, flat light fill,
@@ -182,14 +208,13 @@ def scene(mark='/mark.png'):
     for x in (1612,1745,1882):
         o.append(f'<circle cx="{x}" cy="322" r="26" fill="url(#stglow)"/>'+ln(f'M{x} 282V298',3)+f'<circle cx="{x}" cy="282" r="5" fill="{BL}" stroke="{NAVY}" stroke-width="2.4"/>'
                  +sh(f'M{x-24} 320Q{x-22} 306 {x-9} 300V296H{x+9}V300Q{x+22} 306 {x+24} 320Z',BL,2.8)+f'<circle cx="{x}" cy="322" r="5" fill="{GLOW}" stroke="{NAVY}" stroke-width="1.8"/>')
-    o.append(f'<rect x="1544" y="341" width="406" height="40" rx="7" fill="#ffffff" stroke="{NAVY}" stroke-width="{L}"/>')
-    o.append(f'<text x="1747" y="369" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="21" letter-spacing="4.6" fill="{NAVY}">MAIN STREET MARKET</text>')
-    n=21; x0,x1=1502,1992; w=(x1-x0)/n
-    stripes=''.join(f'<path d="M{x0+i*w:.1f} 412h{w:.1f}v22a{w/2:.2f} {w/2:.2f} 0 0 1-{w:.1f} 0z" fill="{BL if i%2==0 else '#ffffff'}"/>' for i in range(n))
+    # awning (no sign; raised a little into the space the sign left)
+    n=21; x0,x1=1502,1992; w=(x1-x0)/n; ay=-26
+    stripes=''.join(f'<path d="M{x0+i*w:.1f} {412+ay}h{w:.1f}v22a{w/2:.2f} {w/2:.2f} 0 0 1-{w:.1f} 0z" fill="{BL if i%2==0 else '#ffffff'}"/>' for i in range(n))
     o.append(stripes)
     scal=''.join(f'a{w/2:.2f} {w/2:.2f} 0 0 1-{w:.1f} 0' for _ in range(n))
-    o.append(ln(f'M{x1} 412V434{scal}V412'))
-    o.append(sh(f'M{x0-4} 414Q{x0+2} 396 {x0+22} 396H{x1-22}Q{x1-2} 396 {x1+4} 414Z',BL))
+    o.append(ln(f'M{x1} {412+ay}V{434+ay}{scal}V{412+ay}'))
+    o.append(sh(f'M{x0-4} {414+ay}Q{x0+2} {396+ay} {x0+22} {396+ay}H{x1-22}Q{x1-2} {396+ay} {x1+4} {414+ay}Z',BL))
     for x,wd,pend,(px0,pw) in ((1522,152,(1556,1617),(1536,126)),(1817,158,(1848,1890,1932),(1836,122))):
         o.append(f'<rect x="{x}" y="446" width="{wd}" height="110" fill="#f4f7fe" stroke="{NAVY}" stroke-width="{L}"/>')
         for px in pend:
