@@ -1,208 +1,156 @@
-"""Line-art street scene (E3 design): house, ProFlow van, storefront, water main."""
-INK='#1c2228'; BL='#0a64e6'; PALE='#d3e4fa'; PALE2='#e9f1fc'; SUN='#ffe3a1'; LEAF='#bcd5f5'
-O=(3,2.25)  # print offset for colour, the same on every shape
-def fill(shape,f): return shape.replace('/>',f' fill="{f}" transform="translate({O[0]} {O[1]})"/>')
-def line(shape): return shape.replace('/>',' class="ln"/>')
-def both(shape,f,base=False):
-    s=''
-    if base: s+=shape.replace('/>',' fill="#ffffff"/>')
-    return s+fill(shape,f)+line(shape)
-def truck(kind="R", mark="/mark.png"):
-    """ProFlow truck, side view facing left, ground at y=116.
-    Drawn to real full-size crew-cab proportions (about 42 units per metre):
-    5.9 m long, 2 m tall, 3.7 m wheelbase, 0.8 m wheels on 20 in rims."""
-    o=[]
-    TIRE,RIM='#1c2228','#c3ccd6'
-    def arch(x0,x1): return f"L{x0} 97L{x0+2} 80Q{x0+3} 76 {x0+7} 76H{x1-7}Q{x1-3} 76 {x1-2} 80L{x1} 97"
-    body=('<path d="M10 97'+arch(20,68)+'H176'+arch(176,224)+
-          'H250Q255 97 255 92V59H172L170 37Q169 33 165 33H113Q108 33 105 36L84 57L12 60Q6 60.5 5 64L4 90Q4 97 10 97Z"/>')
-    o.append(body.replace('/>',' fill="#ffffff"/>'))
-    o.append(line(body))
-    for w in ('<path d="M92 55L106 38Q108 36 111 36H131V55Z"/>','<path d="M136 36H162Q165 36 165.5 39L167 55H136Z"/>'):
-        o.append(w.replace('/>',f' fill="{PALE}"/>')+line(w))
-    o.append(line('<path d="M88 58V95M133.5 55V95M171 59V95M250 61V95"/>').replace('class="ln"','class="ln thin"'))
-    o.append(f'<path d="M5 62.5H18L17 65.5H4.8Z" fill="{SUN}"/>')
-    o.append(f'<rect x="250.5" y="62" width="3.5" height="10" rx="1" fill="#c8453b"/>')
-    o.append(f'<rect x="1.5" y="85" width="19" height="9" rx="2" fill="#4a5462"/><rect x="244" y="87" width="13" height="7" rx="2" fill="#4a5462"/>')
-    o.append(f'<rect x="85" y="49" width="8" height="6" rx="1.5" fill="#4a5462"/>')
-    o.append(f'<path d="M122 63H128M156 63H162" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>')
-    o.append(f'<image href="{mark}" x="99" y="64" width="20" height="20"/>')
-    for cx in (44,200):
-        o.append(f'<circle cx="{cx}" cy="98.5" r="17.5" fill="{TIRE}"/><circle cx="{cx}" cy="98.5" r="11.5" fill="{RIM}" stroke="{INK}" stroke-width="1.2"/><circle cx="{cx}" cy="98.5" r="6.5" fill="none" stroke="{INK}" stroke-opacity=".45" stroke-width="1"/><circle cx="{cx}" cy="98.5" r="2.6" fill="{INK}"/>')
-    return ''.join(o)
+"""Line-art street scene, round 5 (from Chase's "Playful Blue Main Street Market" reference):
+navy line, all-blue palette, fluffy two-tone trees and bushes, cargo van, curved street lamp,
+market with lights, sign, awning, display windows and planters. Same frame as before: viewBox 0 340 1280 356."""
+NAVY='#173f80'; BL='#0a64e6'; MID='#2f72d6'
+SKY='#f7faff'; HILL1='#e6effc'; HILL2='#c8dcf8'
+LEAF='#b7d3f6'; LEAF2='#8fbaf0'; BUSH='#93bdf1'; BUSH2='#6a9fe6'
+GLASS='#d6e6fb'; GLOW='#fff1c9'
+_n=[0]
+def uid(p): _n[0]+=1; return f'st{p}{_n[0]}'
 
-def van(mark="/mark.png"):
-    """ProFlow step van, side view facing left, ground at y=116 (proportions from Chase's reference):
-    short sloped nose, tall flat-roofed box, about 195 long and 120 tall."""
+def blob(circles, base, shade, shade_circles):
+    """Fluffy cloud shape: union of circles with a 2px navy rim, plus darker lobes clipped inside."""
+    cid=uid('c')
+    o=''.join(f'<circle cx="{x}" cy="{y}" r="{r+2}" fill="{NAVY}"/>' for x,y,r in circles)
+    o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{base}"/>' for x,y,r in circles)
+    clip=''.join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x,y,r in circles)
+    o+=f'<clipPath id="{cid}">{clip}</clipPath><g clip-path="url(#{cid})">'
+    o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{shade}"/>' for x,y,r in shade_circles)
+    # soft highlight edge where the shade meets the light leaves
+    return o+'</g>'
+
+def tree(x, top, w):
+    """Fluffy canopy centred on x, top of leaves near `top`, about w wide; forked trunk to the ground."""
+    s=w/120
+    cy=top+46*s
+    trunk=(f'<path d="M{x-4*s} 576L{x-3*s} {cy+20*s}L{x-16*s} {cy+2*s}L{x-12*s} {cy-2*s}L{x} {cy+12*s}'
+           f'L{x+11*s} {cy-4*s}L{x+15*s} {cy}L{x+4*s} {cy+20*s}L{x+5*s} 576Z" fill="{MID}" stroke="{NAVY}" stroke-width="2" stroke-linejoin="round"/>')
+    C=[(x-34*s,cy+8*s,24*s),(x-14*s,cy-18*s,28*s),(x+16*s,cy-16*s,26*s),(x+36*s,cy+8*s,23*s),(x,cy+14*s,26*s),(x-22*s,cy+22*s,18*s),(x+22*s,cy+22*s,18*s)]
+    S=[(x-38*s,cy+46*s,24*s),(x-12*s,cy+50*s,24*s),(x+14*s,cy+48*s,24*s),(x+40*s,cy+42*s,22*s)]
+    return trunk+blob(C,LEAF,LEAF2,S)
+
+def bush(x, w, h=None):
+    s=w/80
+    C=[(x-24*s,576-10*s,16*s),(x-6*s,576-22*s,20*s),(x+16*s,576-16*s,18*s),(x+30*s,576-6*s,12*s),(x-34*s,576-2*s,10*s)]
+    C=[(a,b,r) for a,b,r in C]
+    S=[(x-30*s,576+6*s,14*s),(x-8*s,576+8*s,16*s),(x+16*s,576+6*s,15*s),(x+34*s,576+6*s,12*s)]
+    return f'<g>{blob(C,BUSH,BUSH2,S)}</g>'
+
+def cloud(x,y,s=1):
+    d=(f'M{x} {y}h{120*s}a{14*s} {14*s} 0 0 0-{12*s}-{24*s}a{18*s} {18*s} 0 0 0-{26*s}-{10*s}'
+       f'a{26*s} {26*s} 0 0 0-{48*s}-{4*s}a{16*s} {16*s} 0 0 0-{24*s}{14*s}a{12*s} {12*s} 0 0 0-{10*s} {24*s}z')
+    return f'<path d="{d}" fill="#ffffff" stroke="#5c9ae8" stroke-width="2" stroke-linejoin="round"/>'
+
+def van(mark):
+    """Cargo van facing left, front at x=0, ground at y=0, about 236 long and 108 tall."""
     o=[]
-    TIRE,RIM='#1c2228','#c3ccd6'
-    F,R=38.6,163.9
-    body=(f'<path d="M4 94.5H{F-20.5}A21 21 0 0 1 {F+20.5} 94.5H{R-20.5}A21 21 0 0 1 {R+20.5} 94.5'
-          'H190Q194.5 94.5 194.5 90V2Q194.5 -4 188.5 -4H46Q42 -4 41 0L27 43L3.5 55Q0 57 0 61V90Q0 94.5 4 94.5Z"/>')
-    o.append(fill(body,LEAF))  # light blue print offset, like the sign and windows
-    o.append(body.replace('/>',' fill="#ffffff"/>'))
-    o.append(f'<path d="M0.6 60H194V64.5H0.6Z" fill="{BL}"/>')
-    o.append(line(body))
-    for w in ('<path d="M29.5 41L40.6 4Q41.2 2.5 42.8 2.5H44.5L34.5 41Z"/>','<path d="M39 41L47 11.5Q47.6 9.5 49.6 9.5H60Q61.5 9.5 61.5 11V41Z"/>'):
-        o.append(both(w,PALE,True))
-    o.append(line('<path d="M66 -3.5V93M34 46V74M66 3H194"/>').replace('class="ln"','class="ln thin"'))
-    o.append(f'<path d="M53 51H59" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>')
-    o.append(fill('<circle cx="7.5" cy="70" r="3.4"/>',SUN)+f'<circle cx="7.5" cy="70" r="3.4" fill="none" stroke="{INK}" stroke-width="1.2"/>')
-    o.append(f'<rect x="-2.5" y="85" width="16" height="9" rx="2" fill="#4a5462"/><rect x="186" y="87.5" width="11" height="7" rx="2" fill="#4a5462"/>')
-    # PF mark with the same offset print colour as the rest of the scene (light blue copy nudged down-right, like the market sign)
-    o.append(f'<filter id="pfblue" x="0" y="0" width="1" height="1"><feFlood flood-color="{PALE}"/><feComposite in2="SourceAlpha" operator="in"/></filter>')
-    o.append(f'<image href="{mark}" x="{112+O[0]}" y="{14+O[1]}" width="34" height="34" filter="url(#pfblue)"/>')
-    o.append(f'<image href="{mark}" x="112" y="14" width="34" height="34"/>')
+    F,R=50,190
+    body=(f'M10 -12H{F-24.5}A24.5 24.5 0 0 1 {F+24.5} -12H{R-24.5}A24.5 24.5 0 0 1 {R+24.5} -12H228Q234 -12 234 -18V-100Q234 -106 228 -106'
+          'H80Q72 -106 68 -100L44 -64Q41 -60 35 -58.5L11 -52Q3 -50 3 -42V-20Q3 -12 10 -12Z')
+    o.append(f'<path d="{body}" fill="#ffffff"/>')
+    cid=uid('v')
+    o.append(f'<clipPath id="{cid}"><path d="{body}"/></clipPath><g clip-path="url(#{cid})">')
+    o.append(f'<path d="M0 -40H236V-34H0Z" fill="{BL}"/>')
+    o.append(f'<path d="M0 -40H236M0 -34H236" stroke="{NAVY}" stroke-width="1" stroke-opacity=".5"/>')
+    o.append('</g>')
+    o.append(f'<path d="{body}" fill="none" stroke="{NAVY}" stroke-width="2" stroke-linejoin="round"/>')
+    # windows: windshield sliver and cab side window, with a glare stroke
+    o.append(f'<path d="M45.5 -63L67.5 -97.5Q68.5 -99 70.5 -99H72L50.5 -63Z" fill="{GLASS}" stroke="{NAVY}" stroke-width="1.6" stroke-linejoin="round"/>')
+    o.append(f'<path d="M56 -63L76 -95Q77 -97 79 -97H99Q101 -97 101 -95V-65Q101 -63 99 -63Z" fill="{GLASS}" stroke="{NAVY}" stroke-width="2" stroke-linejoin="round"/>')
+    o.append('<path d="M84 -92L74 -72M92 -92L87 -82" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>')
+    # panel lines, handle, mirror
+    o.append(f'<path d="M106 -104V-14M150 -104V-14" stroke="{NAVY}" stroke-width="1.4" stroke-opacity=".55"/>')
+    o.append(f'<path d="M88 -56H97M138 -56H145" stroke="{NAVY}" stroke-width="2.4" stroke-linecap="round"/>')
+    o.append(f'<path d="M50 -70H58V-62H50Z" fill="{NAVY}"/>')
+    # headlight, bumpers
+    o.append(f'<path d="M4 -47H15Q18 -47 18 -44V-42Q18 -39 15 -39H4Z" fill="{GLOW}" stroke="{NAVY}" stroke-width="1.6"/>')
+    o.append(f'<rect x="-1" y="-22" width="22" height="9" rx="4" fill="{BL}" stroke="{NAVY}" stroke-width="1.6"/>')
+    o.append(f'<rect x="224" y="-22" width="13" height="9" rx="4" fill="{BL}" stroke="{NAVY}" stroke-width="1.6"/>')
+    # PF mark tinted navy
+    fid=uid('pf')
+    o.append(f'<filter id="{fid}" x="0" y="0" width="1" height="1"><feFlood flood-color="{NAVY}"/><feComposite in2="SourceAlpha" operator="in"/></filter>')
+    o.append(f'<image href="{mark}" x="168" y="-96" width="40" height="40" filter="url(#{fid})"/>')
     for cx in (F,R):
-        o.append(fill(f'<circle cx="{cx}" cy="98.8" r="17.2"/>',LEAF))
-        o.append(f'<circle cx="{cx}" cy="98.8" r="17.2" fill="{TIRE}"/><circle cx="{cx}" cy="98.8" r="10" fill="{RIM}" stroke="{INK}" stroke-width="1.2"/><circle cx="{cx}" cy="98.8" r="2.6" fill="{INK}"/>')
+        o.append(f'<circle cx="{cx}" cy="-17.5" r="17.5" fill="{NAVY}"/><circle cx="{cx}" cy="-17.5" r="8.5" fill="#eaf2fd"/><circle cx="{cx}" cy="-17.5" r="3" fill="{NAVY}"/>')
     return ''.join(o)
 
-def tech():
-    """A ProFlow tech walking left toward the house with a toolbox. Feet at y=0, about 56 tall.
-    Built from the scene's own parts: 2px ink outline, flat fill, light offset print colour.
-    No facial features on purpose."""
+def scene(mark='/mark.png'):
+    _n[0]=0
     o=[]
-    PANTS='#4a5462'
-    def limb(d,col,w):
-        # an outlined thick stroke: offset colour, ink outline, then the fill colour inside
-        return (f'<path d="{d}" stroke="{LEAF}" stroke-width="{w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate({O[0]} {O[1]})"/>'
-                f'<path d="{d}" stroke="{INK}" stroke-width="{w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
-                f'<path d="{d}" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>')
-    def solid(shape,col):
-        return fill(shape,LEAF)+shape.replace('/>',f' fill="{col}"/>')+line(shape)
-    # far arm swings forward, behind the body
-    o.append(limb('M-2 -37L-9 -27',BL,4.5))
-    # legs mid-stride
-    o.append(limb('M2.5 -22L6.5 -4',PANTS,5.5))
-    o.append(limb('M-2.5 -22L-8 -4',PANTS,5.5))
-    # boots
-    o.append(solid('<path d="M-14 0V-1.5Q-14 -5 -10.5 -5H-5.5V0Z"/>',INK))
-    o.append(solid('<path d="M2.5 0V-1.5Q2.5 -5 6 -5H10V0Z"/>',INK))
-    # shirt
-    o.append(solid('<path d="M-6 -42H6Q8.5 -42 8.5 -39.5V-21H-8.5V-39.5Q-8.5 -42 -6 -42Z"/>',BL))
-    # head and cap
-    o.append(solid('<circle cx="-0.5" cy="-49.5" r="6.2"/>','#ffffff'))
-    cap='<path d="M-6.7 -50.2A6.2 6.2 0 0 1 5.7 -50.2Z"/>'
-    o.append(cap.replace('/>',f' fill="{BL}"/>')+line(cap))
-    o.append(f'<path d="M-6.7 -50.2H-11" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>')
-    # near arm down at the side, carrying the toolbox
-    o.append(limb('M3.5 -38L5 -24',BL,4.5))
-    o.append(line('<path d="M1.5 -19.5V-22.5Q1.5 -24.5 3.5 -24.5H8Q10 -24.5 10 -22.5V-19.5"/>'))
-    o.append(solid('<rect x="-1.5" y="-19.5" width="14" height="10" rx="1.5"/>',SUN))
-    o.append(line('<path d="M-1.5 -15.5H12.5"/>').replace('class="ln"','class="ln thin"'))
-    return ''.join(o)
-
-def toon():
-    """Mock only: a ProFlow tech drawn in the big-head cartoon style of Chase's reference sheet
-    (oversized cap and head, big eyes, skinny limbs, chunky sneakers), kept to the scene's palette,
-    2px line and light offset. Standing and waving, wrench in the other hand. Feet at y=0, about 76 tall."""
-    o=[]
-    PANTS='#4a5462'; SKIN='#f4c7a1'; STEEL='#c3ccd6'
-    def limb(d,col,w,off=True):
-        r=''
-        if off: r+=f'<path d="{d}" stroke="{LEAF}" stroke-width="{w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate({O[0]} {O[1]})"/>'
-        return r+(f'<path d="{d}" stroke="{INK}" stroke-width="{w+4}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
-                  f'<path d="{d}" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>')
-    def solid(shape,col,off=True):
-        return (fill(shape,LEAF) if off else '')+shape.replace('/>',f' fill="{col}"/>')+line(shape)
-    # hanging arm with a wrench
-    o.append(limb('M-11 -40L-14 -28',SKIN,3.2))
-    o.append(limb('M-14.5 -27L-16.5 -15',STEEL,2.2,False))
-    o.append(solid('<path d="M-19.5 -15.5A3.6 3.6 0 1 0 -13.5 -13.8L-15.6 -14.8L-16.3 -12.5Z"/>',STEEL,False))
-    o.append(solid('<circle cx="-14.3" cy="-27" r="2.7"/>',SKIN,False))
-    # legs and sneakers
-    o.append(limb('M-4.5 -27L-5.5 -6',PANTS,5.5))
-    o.append(limb('M4.5 -27L6.5 -6',PANTS,5.5))
-    o.append(solid('<path d="M-13 0H-1V-2.5Q-1 -6.5 -4.5 -6.5H-8.5Q-13 -6.5 -13 -2Z"/>','#ffffff'))
-    o.append(solid('<path d="M2.5 0H15Q15 -5.5 10.5 -6.5H6Q2.5 -6.5 2.5 -2.5Z"/>','#ffffff'))
-    o.append(f'<path d="M-12.5 -1.5H-1.5M3 -1.5H14.5" stroke="{BL}" stroke-width="1.6"/>')
-    # shirt
-    o.append(solid('<path d="M-8 -46H8Q11.5 -46 12 -42.5L12.8 -25H-12.8L-12 -42.5Q-11.5 -46 -8 -46Z"/>',BL))
-    o.append(line('<path d="M-12.6 -30H12.6"/>').replace('class="ln"','class="ln thin"'))
-    # waving arm: short sleeve, bent elbow, open hand
-    o.append(limb('M11 -42L18.5 -47L20 -58',SKIN,3.2))
-    o.append(solid('<path d="M9 -45.5L13.5 -48.5L16 -44L11.5 -41Z"/>',BL,False))
-    o.append(solid('<ellipse cx="16.9" cy="-59.4" rx="1.6" ry="2.6" transform="rotate(-35 16.9 -59.4)"/>',SKIN,False))
-    o.append(solid('<ellipse cx="20.4" cy="-61.6" rx="3.5" ry="4.6" transform="rotate(10 20.4 -61.6)"/>',SKIN,False))
-    o.append(f'<path d="M19.6 -65.2V-62.6M21.8 -64.9L21.4 -62.4" stroke="{INK}" stroke-width="1" stroke-linecap="round"/>')
-    o.append(f'<path d="M24 -65L26 -66.6M25.4 -61.6H28" stroke="{INK}" stroke-width="1.3" stroke-linecap="round"/>')
-    # big head: ear, face, hair, oversized cap
-    o.append(solid('<circle cx="10.3" cy="-57" r="2.9"/>',SKIN,False))
-    o.append(solid('<ellipse cx="-0.5" cy="-58" rx="12" ry="12.5"/>',SKIN))
-    o.append(f'<path d="M5 -67Q12.5 -66.5 12.2 -58.5L9.6 -61.2L8.4 -57.8Q7.5 -63 5 -67Z" fill="{INK}"/>')
-    o.append(f'<path d="M-11.6 -61.5Q-11 -66 -8 -66.5L-7.6 -62.6L-5.2 -65.6L-3.8 -62.8L-2 -65.8Z" fill="{INK}"/>')
-    cap='<path d="M-13.5 -63.5Q-13 -77 0 -77Q13 -77 13.5 -63.5Z"/>'
-    o.append(solid(cap,BL))
-    o.append(solid('<path d="M-13.5 -63.5Q-22 -64 -25.5 -60.5Q-18 -58.3 -10 -61.2Z"/>',BL,False))
-    o.append(line('<path d="M-2 -76.6Q-5 -70 -4 -63.5"/>').replace('class="ln"','class="ln thin"'))
-    o.append(solid('<circle cx="0" cy="-77.2" r="1.4"/>',BL,False))
-    # face: big eyes, brows, nose, open smile
-    for ex in (-6.5,1.5):
-        o.append(f'<ellipse cx="{ex}" cy="-56.6" rx="2.7" ry="3.4" fill="#ffffff" stroke="{INK}" stroke-width="1.3"/><circle cx="{ex-0.7}" cy="-56.1" r="1.5" fill="{INK}"/>')
-    o.append(f'<path d="M-9 -61.4Q-6.6 -62.9 -4.2 -61.7M-0.8 -61.7Q1.6 -62.9 4 -61.4" stroke="{INK}" stroke-width="1.4" stroke-linecap="round" fill="none"/>')
-    o.append(f'<path d="M-2.6 -54Q-4 -52.6 -2.3 -52.1" stroke="{INK}" stroke-width="1.2" stroke-linecap="round" fill="none"/>')
-    o.append(f'<path d="M-7 -50.6Q-2.6 -50.2 1.6 -51Q0.6 -46.6 -3 -46.6Q-6.2 -46.8 -7 -50.6Z" fill="{INK}"/><path d="M-4.8 -47.4Q-3 -48.8 -0.8 -47.6Q-2.4 -46.7 -3.2 -46.7Q-4.4 -46.7 -4.8 -47.4Z" fill="#e8838a"/>')
-    return ''.join(o)
-
-def scene(kind="V",people=False):
-    o=[]
-    sun='<circle cx="1120" cy="150" r="48"/>'
-    o.append(both(sun,SUN))
-    cl='<path d="M820 132h112a20 20 0 0 0-22-26 28 28 0 0 0-50-10 22 22 0 0 0-36 12 14 14 0 0 0-4 24z"/>'
-    o.append('<g class="drift">'+line(cl)+'</g>')
-    o.append(both('<path d="M-10 446C200 416 420 424 640 398C860 370 1040 348 1290 362V586H-10Z"/>',PALE2,True))
-    o.append(both('<path d="M-10 500C220 478 440 498 700 468C920 442 1100 456 1290 436V586H-10Z"/>',PALE,True))
-    def tree(x,base,r,h):
-        # original round canopy; the trunk now runs up to meet the bottom of the leaves
-        cy=base-h-r
-        c=f'<circle cx="{x}" cy="{cy}" r="{r}"/>'
-        # colour first, then the trunk, then the outline, so the trunk meets the leaves above the offset colour
-        return c.replace('/>',' fill="#ffffff"/>')+fill(c,LEAF)+line(f'<path d="M{x} {base}V{cy+r}"/>')+line(c)
-    for t in ((58,496,22,18),(792,458,22,16),(1168,447,24,18),(1212,446,14,14)): o.append(tree(*t))
-    # street + ground
-    o.append('<rect x="-10" y="576" width="1300" height="130" fill="#ffffff"/>')
-    o.append(line('<path d="M-10 576H1290"/>')+line('<path d="M-10 604H1290"/>'))
-    o.append('<rect x="-10" y="605" width="1300" height="100" fill="#f3f6fa"/>')
-    for x in range(20,1280,90): o.append(line(f'<path d="M{x} 590H{x+38}"/>').replace('class="ln"','class="ln thin"'))
-    # water main + service lines
-    for x in (236,970): o.append(f'<rect x="{x}" y="604" width="10" height="38" fill="{BL}"/>'+line(f'<rect x="{x}" y="604" width="10" height="38"/>'))
-    o.append(f'<rect x="-10" y="640" width="1300" height="16" rx="8" fill="{BL}"/>'+line('<rect x="-10" y="640" width="1300" height="16" rx="8"/>'))
+    o.append(f'<defs><linearGradient id="sth1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{HILL1}"/><stop offset="1" stop-color="#f3f7fe"/></linearGradient>'
+             f'<linearGradient id="sth2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{HILL2}"/><stop offset="1" stop-color="#e9f1fc"/></linearGradient>'
+             f'<radialGradient id="stglow"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient></defs>')
+    o.append(f'<rect x="-10" y="330" width="1300" height="260" fill="{SKY}"/>')
+    o.append('<g class="drift">'+cloud(330,396,.9)+'</g>')
+    o.append('<g class="drift slow">'+cloud(1010,384,.85)+'</g>')
+    # hills: soft gradients, a thin white rim, no outline
+    o.append('<path d="M-10 470C160 448 300 456 420 438C560 418 640 404 760 410C900 418 980 396 1100 392C1180 390 1240 400 1290 410V580H-10Z" fill="url(#sth1)" stroke="#ffffff" stroke-width="2"/>')
+    o.append('<path d="M-10 512C180 494 360 506 560 488C760 470 940 478 1120 462C1200 455 1250 458 1290 462V580H-10Z" fill="url(#sth2)" stroke="#ffffff" stroke-width="2"/>')
+    # trees behind the buildings
+    o.append(tree(78,414,118))
+    o.append(tree(838,398,132))
+    o.append(tree(1232,420,104))
+    # house
+    o.append(f'<rect x="294" y="412" width="22" height="44" fill="#ffffff" stroke="{NAVY}" stroke-width="2"/><rect x="290" y="406" width="30" height="8" rx="1.5" fill="#ffffff" stroke="{NAVY}" stroke-width="2"/>')
+    o.append(f'<rect x="130" y="482" width="226" height="94" fill="#ffffff" stroke="{NAVY}" stroke-width="2"/>')
+    for x in range(146,356,16): o.append(f'<path d="M{x} 486V576" stroke="{NAVY}" stroke-opacity=".12" stroke-width="1.2"/>')
+    o.append(f'<path d="M116 484L243 402L370 484Z" fill="{BL}" stroke="{NAVY}" stroke-width="2" stroke-linejoin="round"/>')
+    o.append(f'<path d="M134 478L243 408" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>')
+    o.append(f'<circle cx="243" cy="452" r="14" fill="#ffffff" stroke="{NAVY}" stroke-width="2"/><circle cx="243" cy="452" r="9.5" fill="{GLASS}" stroke="{NAVY}" stroke-width="1.4"/><path d="M243 442.5V461.5M233.5 452H252.5" stroke="{NAVY}" stroke-width="1.4"/>')
+    for x in (150,294):
+        o.append(f'<rect x="{x}" y="500" width="42" height="44" rx="2" fill="{GLASS}" stroke="{NAVY}" stroke-width="2"/><path d="M{x+21} 500V544M{x} 522H{x+42}" stroke="{NAVY}" stroke-width="2"/><path d="M{x+6} 518L{x+15} 506M{x+27} 540L{x+36} 528" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>')
+    o.append(f'<circle cx="243" cy="514" r="16" fill="url(#stglow)"/><path d="M234 512Q234 503 243 503Q252 503 252 512Z" fill="{BL}" stroke="{NAVY}" stroke-width="1.6"/><path d="M243 498V503" stroke="{NAVY}" stroke-width="1.6"/>')
+    o.append(f'<path d="M226 576V538A17 17 0 0 1 260 538V576Z" fill="{BL}" stroke="{NAVY}" stroke-width="2"/><circle cx="253" cy="558" r="1.8" fill="#ffffff"/>')
+    for d in ('M203 561C196 556 193 548 196 541C202 546 205 553 203 561Z','M203 561C210 556 213 548 210 541C204 546 201 553 203 561Z','M203 561C200 552 200 543 203 536C206 543 206 552 203 561Z'):
+        o.append(f'<path d="{d}" fill="{BUSH2}" stroke="{NAVY}" stroke-width="1.5" stroke-linejoin="round"/>')
+    o.append(f'<path d="M196 576L193 560H213L210 576Z" fill="{BL}" stroke="{NAVY}" stroke-width="1.6" stroke-linejoin="round"/>')
+    o.append(bush(66,96))
+    o.append(bush(392,92))
+    # street lamp: curved arm, hood, warm glow
+    o.append(f'<circle cx="772" cy="482" r="22" fill="url(#stglow)"/>')
+    o.append(f'<path d="M800 574V482Q800 462 784 462Q772 462 772 470" fill="none" stroke="{NAVY}" stroke-width="3.5" stroke-linecap="round"/>')
+    o.append(f'<path d="M760 480Q760 469 772 469Q784 469 784 480Z" fill="{BL}" stroke="{NAVY}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="772" cy="482" r="3" fill="{GLOW}" stroke="{NAVY}" stroke-width="1.2"/>')
+    o.append(f'<path d="M794 576L796 566H804L806 576Z" fill="{NAVY}"/>')
+    # market
+    o.append(f'<rect x="892" y="478" width="306" height="98" fill="#ffffff" stroke="{NAVY}" stroke-width="2"/>')
+    o.append(f'<rect x="884" y="468" width="322" height="11" rx="2" fill="#ffffff" stroke="{NAVY}" stroke-width="2"/>')
+    for x in (966,1046,1126):
+        o.append(f'<circle cx="{x}" cy="466" r="12" fill="url(#stglow)"/><path d="M{x} 468V458" stroke="{NAVY}" stroke-width="2"/><path d="M{x-11} 460Q{x-11} 447 {x} 447Q{x+11} 447 {x+11} 460Z" fill="{BL}" stroke="{NAVY}" stroke-width="1.8" stroke-linejoin="round"/><path d="M{x} 443V447" stroke="{NAVY}" stroke-width="1.8"/><circle cx="{x}" cy="461" r="2.6" fill="{GLOW}" stroke="{NAVY}" stroke-width="1.1"/>')
+    o.append(f'<rect x="930" y="486" width="230" height="22" rx="4" fill="#ffffff" stroke="{NAVY}" stroke-width="2"/>')
+    o.append(f'<text x="1045" y="501.5" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.4" fill="{NAVY}">MAIN STREET MARKET</text>')
+    # awning: rounded top bar, stripes, scallops
+    n=12; w=(1190-900)/n
+    aw=''.join(f'<path d="M{900+i*w:.1f} 520h{w/2:.1f}v14a{w/4:.2f} {w/4:.2f} 0 0 1-{w/2:.1f} 0z" fill="{BL}"/>' for i in range(n))
+    o.append(f'<path d="M900 520H1190V534H900Z" fill="#ffffff"/>'+aw)
+    scal=''.join(f'a{w/4:.2f} {w/4:.2f} 0 0 1-{w/2:.1f} 0' for _ in range(2*n))
+    o.append(f'<path d="M1190 520V534{scal}V520" fill="none" stroke="{NAVY}" stroke-width="2" stroke-linejoin="round"/><path d="M896 520Q896 513 903 513H1187Q1194 513 1194 520Z" fill="{BL}" stroke="{NAVY}" stroke-width="2" stroke-linejoin="round"/>')
+    # display windows with pendant lights and planters
+    for x in (908,1088):
+        o.append(f'<rect x="{x}" y="546" width="94" height="30" fill="{GLASS}" stroke="{NAVY}" stroke-width="2"/>')
+        for k in range(4):
+            px=x+14+k*22
+            o.append(f'<path d="M{px} 546V553" stroke="{NAVY}" stroke-width="1.2"/><path d="M{px-4} 557Q{px-4} 553 {px} 553Q{px+4} 553 {px+4} 557Z" fill="#ffffff" stroke="{NAVY}" stroke-width="1.2"/>')
+        o.append(blob([(x+10,567,5),(x+20,564.5,6),(x+31,566,5.5),(x+42,564,6),(x+53,566,5.5),(x+64,564.5,6),(x+75,566,5.5),(x+85,567,5)],BUSH,BUSH2,[(x+28,573,6),(x+60,573,6)]))
+        o.append(f'<rect x="{x-2}" y="568" width="98" height="8" fill="{BL}" stroke="{NAVY}" stroke-width="2"/>')
+    o.append(f'<rect x="1022" y="542" width="46" height="34" fill="{GLASS}" stroke="{NAVY}" stroke-width="2"/><path d="M1045 542V576" stroke="{NAVY}" stroke-width="2"/><path d="M1040 558V564M1050 558V564" stroke="{NAVY}" stroke-width="2" stroke-linecap="round"/><path d="M1028 566L1036 550" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>')
+    o.append(bush(862,78))
+    o.append(bush(1240,84))
+    # road, water main, service lines
+    o.append(f'<rect x="-10" y="576" width="1300" height="28" fill="#fbfcff"/><rect x="-10" y="604" width="1300" height="110" fill="#eef4fc"/>')
+    o.append(f'<path d="M-10 576H1290" stroke="{NAVY}" stroke-width="2"/>')
+    for x in range(20,1280,90): o.append(f'<path d="M{x} 590H{x+40}" stroke="#7fb0ee" stroke-width="2" stroke-linecap="round"/>')
+    o.append(f'<path d="M-10 604H1290" stroke="{NAVY}" stroke-opacity=".25" stroke-width="1.4"/>')
+    for x in (238,1040): o.append(f'<rect x="{x}" y="604" width="10" height="38" fill="{BL}" stroke="{NAVY}" stroke-width="2"/>')
+    o.append(f'<rect x="-10" y="640" width="1300" height="16" rx="8" fill="{BL}" stroke="{NAVY}" stroke-width="2"/>')
     o.append('<path class="flow" d="M-10 648H1290" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 26"/>')
-    # farmhouse
-    o.append(both('<rect x="140" y="486" width="200" height="90"/>','#ffffff',True))
-    for x in range(156,340,14): o.append(f'<path d="M{x} 492V576" stroke="{INK}" stroke-opacity=".18" stroke-width="1.2"/>')
-    o.append(both('<rect x="298" y="418" width="20" height="44"/>','#ffffff',True))
-    o.append(both('<path d="M124 490L240 410L356 490Z"/>',BL,True))
-    o.append(both('<circle cx="240" cy="458" r="11"/>',PALE,True))
-    for x in (160,284):
-        o.append(both(f'<rect x="{x}" y="508" width="36" height="38" rx="2"/>',PALE,True))
-        o.append(line(f'<path d="M{x+18} 508V546M{x} 527H{x+36}"/>'))
-    o.append(f'<path d="M222 576V540A18 18 0 0 1 258 540V576Z" fill="{BL}"/>'+line('<path d="M222 576V540A18 18 0 0 1 258 540V576Z"/>'))
-    # lamp
-    shade='<path d="M740 508H764L760 498H744Z"/>'
-    o.append(shade.replace('/>',' fill="#ffffff"/>')+fill(shade,SUN)+line('<path d="M752 576V508"/>')+line(shade))
-    # storefront
-    o.append(both('<rect x="846" y="470" width="260" height="106"/>','#ffffff',True))
-    o.append(line('<path d="M838 470H1114"/>')+line('<path d="M842 462H1110V470H842Z"/>'))
-    o.append(both('<rect x="882" y="480" width="188" height="22" rx="3"/>',PALE,True))
-    o.append(f'<text x="976" y="495.5" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.4" fill="{INK}">MAIN STREET MARKET</text>')
-    aw=''.join(f'<path d="M{862+i*24} 512h12v20a6 6 0 0 1-12 0z" fill="{BL}"/>' for i in range(10))
-    o.append('<path d="M862 512H1090V532H862Z" fill="#ffffff"/>'+aw)
-    scal=''.join(f'a6 6 0 0 1-12 0' for _ in range(19))
-    o.append(f'<path class="ln" d="M862 512H1090V532{scal}V512"/>')
-    for x in (864,1010):
-        o.append(both(f'<rect x="{x}" y="544" width="78" height="32"/>',PALE,True))
-    o.append(both('<rect x="956" y="540" width="40" height="36"/>',PALE,True)+line('<path d="M976 540V576M970 560H972M980 560H982"/>'))
-    if people=='toon': o.append('<g transform="translate(424 576)">'+toon()+'</g>')
-    elif people: o.append('<g transform="translate(418 576) scale(1.12)">'+tech()+'</g>')
-    if kind=='V': o.append('<g transform="translate(461 458)"><g class="truck">'+van()+'</g></g>')
-    else: o.append('<g transform="translate(430 458)"><g class="truck">'+truck(kind)+'</g></g>')
+    # van, with two speed lines behind it
+    o.append(f'<path d="M700 540H736M708 550H726" stroke="{NAVY}" stroke-width="2" stroke-linecap="round" stroke-opacity=".55"/>')
+    o.append(f'<g transform="translate(452 576)"><g class="truck">{van(mark)}</g></g>')
     return '\n'.join(o)
-CSS='''.ln{fill:none;stroke:#1c2228;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.thin{stroke-width:1.4;stroke-opacity:.35}
-@keyframes flow{to{stroke-dashoffset:-76}}
-@keyframes drift{to{transform:translateX(50px)}}
+
+CSS='''@keyframes flow{to{stroke-dashoffset:-76}}
+@keyframes drift{to{transform:translateX(40px)}}
 .flow{animation:flow 1.8s linear infinite}
 .drift{animation:drift 16s ease-in-out infinite alternate}
+.drift.slow{animation-duration:22s}
 @media(prefers-reduced-motion:reduce){.flow,.drift{animation:none}}'''
