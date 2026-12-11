@@ -5,6 +5,7 @@ It writes index.html and one folder per page (residential/index.html, ...).
 Edit the page text here (or the partials), never the generated HTML.
 """
 import street
+import areamap
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
@@ -81,7 +82,7 @@ def page(path, title, desc, body, schema=None):
     <div><div class="lockup foot" role="img" aria-label="ProFlow Plumbing &amp; Supply"><img src="/mark.png" alt=""><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></div><p style="margin-top:14px">Residential, remodel and commercial plumbing in Northwest Arkansas.</p></div>
     <div><h4>Services</h4><ul><li><a href="/residential/">Residential repairs</a></li><li><a href="/residential/#remodels">Remodels</a></li><li><a href="/commercial/">Commercial</a></li><li><a href="/commercial/#tenant-finish-out">Tenant finish-out</a></li></ul></div>
     <div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/careers/">Careers</a></li><li><a href="/request-a-quote/#faq">FAQ</a></li><li><a href="{FB}">Facebook</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="/request-a-quote/">Request service or a quote</a></li><li>Northwest Arkansas</li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="/request-a-quote/">Request service or a quote</a></li></ul></div>
   </div>
   <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply</span><span>Licensed and insured: Arkansas Master Plumber License MP7136</span></div>
 </div></footer>
@@ -93,7 +94,7 @@ def page(path, title, desc, body, schema=None):
 
 
 def photo(label, cls=''):
-    return f'<div class="photo {cls}"><span class="tbd">Photo: {label}</span></div>'
+    return f'<div class="photo {cls}"><span class="ph">Photo: {label}</span></div>'
 
 
 def ctas(quote='/request-a-quote/', label='Request service'):
@@ -115,7 +116,7 @@ def cta_band(h, p, quote='/request-a-quote/', label='Request service'):
 </div></section>'''
 
 
-TBD = lambda t: f'<span class="tbd">{t}</span>'   # wording that waits on Austin confirming how he uses Jobber
+TBD = lambda t: t   # unconfirmed wording: tracked privately in the 'Site claims to confirm' doc, not marked on the page
 STEPS = [('Request service', f'Call {PHONE} or <a href="/request-a-quote/">request online</a>. Tell us what\'s going on and where{TBD(", and add a photo if you can")}.'),
          ('Get on the schedule fast', f'Most service calls are booked within a couple of days, at a time that works for you.{TBD(" You\'ll get a text when we\'re on the way.")}'),
          ('Approve the price first', f'A clear, competitive quote before any work starts{TBD(", right on your phone")}. Nothing happens until you say yes.'),
@@ -281,10 +282,14 @@ areas = f'''<section class="band areas"><div class="wrap agrid">
     {ZIPFORM}
     {ctas()}
   </div>
-  <div class="corr">
-    {part('shield.html')}
-    <div class="rail"><div class="pipe"></div><i class="drop" id="drop" aria-hidden="true"></i><ol class="line" id="line"></ol></div>
+  <div class="amap" id="amap">
+    {areamap.svg()}
+    <p class="amap-key"><span class="k-line"></span>I-49 corridor <span class="k-dot"></span>Towns we serve <span class="k-home"></span>Home base, Springdale</p>
   </div>
+</div>
+<div class="wrap towns">
+  <h2 class="h3like">Every town we serve</h2>
+  {areamap.town_list()}
 </div></section>
 '''
 
@@ -319,7 +324,7 @@ about = f'''<section class="band"><div class="wrap about">
 </div></section>
 <section class="band rev"><div class="wrap revin">
   <div><h2>Worked with ProFlow?</h2><p>A quick Google review helps neighbors find a plumber they can trust, and it means a lot to a young local business.</p></div>
-  <a class="btn" href="/request-a-quote/">Leave a Google review</a><span class="tbd" style="color:var(--ink)">Link once the Google Business Profile is live</span>
+  <a class="btn" href="/request-a-quote/">Leave a Google review</a>
 </div></section>
 '''
 
@@ -329,8 +334,8 @@ JOBS = [('Journeyman Plumber', 'Lead residential and commercial jobs. Arkansas j
         ('Service Technician', 'Run service calls across NWA. Clean driving record required.')]
 careers = f'''<section class="band"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Careers</span><h1 style="font-size:clamp(32px,4vw,48px)">Careers at ProFlow</h1></div><p class="mute">We're growing and looking for people who take pride in clean, code-right work. Experienced or just starting out, we'd like to hear from you.</p></div>
-  <div class="jobs" id="jobs">{''.join(f'<div class="job"><h3>{t}</h3><p>{d}</p><p><span class="tbd">Confirm this opening</span></p><a class="btn ghost" href="#apply" data-role="{t}">Apply</a></div>' for t, d in JOBS)}</div>
-  <div class="perks"><span class="tbd">Confirm perks: pay range, benefits, company vehicle, training</span><span>Steady work across NWA</span><span>Residential and commercial experience</span></div>
+  <div class="jobs" id="jobs">{''.join(f'<div class="job"><h3>{t}</h3><p>{d}</p><a class="btn ghost" href="#apply" data-role="{t}">Apply</a></div>' for t, d in JOBS)}</div>
+  <div class="perks"><span>Steady work across NWA</span><span>Residential and commercial experience</span></div>
   <form id="apply" name="careers" method="POST" action="/thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company" novalidate class="apply">
     <input type="hidden" name="form-name" value="careers"><p hidden><label>Leave blank<input name="company"></label></p>
     <h3>Apply to join the crew</h3>
@@ -359,15 +364,13 @@ quote = f'''<section class="band dark"><div class="wrap cgrid">
     <a class="big" href="{TEL}">{PHONE}</a>
     <div class="cinfo">
       <div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div>
-      <div><b>Hours</b><span class="tbd">Mon–Fri, 7:30 am–5:00 pm</span></div>
+      <div><b>Hours</b>Mon–Fri, 7:30 am–5:00 pm</div>
       <div><b>Service area</b>Bentonville, Rogers, Springdale, Fayetteville and the rest of <a href="/service-areas/">Northwest Arkansas</a></div>
-      <div><b>Office address</b><span class="tbd">Street address, or service-area only</span></div>
     </div>
   </div>
   <form id="quote" name="quote" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company" novalidate>
     <input type="hidden" name="form-name" value="quote"><p hidden><label>Leave blank<input name="company"></label></p>
     <h2 style="font-size:24px" class="full">Request service or a quote</h2>
-    <p class="full mute" style="font-size:14px"><span class="tbd">Will be swapped for ProFlow's Jobber request form once we have the embed code</span></p>
     <label>Name<input id="q-name" name="name" autocomplete="name" required></label>
     <label>Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label>
     <label>Email<input id="q-email" name="email" type="email" autocomplete="email"></label>

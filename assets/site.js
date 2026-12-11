@@ -27,27 +27,44 @@ document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>s
 /* hide the sticky call bar while someone is typing in a form */
 document.addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))document.body.classList.add('typing')});
 document.addEventListener('focusout',()=>document.body.classList.remove('typing'));
-/* I-49 corridor line + ZIP checker */
-const towns=[['Bella Vista',1,['Pea Ridge','Garfield']],['Bentonville',1,['Centerton','Gravette','Decatur','Gentry']],['Rogers',1,['Avoca','Cave Springs']],['Lowell',0,[]],['Springdale',1,['Tontitown','Elm Springs','Johnson','Siloam Springs']],['Fayetteville',1,['Goshen','Greenland','Elkins']],['Farmington',0,['Prairie Grove','Lincoln','West Fork']]];
-const line=$('line'),corr=document.querySelector('.corr'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(line){line.innerHTML=towns.map(([t,big,br],i)=>`<li class="${big?'major':''}${t==='Springdale'?' home':''}" data-t="${t}" style="--i:${i}"><b>${t}</b>${t==='Springdale'?'<span class="hq">Home base</span>':''}${br.length?`<div class="br">${br.map(x=>`<span data-t="${x}">${x}</span>`).join('')}</div>`:''}</li>`).join('');
-  if(!calm&&'IntersectionObserver' in window){corr.classList.add('anim');const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){corr.classList.add('in');io.disconnect()}},{threshold:.25});io.observe(corr)}}
-/* towns not on the line light up the nearest stop */
-const near={Canehill:'Farmington',Evansville:'Farmington',Morrow:'Farmington',Summers:'Farmington',Winslow:'Farmington',Gateway:'Bella Vista',Hiwasse:'Bentonville',Maysville:'Bentonville','Sulphur Springs':'Bentonville'};
-const sendDrop=t=>{const drop=$('drop');if(!drop)return;
-  const n=document.querySelector(`#line [data-t="${t}"]`)||document.querySelector(`#line [data-t="${near[t]}"]`);if(!n)return;
-  const li=n.closest('li'),light=()=>{n.classList.add('hit');li.classList.add('hit')};
-  const r=li.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)li.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+/* service-area map + ZIP checker */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,amap=$('amap');
+if(amap){
+  if(!calm&&'IntersectionObserver' in window){amap.classList.add('anim');const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){amap.classList.add('in');io.disconnect()}},{threshold:.2});io.observe(amap)}
+  amap.querySelectorAll('.town').forEach(t=>t.addEventListener('click',()=>{const on=!t.classList.contains('show');amap.querySelectorAll('.town.show').forEach(x=>x.classList.remove('show'));t.classList.toggle('show',on)}));
+}
+let run=0;
+const sendDrop=name=>{if(!amap)return;const t=amap.querySelector(`.town[data-t="${name}"]`);if(!t)return;
+  const id=++run,tx=+t.dataset.x,ty=+t.dataset.y,road=$('i49'),svcl=$('svcl'),drop=$('drop');
+  amap.querySelectorAll('.town.hit,.town.show').forEach(x=>x.classList.remove('hit','show'));svcl.classList.remove('on');drop.classList.remove('on');
+  const r=amap.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)amap.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+  const light=()=>{t.classList.add('hit');void t.getBBox();};
   if(calm){light();return}
-  drop.classList.remove('go');drop.style.top='-14px';void drop.offsetWidth;
-  drop.classList.add('go');drop.style.top=(li.offsetTop+(li.classList.contains('major')?13:10))+'px';
-  setTimeout(()=>{light();drop.classList.remove('go');drop.style.opacity=''},950)};
+  /* where on I-49 the town's service line branches off */
+  const L=road.getTotalLength(),N=120;let best=0,bd=1e9;
+  for(let i=0;i<=N;i++){const p=road.getPointAtLength(L*i/N),d=(p.x-tx)**2+(p.y-ty)**2;if(d<bd){bd=d;best=L*i/N}}
+  const end=road.getPointAtLength(best),dur=500+best/L*900,t0=performance.now();
+  drop.classList.add('on');
+  const step=now=>{if(id!==run)return;let k=Math.min((now-t0)/dur,1);k=k<.5?2*k*k:1-(-2*k+2)**2/2;
+    const p=road.getPointAtLength(best*k);drop.setAttribute('transform',`translate(${p.x} ${p.y})`);
+    if(k<1)return requestAnimationFrame(step);
+    /* branch: a service line from the main to the town */
+    const len=Math.hypot(tx-end.x,ty-end.y);
+    svcl.setAttribute('d',`M${end.x} ${end.y}L${tx} ${ty}`);svcl.classList.add('on');
+    const t1=performance.now(),d2=Math.max(250,len*3);
+    const step2=now=>{if(id!==run)return;const q=Math.min((now-t1)/d2,1),e=1-(1-q)**3;
+      drop.setAttribute('transform',`translate(${end.x+(tx-end.x)*e} ${end.y+(ty-end.y)*e})`);
+      svcl.style.strokeDasharray=`${len*e} ${len}`;
+      if(q<1)return requestAnimationFrame(step2);
+      drop.classList.remove('on');svcl.style.strokeDasharray='5 5';light()};
+    requestAnimationFrame(step2)};
+  requestAnimationFrame(step)};
 const zips={72701:'Fayetteville',72702:'Fayetteville',72703:'Fayetteville',72704:'Fayetteville',72711:'Avoca',72712:'Bentonville',72713:'Bentonville',72716:'Bentonville',72714:'Bella Vista',72715:'Bella Vista',72717:'Canehill',72718:'Cave Springs',72719:'Centerton',72722:'Decatur',72727:'Elkins',72728:'Elm Springs',72729:'Evansville',72730:'Farmington',72732:'Garfield',72733:'Gateway',72734:'Gentry',72735:'Goshen',72736:'Gravette',72737:'Greenland',72739:'Hiwasse',72741:'Johnson',72744:'Lincoln',72745:'Lowell',72747:'Maysville',72749:'Morrow',72751:'Pea Ridge',72753:'Prairie Grove',72756:'Rogers',72757:'Rogers',72758:'Rogers',72761:'Siloam Springs',72762:'Springdale',72764:'Springdale',72765:'Springdale',72766:'Springdale',72768:'Sulphur Springs',72769:'Summers',72770:'Tontitown',72774:'West Fork',72959:'Winslow'};
 const zf=$('zipf');
 if(zf){const zi=$('zip'),zr=$('zipres');
 zi.addEventListener('input',()=>{zi.value=zi.value.replace(/\D/g,'').slice(0,5)});
 zf.addEventListener('submit',e=>{e.preventDefault();
-  document.querySelectorAll('#line .hit').forEach(n=>n.classList.remove('hit'));
+  
   const z=zi.value.trim();zr.className='zipres';
   if(!/^\d{5}$/.test(z)){zr.textContent='Enter a 5-digit ZIP code.';zr.classList.add('no');return}
   const t=zips[z];
