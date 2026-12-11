@@ -239,7 +239,7 @@ nav[aria-label=Main]>a[aria-current=page],.ddb[data-current]{color:var(--blue)}
 .ddf .textlink{font-weight:600;color:var(--blue);text-decoration:none;white-space:nowrap}
 .phone{display:inline-flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;font:700 16px/1.1 Montserrat,sans-serif}
 .phone small{display:block;font:500 12px/1.2 Inter,sans-serif;color:var(--mute);margin-bottom:2px}
-.pic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#e8f1fe;color:var(--blue);transition:background .15s,color .15s}
+.pic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e8f1fe;color:var(--blue);transition:background .15s,color .15s}
 .phone:hover .pic{background:var(--blue);color:#fff}
 .menu{display:none;position:relative;width:44px;height:44px;margin-left:auto;border:0;border-radius:8px;background:transparent;cursor:pointer}
 .menu span{position:absolute;left:11px;right:11px;height:2.2px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .2s,top .25s}
@@ -248,7 +248,7 @@ header.open .menu span:nth-child(1){top:21px;transform:rotate(45deg)}
 header.open .menu span:nth-child(2){opacity:0}
 header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 .mnav{display:none}
-@media(max-width:1120px){.phone small,.pic{display:none}nav[aria-label=Main]{gap:20px}}
+@media(max-width:1120px){.pic{display:none}nav[aria-label=Main]{gap:20px}}
 @media(max-width:1000px){
   nav[aria-label=Main],.hd>.phone{display:none}
   .menu{display:block;margin-left:0}
@@ -266,7 +266,7 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
   .mlinks a{display:flex;align-items:center;justify-content:space-between;min-height:54px;border-bottom:1px solid var(--line);text-decoration:none;font:600 17px Montserrat,sans-serif}
   .mlinks a::after{content:"\203A";font-size:22px;color:var(--mute)}
   .mlinks a[aria-current=page]{color:var(--blue)}
-  .mcta{display:grid;gap:10px;margin-top:22px}.mcta .btn{min-height:52px}
+  .mcta{display:grid;gap:10px;margin-top:22px}.mcta .btn{min-height:52px}.mcta svg{width:20px;height:20px}
   body.menu-open{overflow:hidden}
   body.menu-open .callbar{transform:translateY(110%)}
 }

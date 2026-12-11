@@ -25,7 +25,7 @@ SVC = [('/residential/', 'For homes', [
           ('/commercial/#commercial-service', 'Commercial service', 'Repairs and scheduled service for businesses', 'M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h2M14 10h2M8 13h2M14 13h2M2 21h20'),
           ('/commercial/#tenant-finish-out', 'Tenant finish-out', 'Plumbing for new retail, office and restaurant spaces', 'M3 4h18v16H3zM3 9h7v11M10 14h11M15 4v5')])]
 CHEV = '<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-PHONE_IC = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.5a11 11 0 0 0 6.9 6.9l1.5-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16.6 16.6 0 0 1 5 5.5a2 2 0 0 1 1.6-2z" fill="currentColor"/></svg>'
+PHONE_IC = '<svg width="20" height="20" viewBox="2.5 2.5 19 19" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.5a11 11 0 0 0 6.9 6.9l1.5-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16.6 16.6 0 0 1 5 5.5a2 2 0 0 1 1.6-2z" fill="currentColor"/></svg>'
 
 BUSINESS = {"@context": "https://schema.org", "@type": "Plumber", "name": "ProFlow Plumbing & Supply", "url": SITE,
             "logo": SITE + "/logo.png", "telephone": "+1-479-871-5200", "email": EMAIL,
@@ -63,7 +63,7 @@ def page(path, title, desc, body, schema=None):
 <header><div class="hd">
   <a class="brand" href="/" aria-label="ProFlow Plumbing &amp; Supply home"><img src="/mark.png" alt="" width="38" height="38"><span><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></span></a>
   <nav aria-label="Main">{dd}{nav}</nav>
-  <a class="phone" href="{TEL}"><span class="pic">{PHONE_IC}</span><span><small>Call us</small>{PHONE}</span></a>
+  <a class="phone" href="{TEL}"><span class="pic">{PHONE_IC}</span><span>{PHONE}</span></a>
   <a class="btn" href="/request-a-quote/">Request a quote</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
