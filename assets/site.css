@@ -277,10 +277,10 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 .callbar{display:none}
 @media(max-width:860px){
   .hgrid,.svc2,.split,.tease{grid-template-columns:minmax(0,1fr)}
-  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);transition:transform .2s}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);transition:transform .4s cubic-bezier(.22,.61,.36,1)}
   .callbar .btn{min-height:50px;padding:0 10px;gap:7px}.callbar svg{flex:none;width:18px;height:18px}
   body{padding-bottom:76px}
-  body.typing .callbar{transform:translateY(110%)}
+  body.typing .callbar,body.ctas-in .callbar{transform:translateY(110%)}
   @media(max-width:374px){.callbar .btn{font-size:14px;padding:0 6px;gap:5px}.callbar svg{width:16px;height:16px}}
   .hd>.btn{display:none}
 }
