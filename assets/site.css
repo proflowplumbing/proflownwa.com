@@ -463,6 +463,7 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
   .hero .photo img{object-position:63% 62%!important}
 }
 @media(max-width:600px){.hero .lede .lt{display:none}}
+@media(min-width:861px){.hero:not(.phero) .photo{aspect-ratio:6/5}.hero:not(.phero) .photo img{object-position:66% 62%!important}}
 /* service areas on phones: intro, then the map, then the ZIP check right under it (the sticky bar carries call / request) */
 @media(max-width:760px){
   .agrid{row-gap:0}
