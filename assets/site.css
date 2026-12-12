@@ -242,12 +242,12 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 
 .street .flow{animation:flow 1.6s linear infinite}
 .street .drift{animation:drift 16s ease-in-out infinite alternate}.street .drift.slow{animation-duration:22s}
-/* the van drives in from the right once, when the street scrolls into view, and parks */
-.street .truck{transition:transform 2.4s cubic-bezier(.16,.72,.22,1)}
-.street.pre .truck{transform:translateX(1250px)}
-.street .speed{transition:transform 2.4s cubic-bezier(.16,.72,.22,1)}
-.street.pre .speed{transform:translateX(40px) scaleX(1.6)}
-.street.pre .speed,.street .speed{transform-box:fill-box;transform-origin:left center}
+/* the van stays parked but rolls in place: hubs spin, speed lines stream out behind it */
+.street .wheel{transform-box:fill-box;transform-origin:center;animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.street .speed path{animation:whoosh 1.5s ease-out infinite;opacity:0}
+.street .speed path:nth-child(2){animation-delay:.5s}.street .speed path:nth-child(3){animation-delay:1s}
+@keyframes whoosh{0%{transform:translateX(-14px);opacity:0}25%{opacity:1}100%{transform:translateX(34px);opacity:0}}
 
 /* service pages */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -277,7 +277,7 @@ footer{background:#000;color:#c9d0da;font-size:15px}
   .hd>.btn{display:none}
 }
 @media(max-width:600px){.svc2 .cols{grid-template-columns:minmax(0,1fr)}.hero .photo{aspect-ratio:3/2}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.street .flow,.street .drift{animation:none}.street .truck,.street .speed{transition:none}.svc2 a{transition:none}.callbar{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.street .flow,.street .drift{animation:none}.street .wheel,.street .speed path{animation:none;opacity:1}.svc2 a{transition:none}.callbar{transition:none}}
 
 /* ---- nav (Dec 11 polish) ---- */
 header.scrolled{border-bottom-color:transparent;box-shadow:0 1px 0 rgba(16,18,20,.04),0 6px 20px rgba(16,18,20,.07)}

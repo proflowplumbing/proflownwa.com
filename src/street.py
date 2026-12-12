@@ -71,8 +71,10 @@ def van(mark):
     fid=uid('pf')
     o.append(f'<filter id="{fid}" x="0" y="0" width="1" height="1"><feFlood flood-color="{NAVY}"/><feComposite in2="SourceAlpha" operator="in"/></filter>')
     o.append(f'<image href="{mark}" x="996" y="370" width="82" height="66" preserveAspectRatio="xMidYMid meet" filter="url(#{fid})"/>')
-    for cx in (840,1085):
-        o.append(f'<circle cx="{cx}" cy="518" r="37" fill="{NAVY}"/><circle cx="{cx}" cy="518" r="16" fill="#eef4fd"/><circle cx="{cx}" cy="518" r="6" fill="{NAVY}"/>')
+    import math
+    for cx in (840,1085):   # hub with five lug nuts so the spin reads
+        lugs=''.join(f'<circle cx="{cx+10.5*math.cos(math.radians(a)):.1f}" cy="{518+10.5*math.sin(math.radians(a)):.1f}" r="2.2" fill="{NAVY}"/>' for a in range(-90,270,72))
+        o.append(f'<circle cx="{cx}" cy="518" r="37" fill="{NAVY}"/><g class="wheel"><circle cx="{cx}" cy="518" r="16" fill="#eef4fd"/>{lugs}<circle cx="{cx}" cy="518" r="5" fill="{NAVY}"/></g>')
     return ''.join(o)
 
 
@@ -240,7 +242,7 @@ def scene(mark='/mark.png'):
     o.append(f'<rect x="-20" y="620" width="2180" height="32" fill="#1869bf"/>'+ln('M-20 620H2160')+ln('M-20 652H2160'))
     o.append('<path class="flow" d="M-8.6 637.5H2160" fill="none" stroke="#f2f6fc" stroke-width="7" stroke-linecap="butt" stroke-dasharray="27 41.6"/>')
     # van with speed lines
-    o.append(f'<g class="truck"><g class="speed">'+ln('M1184 488H1256',3.2,' stroke-opacity=".6"')+ln('M1192 506H1228',3.2,' stroke-opacity=".6"')+f'</g>{van(mark)}</g>')
+    o.append(f'<g class="truck"><g class="speed">'+ln('M1184 470H1240',3.2,' stroke-opacity=".6"')+ln('M1184 488H1256',3.2,' stroke-opacity=".6"')+ln('M1192 506H1228',3.2,' stroke-opacity=".6"')+f'</g>{van(mark)}</g>')
     return '\n'.join(o)
 
 CSS='''@keyframes flow{to{stroke-dashoffset:-68.6}}
