@@ -98,7 +98,7 @@ def photo(label, cls=''):
 
 
 def ctas(quote='/request-a-quote/', label='Request service'):
-    return f'<div class="ctas"><a class="btn" href="{quote}">{label}</a><a class="btn ghost" href="{TEL}">Call {PHONE}</a></div>'
+    return f'<div class="ctas"><a class="btn" href="{quote}">{label}</a><a class="btn ghost callb" href="{TEL}" aria-label="Call {PHONE}">{PHONE_IC}<span><span class="cw">Call </span>{PHONE}</span></a></div>'
 
 
 def checks(items):

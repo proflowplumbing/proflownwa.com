@@ -431,7 +431,11 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 @media(min-width:861px){.tease .zip{justify-self:center}}
 /* phones: stacked full-width buttons, two-column footer links */
 @media(max-width:600px){
-  .ctas{flex-direction:column;align-items:stretch}.ctas .btn{width:100%}
+  /* hero and CTA-band buttons sit side by side like the sticky bar: number on the left, request on the right */
+  .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ctas .btn{min-height:50px;padding:0 10px;gap:7px}
+  .ctain>.ctas{flex:1 1 100%}
+  .ctas .callb{order:-1}.ctas .callb .cw{display:none}.ctas .callb svg{display:block}
   .ft{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.ft>div:first-child,.ft>div:last-child{grid-column:1/-1}
   .facts{gap:14px}
 }
@@ -449,3 +453,5 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 }
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes fadein{from{opacity:0}}
+.callb svg{display:none;flex:none;width:18px;height:18px}
+@media(max-width:374px){.ctas .btn{font-size:14px;padding:0 6px;gap:5px}.ctas .callb svg{width:16px;height:16px}}
