@@ -16,7 +16,6 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .tbd{background:var(--tbd);border-bottom:2px dotted #b08a00;padding:0 3px;border-radius:2px}
-.note{background:var(--tbd);color:var(--ink);font-size:14px;text-align:center;padding:8px 16px}
 /* header */
 header{position:sticky;top:0;z-index:7;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border-bottom:1px solid var(--line);transition:box-shadow .25s,border-color .25s}
 .hd{display:flex;align-items:center;gap:20px;padding-block:12px;transition:padding .25s;padding-inline:max(5vw,16px,calc((100% - 1240px) / 2))}
@@ -197,7 +196,7 @@ textarea{min-height:110px;resize:vertical}
 .err.on{display:block}
 footer{background:#000;color:#c9d0da;font-size:15px}
 .ft{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:32px}
-.ft h4{margin:0 0 10px;font:700 15px Montserrat,sans-serif;color:#fff}
+.ft .fh{margin:0 0 10px;font:700 15px Montserrat,sans-serif;color:#fff}
 .ft ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .ft a{text-decoration:none}.ft a:hover{color:#fff}
 .social{display:flex;gap:10px;margin-top:16px}
@@ -494,3 +493,20 @@ header.open{background:var(--bg)}
 .photo.has-img{padding:0;background:#dfe5ec}
 .photo.has-img::before{display:none}
 .photo picture{position:absolute;inset:0}
+/* Dec 12 second pass */
+.skip{position:absolute;left:12px;top:-80px;z-index:20;background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+label .opt{font-weight:500;color:var(--mute)}
+label .hint{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:-1px}
+input[type=file]{padding:8px;min-height:0;font-size:15px;color:var(--mute);cursor:pointer;border-style:dashed}
+input[type=file]::file-selector-button{font:700 14px Montserrat,sans-serif;margin-right:12px;padding:9px 14px;border-radius:6px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;transition:background .2s,color .2s}
+input[type=file]:hover::file-selector-button{background:var(--blue);color:#fff}
+.amaphint{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:14px;color:var(--mute)}
+.amaphint .hdot{flex:none;width:11px;height:11px;border-radius:50%;border:2.5px solid var(--blue);background:#fff}
+@media(min-width:761px){.amaphint{padding-left:6%}}
+.msg{max-width:720px;padding-block:clamp(24px,6vw,72px)}
+.msg h1{font-size:clamp(34px,4.6vw,52px)}
+.nflinks{list-style:none;padding:0;margin:20px 0 6px;display:flex;flex-wrap:wrap;gap:10px}
+.nflinks a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);transition:border-color .2s,color .2s}
+.nflinks a:hover{border-color:var(--blue);color:var(--blue)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

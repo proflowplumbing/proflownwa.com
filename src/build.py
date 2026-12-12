@@ -6,7 +6,7 @@ Edit the page text here (or the partials), never the generated HTML.
 """
 import street
 import areamap
-import json, os, sys
+import json, os, re, sys, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 
@@ -28,13 +28,30 @@ SVC = [('/residential/', 'For Homes', [
 CHEV = '<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 PHONE_IC = '<svg width="20" height="20" viewBox="2.5 2.5 19 19" aria-hidden="true"><path d="M6.6 3.5 9 3l1.6 4-2 1.5a11 11 0 0 0 6.9 6.9l1.5-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16.6 16.6 0 0 1 5 5.5a2 2 0 0 1 1.6-2z" fill="currentColor"/></svg>'
 
-BUSINESS = {"@context": "https://schema.org", "@type": "Plumber", "name": "ProFlow Plumbing & Supply", "url": SITE,
-            "logo": SITE + "/logo.png", "telephone": "+1-479-871-5200", "email": EMAIL,
-            "areaServed": [{"@type": "AdministrativeArea", "name": n} for n in ("Benton County, Arkansas", "Washington County, Arkansas")],
-            "foundingDate": "2023-10-26", "sameAs": [FB]}
+BIZ_ID, WEB_ID = SITE + '/#business', SITE + '/#website'
+MAIN_TOWNS = ('Bentonville', 'Rogers', 'Springdale', 'Fayetteville', 'Bella Vista', 'Siloam Springs', 'Lowell', 'Centerton',
+              'Cave Springs', 'Pea Ridge', 'Tontitown', 'Elm Springs', 'Johnson', 'Farmington', 'Prairie Grove', 'Greenland',
+              'West Fork', 'Gentry', 'Gravette', 'Lincoln', 'Elkins', 'Goshen')
+BUSINESS = {"@type": "Plumber", "@id": BIZ_ID, "name": "ProFlow Plumbing & Supply", "url": SITE + '/',
+            "logo": SITE + "/logo.png", "image": SITE + "/assets/img/hero-home-1200.jpg",
+            "telephone": "+1-479-871-5200", "email": EMAIL,
+            "address": {"@type": "PostalAddress", "addressLocality": "Springdale", "addressRegion": "AR", "postalCode": "72762", "addressCountry": "US"},
+            "areaServed": [{"@type": "AdministrativeArea", "name": n} for n in ("Benton County, Arkansas", "Washington County, Arkansas")]
+                          + [{"@type": "City", "name": f"{t}, AR"} for t in MAIN_TOWNS],
+            "founder": {"@type": "Person", "name": "Austin Stamps", "jobTitle": "Arkansas Master Plumber"},
+            "foundingDate": "2023-10-26",
+            "knowsAbout": ["Plumbing repair", "Drain cleaning", "Water heater repair and installation", "Tankless water heaters",
+                           "Kitchen and bathroom remodel plumbing", "Commercial plumbing", "Tenant finish-out plumbing", "Backflow", "Gas lines"],
+            "sameAs": [FB]}
+WEBSITE = {"@type": "WebSite", "@id": WEB_ID, "url": SITE + '/', "name": "ProFlow Plumbing & Supply", "publisher": {"@id": BIZ_ID}}
+_strip = lambda h: re.sub(r'<[^>]+>', '', h).replace('&amp;', '&').replace('&#8209;', '-')
 
 
-def page(path, title, desc, body, schema=None):
+def faq_ld(items):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": _strip(q), "acceptedAnswer": {"@type": "Answer", "text": _strip(a)}} for q, a in items]}
+
+
+def page(path, title, desc, body, schema=None, robots=None, h1=None):
     cur = lambda href: ' aria-current="page"' if href == path else ''
     nav = ''.join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in NAV)
     insvc = path in ('/residential/', '/commercial/')
@@ -44,7 +61,15 @@ def page(path, title, desc, body, schema=None):
           f'<div class="ddp" id="svcmenu"><div class="ddg">{ddcols}</div>'
           f'<div class="ddf"><span>Not sure what you need? Just tell us what\'s going on.</span><a class="textlink" href="/request-a-quote/">Request Service</a></div></div></div>')
     mcols = ''.join(f'<p class="mh"><a href="{o}"{cur(o)}>{g}</a></p>' + ''.join(item(*x) for x in xs) for o, g, xs in SVC)
-    ld = json.dumps(schema or BUSINESS, ensure_ascii=False)
+    name = _strip(h1 or title.split(' | ')[0])
+    graph = [BUSINESS, WEBSITE, {"@type": "WebPage", "@id": SITE + path + '#page', "url": SITE + path, "name": _strip(title),
+                                 "description": _strip(desc), "isPartOf": {"@id": WEB_ID}, "about": {"@id": BIZ_ID}}]
+    if path != '/' and not robots:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + '/'},
+                                                                      {"@type": "ListItem", "position": 2, "name": name, "item": SITE + path}]})
+    graph += schema or []
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace('</', '<\\/')
+    meta_robots = f'<meta name="robots" content="{robots}">' if robots else f'<link rel="canonical" href="{SITE}{path}">'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,15 +77,20 @@ def page(path, title, desc, body, schema=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{SITE}{path}">
+{meta_robots}
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="64x64" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}/assets/img/hero-home-1200.jpg"><meta property="og:url" content="{SITE}{path}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ProFlow Plumbing &amp; Supply"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{SITE}{path}">
+<meta property="og:image" content="{SITE}/assets/img/hero-home-1200.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="800"><meta property="og:image:alt" content="A ProFlow plumber walking from the ProFlow van to a customer's front door">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header><div class="hd">
   <a class="brand" href="/" aria-label="ProFlow Plumbing &amp; Supply home"><img src="/mark.png" alt="" width="38" height="38"><span><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></span></a>
   <nav aria-label="Main">{dd}{nav}</nav>
@@ -74,15 +104,15 @@ def page(path, title, desc, body, schema=None):
   <div class="mcta"><a class="btn ghost" href="{TEL}">{PHONE_IC}Call {PHONE}</a><a class="btn" href="/request-a-quote/">Request Service</a></div>
 </div></nav>
 </header>
-<main>
+<main id="main">
 {body}
 </main>
 <footer class="band"><div class="wrap">
   <div class="ft">
     <div><div class="lockup foot" role="img" aria-label="ProFlow Plumbing &amp; Supply"><img src="/mark.png" alt=""><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></div><p style="margin-top:14px">Residential, remodel and commercial plumbing in Northwest Arkansas.</p></div>
-    <div><h4>Services</h4><ul><li><a href="/residential/">Residential repairs</a></li><li><a href="/residential/#remodels">Remodels</a></li><li><a href="/commercial/">Commercial</a></li><li><a href="/commercial/#tenant-finish-out">Tenant finish-out</a></li></ul></div>
-    <div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/careers/">Careers</a></li><li><a href="/request-a-quote/#faq">FAQ</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul><div class="social"><a href="{FB}" aria-label="ProFlow on Facebook" rel="noopener" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a></div></div>
+    <div><p class="fh">Services</p><ul><li><a href="/residential/">Residential repairs</a></li><li><a href="/residential/#remodels">Remodels</a></li><li><a href="/commercial/">Commercial</a></li><li><a href="/commercial/#tenant-finish-out">Tenant finish-out</a></li></ul></div>
+    <div><p class="fh">Company</p><ul><li><a href="/about/">About</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/careers/">Careers</a></li><li><a href="/request-a-quote/#faq">FAQ</a></li></ul></div>
+    <div><p class="fh">Contact</p><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul><div class="social"><a href="{FB}" aria-label="ProFlow on Facebook" rel="noopener" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a></div></div>
   </div>
   <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply</span><span>Arkansas Master Plumber License MP7136</span></div>
 </div></footer>
@@ -171,7 +201,12 @@ FAQ_GENERAL = [
     ('Are you licensed and insured?', 'Yes. ProFlow is fully insured, and our work is done under Arkansas Master Plumber License MP7136.'),
     ('Do you work on commercial projects?', 'Yes. We do commercial service and installs, and tenant finish-out plumbing for new retail, office and restaurant spaces. See <a href="/commercial/">commercial plumbing</a>.'),
     ('Do you help with remodels?', 'Yes. We handle kitchen and bathroom remodel plumbing, from moving lines for a new layout to installing the final fixtures. See <a href="/residential/#remodels">remodels</a>.'),
+    ('Something is leaking right now. What should I do?', f'Turn off the water at your main shut-off valve. It\'s usually near the water heater, in a utility closet or crawl space, or at the meter by the street. Then call {PHONE} and we\'ll find you the soonest opening we have.'),
 ]
+
+RES_FAQ = [FAQ_GENERAL[0], FAQ_GENERAL[6], FAQ_GENERAL[1], FAQ_GENERAL[5], ('Do you work with my remodel contractor?', 'Yes. We can work straight for you or as the plumber on your contractor\'s crew, and we\'ll fit the rough-in and finish visits to their schedule.'), FAQ_GENERAL[3]]
+COM_FAQ = [('Do you work with general contractors?', 'Yes. On a tenant finish-out we\'re the plumber on the GC\'s team, and we plan our rough-in and finish visits around their schedule.'), ('Can you work around our business hours?', 'Tell us when the space is open and we\'ll plan service visits to keep the disruption small.'), FAQ_GENERAL[1], FAQ_GENERAL[3], FAQ_GENERAL[2]]
+REQ_FAQ = [FAQ_GENERAL[0], FAQ_GENERAL[6]] + FAQ_GENERAL[1:6]
 
 # ---------------------------------------------------------------- home
 home = f'''<section class="hero"><div class="wrap hgrid">
@@ -227,6 +262,7 @@ home = f'''<section class="hero"><div class="wrap hgrid">
   </div>
   {ZIPFORM}
 </div></section>
+{cta_band('Need a plumber? We make it easy.', 'Call or send a quick request and we\'ll get you on the schedule, usually within a couple of days.')}
 '''
 
 # ---------------------------------------------------------------- residential
@@ -262,7 +298,7 @@ residential = f'''<section class="hero phero"><div class="wrap hgrid">
 {STREET}
 </section>
 
-{faq_band('Home plumbing questions', [FAQ_GENERAL[0], FAQ_GENERAL[1], FAQ_GENERAL[5], ('Do you work with my remodel contractor?', 'Yes. We can work straight for you or as the plumber on your contractor\'s crew, and we\'ll fit the rough-in and finish visits to their schedule.'), FAQ_GENERAL[3]])}
+{faq_band('Home plumbing questions', RES_FAQ)}
 {cta_band('Need a plumber at home?', 'Tell us what\'s going on and we\'ll get you on the schedule, usually within a couple of days.', '/request-a-quote/?type=residential')}
 '''
 
@@ -297,7 +333,7 @@ commercial = f'''<section class="hero phero"><div class="wrap hgrid">
     <div><span class="cic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Planned around your hours</b><span>Service visits scheduled when the space is closed or quiet, to keep the disruption small.</span></div>
   </div>
 </div></section>
-{faq_band('Commercial plumbing questions', [('Do you work with general contractors?', 'Yes. On a tenant finish-out we\'re the plumber on the GC\'s team, and we plan our rough-in and finish visits around their schedule.'), ('Can you work around our business hours?', 'Tell us when the space is open and we\'ll plan service visits to keep the disruption small.'), FAQ_GENERAL[1], FAQ_GENERAL[3], FAQ_GENERAL[2]])}
+{faq_band('Commercial plumbing questions', COM_FAQ)}
 {cta_band('Planning a build&#8209;out or need service?', 'Send us the address and what you need, and we\'ll come back with a straight quote.', '/request-a-quote/?type=commercial', 'Get a quote')}
 '''
 
@@ -312,11 +348,8 @@ areas = f'''<section class="band areas"><div class="wrap agrid">
   </div>
   <div class="amap" id="amap">
     {areamap.svg()}
+    <p class="amaphint"><span class="hdot" aria-hidden="true"></span>Every dot is a town we serve. Tap or hover over one to see its name.</p>
   </div>
-</div>
-<div class="wrap towns">
-  <h2 class="h3like">Every town we serve</h2>
-  {areamap.town_list()}
 </div></section>
 {cta_band('Need a plumber in Northwest Arkansas?', 'Tell us what\'s going on and where, and we\'ll get you on the schedule.')}
 '''
@@ -329,6 +362,7 @@ about = f'''<section class="band"><div class="wrap about">
     <p class="mute" style="margin-top:16px">ProFlow Plumbing &amp; Supply is a Northwest Arkansas plumbing company built for the way this area is growing: new homes, remodels, and a steady stream of shops, offices and restaurants moving into new spaces. We handle the whole range, from service calls in a single bathroom to commercial build-outs.</p>
     <p class="mute">ProFlow opened its doors in October 2023, based in Springdale and led by Arkansas master plumber Austin Stamps. Customers keep saying the same thing: Austin picks up the phone, shows up when he says he will, and charges a fair price.</p>
     <p class="mute">Austin has been a licensed plumber since 2018. He spent more than five years as a journeyman before starting ProFlow, and he now holds an Arkansas master plumber license, the highest level the state issues.</p>
+    {ctas()}
   </div>
   {photo('Austin Stamps, owner and master plumber')}
 </div></section>
@@ -362,7 +396,8 @@ JOBS = [('Journeyman Plumber', 'Lead residential and commercial jobs. Arkansas j
         ('Plumbing Apprentice', "Learn the trade on real jobs. We'll help you work toward your license."),
         ('Service Technician', 'Run service calls across NWA. Clean driving record required.')]
 careers = f'''<section class="band"><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Careers</span><h1 style="font-size:clamp(32px,4vw,48px)">Careers at ProFlow</h1></div><p class="mute">We're growing and looking for people who take pride in clean, code-right work. Experienced or just starting out, we'd like to hear from you.</p></div>
+  <div class="head"><div><span class="eyebrow">Careers at ProFlow</span><h1 style="font-size:clamp(32px,4vw,48px)">Plumbing jobs in Northwest Arkansas</h1></div><p class="mute">We're growing and looking for people who take pride in clean, code-right work. Experienced or just starting out, we'd like to hear from you.</p></div>
+  <h2 class="sr">Open positions</h2>
   <div class="jobs" id="jobs">{''.join(f'<div class="job"><h3>{t}</h3><p>{d}</p><a class="btn ghost" href="#apply" data-role="{t}">Apply</a></div>' for t, d in JOBS)}</div>
 </div></section>
 <section class="band areas"><div class="wrap cgrid2">
@@ -371,7 +406,7 @@ careers = f'''<section class="band"><div class="wrap">
     <p class="mute">Pick a role, or choose "Other / not sure" and tell us what you're looking for. A resume helps, but it's optional.</p>
     {checks(['Steady work across Northwest Arkansas', 'Residential and commercial experience', 'Room to grow toward your next license'])}
   </div>
-  <form id="apply" name="careers" method="POST" action="/thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company" novalidate class="apply">
+  <form id="apply" name="careers" method="POST" action="/thanks-apply.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company" novalidate class="apply">
     <input type="hidden" name="form-name" value="careers"><p hidden><label>Leave blank<input name="company"></label></p>
     <label>Name<input id="a-name" name="name" autocomplete="name" required></label>
     <label>Phone<input id="a-phone" name="phone" type="tel" autocomplete="tel" required></label>
@@ -395,15 +430,17 @@ quote = f'''<section class="band dark"><div class="wrap cgrid rq">
     <h1 style="font-size:clamp(32px,4vw,48px)">Tell us about the job</h1>
     <p class="mute" style="margin-top:14px">Send a few details and we'll call you back to schedule. For anything urgent, the phone is fastest.</p>
   </div>
-  <form id="quote" name="quote" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company" novalidate>
+  <form id="quote" name="quote" method="POST" action="/thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company" novalidate>
     <input type="hidden" name="form-name" value="quote"><p hidden><label>Leave blank<input name="company"></label></p>
     <h2 style="font-size:24px" class="full">Your request</h2>
     <label>Name<input id="q-name" name="name" autocomplete="name" required></label>
     <label>Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label>
-    <label>Email<input id="q-email" name="email" type="email" autocomplete="email"></label>
+    <label><span>Email <span class="opt">(optional)</span></span><input id="q-email" name="email" type="email" autocomplete="email"></label>
     <label>City<input id="q-city" name="city" autocomplete="address-level2"></label>
-    <label class="full">Type of work<select id="q-type" name="type"><option data-k="residential">Residential repair or service</option><option data-k="remodel">Remodel</option><option data-k="commercial">Commercial</option><option data-k="tenant">Tenant finish-out</option><option>Water heater</option><option>Something else</option></select></label>
+    <label>Type of work<select id="q-type" name="type"><option data-k="residential">Residential repair or service</option><option data-k="remodel">Remodel</option><option data-k="commercial">Commercial</option><option data-k="tenant">Tenant finish-out</option><option>Water heater</option><option>Something else</option></select></label>
+    <label>When do you need us?<select id="q-when" name="timing"><option>As soon as possible</option><option>In the next few days</option><option>I'm flexible</option><option>Planning a project</option></select></label>
     <label class="full">What's going on?<textarea id="q-msg" name="message" placeholder="For example: kitchen sink drains slowly, home built around 2005"></textarea></label>
+    <label class="full"><span>Photo <span class="opt">(optional)</span></span><input id="q-photo" name="photo" type="file" accept="image/*"><small class="hint">A picture of the problem helps us understand the job before we call.</small></label>
     <p class="err" id="err">Please add your name and a phone number so we can call you back.</p>
     <button class="btn full" type="submit">Send request</button>
     <p class="ok" id="ok" role="status"></p>
@@ -419,37 +456,64 @@ quote = f'''<section class="band dark"><div class="wrap cgrid rq">
     </div>
   </div>
 </div></section>
-{faq_band('Common questions', FAQ_GENERAL)}
+{faq_band('Common questions', REQ_FAQ)}
 '''
 
-T = ' | ProFlow Plumbing &amp; Supply'
-svc_schema = lambda name, desc, path: {"@context": "https://schema.org", "@type": "Service", "name": name, "description": desc,
-                                       "url": SITE + path, "areaServed": "Northwest Arkansas", "provider": BUSINESS}
+# ---------------------------------------------------------------- thanks + 404 (not in the sitemap, noindex)
+thanks = f"""<section class="band"><div class="wrap msg">
+  <span class="eyebrow">Request sent</span>
+  <h1>Thanks, we got it.</h1>
+  <p class="lede">Someone from ProFlow will call you back to ask a few questions and set a time. If it can't wait, call us now.</p>
+  <div class="ctas"><a class="btn" href="{TEL}">{PHONE_IC}<span>Call {PHONE}</span></a><a class="btn ghost" href="/">Back to the home page</a></div>
+</div></section>"""
+thanks_apply = f"""<section class="band"><div class="wrap msg">
+  <span class="eyebrow">Application sent</span>
+  <h1>Thanks for applying.</h1>
+  <p class="lede">Your application is on its way to ProFlow. We read every one, and we'll reach out by phone or email if it's a fit.</p>
+  <div class="ctas"><a class="btn" href="/">Back to the home page</a><a class="btn ghost" href="/about/">About ProFlow</a></div>
+</div></section>"""
+notfound = f"""<section class="band"><div class="wrap msg">
+  <span class="eyebrow">Page not found</span>
+  <h1>This page went down the drain.</h1>
+  <p class="lede">The link may be old, or the page may have moved. These should get you where you're going:</p>
+  <ul class="nflinks"><li><a href="/residential/">Residential plumbing</a></li><li><a href="/commercial/">Commercial plumbing</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/request-a-quote/">Request service</a></li></ul>
+  {ctas()}
+</div></section>"""
+
+svc_schema = lambda name, stype, desc, path: [{"@type": "Service", "@id": SITE + path + '#service', "name": name, "serviceType": stype, "description": desc,
+                                              "url": SITE + path, "areaServed": {"@type": "AdministrativeArea", "name": "Northwest Arkansas"}, "provider": {"@id": BIZ_ID}}]
+# (path, file, <title>, meta description, body, extra schema, h1 for the breadcrumb)
 PAGES = [
-    ('/', 'index.html', 'ProFlow Plumbing &amp; Supply | Plumber in Northwest Arkansas',
-     'ProFlow Plumbing &amp; Supply: residential, remodel, commercial and tenant finish-out plumbing in Northwest Arkansas. Bentonville, Rogers, Springdale, Fayetteville and nearby. Call 479.871.5200.', home, None),
-    ('/residential/', 'residential/index.html', 'Residential Plumbing &amp; Remodels in NWA' + T,
-     'Home plumbing repairs, water heaters, drains and kitchen or bath remodel plumbing across Northwest Arkansas. Licensed Arkansas master plumber. Call 479.871.5200.', residential,
-     svc_schema('Residential plumbing and remodels', 'Home plumbing repairs, water heaters, drains and remodel plumbing in Northwest Arkansas.', '/residential/')),
-    ('/commercial/', 'commercial/index.html', 'Commercial Plumbing &amp; Tenant Finish-Out in NWA' + T,
-     'Commercial plumbing service, installs and tenant finish-out for retail, office and restaurant spaces in Northwest Arkansas. Works to GC schedules. Call 479.871.5200.', commercial,
-     svc_schema('Commercial plumbing and tenant finish-out', 'Commercial plumbing service, installs and tenant finish-out in Northwest Arkansas.', '/commercial/')),
-    ('/service-areas/', 'service-areas/index.html', 'Service Areas: All of Northwest Arkansas' + T,
-     'ProFlow serves every town in Benton and Washington counties along the I-49 corridor, from Bella Vista to Farmington. Check your ZIP code.', areas, None),
-    ('/about/', 'about/index.html', 'About ProFlow' + T,
-     'ProFlow Plumbing &amp; Supply is a Springdale-based plumbing company led by Arkansas master plumber Austin Stamps, serving Northwest Arkansas since 2023.', about, None),
-    ('/careers/', 'careers/index.html', 'Plumbing Jobs in Northwest Arkansas' + T,
-     'Join the ProFlow crew. Journeyman plumber, apprentice and service technician openings in Northwest Arkansas. Apply online.', careers, None),
-    ('/request-a-quote/', 'request-a-quote/index.html', 'Request Service or a Quote' + T,
-     'Request plumbing service or a quote from ProFlow Plumbing &amp; Supply, or call 479.871.5200. Serving all of Northwest Arkansas.', quote, None),
+    ('/', 'index.html', 'Plumber in Northwest Arkansas | ProFlow Plumbing &amp; Supply',
+     'Licensed master plumber for homes, remodels and businesses in Bentonville, Rogers, Springdale, Fayetteville and all of NWA. Up-front quotes. 479.871.5200', home, None, 'Home'),
+    ('/residential/', 'residential/index.html', 'Home Plumbing Repair &amp; Remodels in NWA | ProFlow',
+     'Leak and drain repair, water heaters, fixtures and kitchen or bath remodel plumbing across Northwest Arkansas. Up-front quotes. Call 479.871.5200.', residential,
+     svc_schema('Residential plumbing and remodels', 'Residential plumbing', 'Home plumbing repairs, drains, water heaters, fixtures and kitchen or bath remodel plumbing in Northwest Arkansas.', '/residential/') + [faq_ld(RES_FAQ)], 'Residential plumbing'),
+    ('/commercial/', 'commercial/index.html', 'Commercial Plumbing &amp; Tenant Finish-Out in NWA | ProFlow',
+     'Commercial plumbing service, installs and tenant finish-outs for retail, office and restaurant spaces in Northwest Arkansas. Works to GC schedules.', commercial,
+     svc_schema('Commercial plumbing and tenant finish-out', 'Commercial plumbing', 'Commercial plumbing service, installs and tenant finish-out plumbing for retail, office and restaurant spaces in Northwest Arkansas.', '/commercial/') + [faq_ld(COM_FAQ)], 'Commercial plumbing'),
+    ('/service-areas/', 'service-areas/index.html', 'Plumbing Service Areas in Northwest Arkansas | ProFlow',
+     'ProFlow serves every town in Benton and Washington counties, from Bella Vista to Fayetteville and Siloam Springs. Check your ZIP code in seconds.', areas, None, 'Service areas'),
+    ('/about/', 'about/index.html', 'About ProFlow Plumbing &amp; Supply | Springdale, AR',
+     'Springdale-based plumbing company led by Arkansas master plumber Austin Stamps, serving homes and businesses across Northwest Arkansas since 2023.', about, None, 'About'),
+    ('/careers/', 'careers/index.html', 'Plumbing Jobs in Northwest Arkansas | ProFlow',
+     'Join the ProFlow crew. Journeyman plumber, apprentice and service technician openings in Northwest Arkansas. Apply online in a few minutes.', careers, None, 'Careers'),
+    ('/request-a-quote/', 'request-a-quote/index.html', 'Request Plumbing Service or a Quote | ProFlow',
+     'Request plumbing service or a quote from ProFlow, or call 479.871.5200. Quick scheduling and up-front pricing across Northwest Arkansas.', quote, [faq_ld(REQ_FAQ)], 'Request service'),
 ]
+EXTRA = [('/thanks.html', 'thanks.html', 'Thanks | ProFlow Plumbing &amp; Supply', 'Your request was sent to ProFlow Plumbing &amp; Supply.', thanks),
+         ('/thanks-apply.html', 'thanks-apply.html', 'Application sent | ProFlow Plumbing &amp; Supply', 'Your application was sent to ProFlow Plumbing &amp; Supply.', thanks_apply),
+         ('/404.html', '404.html', 'Page not found | ProFlow Plumbing &amp; Supply', 'This page could not be found.', notfound)]
 
 if __name__ == '__main__':
-    for path, out, title, desc, body, schema in PAGES:
+    for path, out, title, desc, body, schema, h1 in PAGES:
         f = os.path.join(ROOT, out)
         os.makedirs(os.path.dirname(f), exist_ok=True)
-        open(f, 'w').write(page(path, title, desc, body, schema))
-    urls = ''.join(f'<url><loc>{SITE}{p[0]}</loc></url>' for p in PAGES)
+        open(f, 'w').write(page(path, title, desc, body, schema, h1=h1))
+    for path, out, title, desc, body in EXTRA:
+        open(os.path.join(ROOT, out), 'w').write(page(path, title, desc, body, [], robots='noindex'))
+    today = datetime.date.today().isoformat()
+    urls = ''.join(f'<url><loc>{SITE}{p[0]}</loc><lastmod>{today}</lastmod></url>' for p in PAGES)
     open(os.path.join(ROOT, 'assets', 'area.js'), 'w').write(areamap.js_data())
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    print('built', len(PAGES), 'pages')
+    print('built', len(PAGES), 'pages +', len(EXTRA), 'utility pages')
