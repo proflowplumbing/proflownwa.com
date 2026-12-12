@@ -66,6 +66,7 @@ form.zip{display:block;width:fit-content;max-width:100%;margin-top:28px;backgrou
 .zipres.yes{color:light-dark(#0b7a3b,#5fd68f)}.zipres.no{color:var(--mute)}
 /* service-area map */
 .amap{position:relative}
+@media(min-width:761px){.agrid>.amap{margin-top:-40px}}
 .amap-svg{display:block;width:100%;height:auto;overflow:hidden;font-family:Montserrat,system-ui,sans-serif;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 36px),linear-gradient(to bottom,transparent,#000 30px,#000 calc(100% - 30px),transparent);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right,transparent,#000 36px),linear-gradient(to bottom,transparent,#000 30px,#000 calc(100% - 30px),transparent);mask-composite:intersect}

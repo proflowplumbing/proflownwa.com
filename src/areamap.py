@@ -108,7 +108,7 @@ def svg():
              '<path d="M3 2Q11 -0.5 17 2.5Q23 -0.5 31 2V14Q31 27 17 33Q3 27 3 14Z" fill="#fff" stroke="#1d2026" stroke-width=".7"/>'
              '<g clip-path="url(#shclip)"><rect x="0" y="0" width="34" height="34" fill="#003f87"/><rect x="0" y="0" width="34" height="8.6" fill="#af1e2d"/>'
              '<rect x="0" y="8.6" width="34" height="1.1" fill="#fff"/></g>'
-             '<text x="17" y="24.6" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">49</text></g>')
+             '<text x="17" y="23.2" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">49</text></g>')
     o.append('<path class="svcl" id="svcl" d="M0 0"/>')
     # towns, north to south
     order = sorted(TOWNS, key=lambda t: -t[1])
