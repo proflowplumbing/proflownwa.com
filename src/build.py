@@ -10,7 +10,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 
-PHONE, TEL = '479-871-5200', 'tel:+14798715200'
+PHONE, TEL = '479.871.5200', 'tel:+14798715200'
 EMAIL = 'info@proflownwa.com'
 FB = 'https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/'
 SITE = 'https://proflownwa.com'
@@ -394,12 +394,12 @@ svc_schema = lambda name, desc, path: {"@context": "https://schema.org", "@type"
                                        "url": SITE + path, "areaServed": "Northwest Arkansas", "provider": BUSINESS}
 PAGES = [
     ('/', 'index.html', 'ProFlow Plumbing &amp; Supply | Plumber in Northwest Arkansas',
-     'ProFlow Plumbing &amp; Supply: residential, remodel, commercial and tenant finish-out plumbing in Northwest Arkansas. Bentonville, Rogers, Springdale, Fayetteville and nearby. Call 479-871-5200.', home, None),
+     'ProFlow Plumbing &amp; Supply: residential, remodel, commercial and tenant finish-out plumbing in Northwest Arkansas. Bentonville, Rogers, Springdale, Fayetteville and nearby. Call 479.871.5200.', home, None),
     ('/residential/', 'residential/index.html', 'Residential Plumbing &amp; Remodels in NWA' + T,
-     'Home plumbing repairs, water heaters, drains and kitchen or bath remodel plumbing across Northwest Arkansas. Licensed Arkansas master plumber. Call 479-871-5200.', residential,
+     'Home plumbing repairs, water heaters, drains and kitchen or bath remodel plumbing across Northwest Arkansas. Licensed Arkansas master plumber. Call 479.871.5200.', residential,
      svc_schema('Residential plumbing and remodels', 'Home plumbing repairs, water heaters, drains and remodel plumbing in Northwest Arkansas.', '/residential/')),
     ('/commercial/', 'commercial/index.html', 'Commercial Plumbing &amp; Tenant Finish-Out in NWA' + T,
-     'Commercial plumbing service, installs and tenant finish-out for retail, office and restaurant spaces in Northwest Arkansas. Works to GC schedules. Call 479-871-5200.', commercial,
+     'Commercial plumbing service, installs and tenant finish-out for retail, office and restaurant spaces in Northwest Arkansas. Works to GC schedules. Call 479.871.5200.', commercial,
      svc_schema('Commercial plumbing and tenant finish-out', 'Commercial plumbing service, installs and tenant finish-out in Northwest Arkansas.', '/commercial/')),
     ('/service-areas/', 'service-areas/index.html', 'Service Areas: All of Northwest Arkansas' + T,
      'ProFlow serves every town in Benton and Washington counties along the I-49 corridor, from Bella Vista to Farmington. Check your ZIP code.', areas, None),
@@ -408,7 +408,7 @@ PAGES = [
     ('/careers/', 'careers/index.html', 'Plumbing Jobs in Northwest Arkansas' + T,
      'Join the ProFlow crew. Journeyman plumber, apprentice and service technician openings in Northwest Arkansas. Apply online.', careers, None),
     ('/request-a-quote/', 'request-a-quote/index.html', 'Request Service or a Quote' + T,
-     'Request plumbing service or a quote from ProFlow Plumbing &amp; Supply, or call 479-871-5200. Serving all of Northwest Arkansas.', quote, None),
+     'Request plumbing service or a quote from ProFlow Plumbing &amp; Supply, or call 479.871.5200. Serving all of Northwest Arkansas.', quote, None),
 ]
 
 if __name__ == '__main__':

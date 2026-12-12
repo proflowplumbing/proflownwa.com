@@ -36,6 +36,9 @@ if(amap){
   const fit=()=>{const cw=amap.clientWidth;if(!cw)return;const W=cw+Math.max(0,document.documentElement.clientWidth-amap.getBoundingClientRect().right);
     sv.style.width=W+'px';sv.setAttribute('viewBox',`${fr[0]} ${fr[1]} ${fr[2]*W/cw} ${fr[3]}`)};
   fit();addEventListener('resize',fit);
+  /* size the "Home base" pill to its text once fonts are in (text width varies by browser) */
+  const pill=()=>amap.querySelectorAll('.hb').forEach(g=>{const t=g.querySelector('text'),r=g.querySelector('rect');const w=t.getComputedTextLength();if(w)r.setAttribute('width',(+t.getAttribute('x')+w+10).toFixed(1))});
+  pill();if(document.fonts)document.fonts.ready.then(pill);
   if(!calm&&'IntersectionObserver' in window){amap.classList.add('anim');const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){amap.classList.add('in');io.disconnect()}},{threshold:.2});io.observe(amap)}
   amap.querySelectorAll('.town').forEach(t=>t.addEventListener('click',()=>{const on=!t.classList.contains('show');amap.querySelectorAll('.town.show').forEach(x=>x.classList.remove('show'));t.classList.toggle('show',on)}));
 }
@@ -74,9 +77,9 @@ zf.addEventListener('submit',e=>{e.preventDefault();
   const z=zi.value.trim();zr.className='zipres';
   if(!/^\d{5}$/.test(z)){zr.textContent='Enter a 5-digit ZIP code.';zr.classList.add('no');return}
   const t=zips[z];
-  if(t){zr.innerHTML=`Yes! We serve ${t}. Call <a href="tel:+14798715200">479-871-5200</a> or <a href="/request-a-quote/">request service</a>.`;zr.classList.add('yes');
+  if(t){zr.innerHTML=`Yes! We serve ${t}. Call <a href="tel:+14798715200">479.871.5200</a> or <a href="/request-a-quote/">request service</a>.`;zr.classList.add('yes');
     sendDrop(t)}
-  else{zr.innerHTML='That ZIP is outside our usual area, but give us a call at <a href="tel:+14798715200">479-871-5200</a> and we\'ll see what we can do.';zr.classList.add('no')}
+  else{zr.innerHTML='That ZIP is outside our usual area, but give us a call at <a href="tel:+14798715200">479.871.5200</a> and we\'ll see what we can do.';zr.classList.add('no')}
 });
 /* use my location: checked in the browser against the county outlines, nothing is sent anywhere */
 const lb=$('locb');
@@ -89,8 +92,8 @@ if(lb)lb.addEventListener('click',()=>{const A=window.PFAREA;if(!A)return;
     const kx=Math.cos(la*Math.PI/180);let best=null,bd=1e9;
     for(const[n,a,o]of A.towns){const d=(a-la)**2+((o-lo)*kx)**2;if(d<bd){bd=d;best=n}}
     const miles=Math.sqrt(bd)*69;
-    if(inside){zr.innerHTML=`Yes! You're near ${best}, and we serve your area. Call <a href="tel:+14798715200">479-871-5200</a> or <a href="/request-a-quote/">request service</a>.`;zr.classList.add('yes');sendDrop(best)}
-    else if(miles<15){zr.innerHTML=`You're just outside our usual area, near ${best}. Give us a call at <a href="tel:+14798715200">479-871-5200</a> and we'll see what we can do.`;zr.classList.add('no')}
+    if(inside){zr.innerHTML=`Yes! You're near ${best}, and we serve your area. Call <a href="tel:+14798715200">479.871.5200</a> or <a href="/request-a-quote/">request service</a>.`;zr.classList.add('yes');sendDrop(best)}
+    else if(miles<15){zr.innerHTML=`You're just outside our usual area, near ${best}. Give us a call at <a href="tel:+14798715200">479.871.5200</a> and we'll see what we can do.`;zr.classList.add('no')}
     else{zr.innerHTML='Looks like you\'re outside Northwest Arkansas right now. Enter the ZIP code of the property instead.';zr.classList.add('no')}
   },()=>{lb.removeAttribute('aria-busy');zr.textContent='We couldn\'t get your location. Enter your ZIP code instead.';zr.classList.add('no')},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})});
 }
@@ -104,7 +107,7 @@ const wire=(id,okId,errId,nId,pId,msg)=>{const f=$(id);if(!f)return;const ok=$(o
     if(live)return;
     e.preventDefault();ok.textContent=msg;ok.classList.add('on');
   });};
-wire('quote','ok','err','q-name','q-phone','Preview only: nothing was sent. On the live site this goes to ProFlow (and later straight into Jobber). For now, call 479-871-5200.');
+wire('quote','ok','err','q-name','q-phone','Preview only: nothing was sent. On the live site this goes to ProFlow (and later straight into Jobber). For now, call 479.871.5200.');
 wire('apply','a-ok','a-err','a-name','a-phone','Preview only: nothing was sent. On the live site this application, resume included, is emailed to ProFlow.');
 /* careers: an Apply button picks the role in the form */
 const jobs=$('jobs');
