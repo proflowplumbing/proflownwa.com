@@ -457,11 +457,11 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 .callb svg{display:none;flex:none;width:18px;height:18px}
 @media(max-width:374px){.ctas .btn{font-size:14px;padding:0 6px;gap:5px}.ctas .callb svg{width:16px;height:16px}}
 /* phones: the hero photo leads as a full-bleed strip, so the page opens on a picture, not a wall of text */
-@media(max-width:600px){
+@media(max-width:860px){
   .hero{padding-top:0}
   .hero .photo{order:-1;margin:0 calc(-1 * max(5vw,16px)) 4px;border-radius:0;aspect-ratio:16/9}
-  .hero .lede .lt{display:none}
 }
+@media(max-width:600px){.hero .lede .lt{display:none}}
 /* service areas on phones: intro, then the map, then the ZIP check right under it (the sticky bar carries call / request) */
 @media(max-width:760px){
   .agrid{row-gap:0}
