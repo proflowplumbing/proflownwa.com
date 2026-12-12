@@ -54,7 +54,7 @@ def page(path, title, desc, body, schema=None):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}{path}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="64x64" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}/logo.png"><meta property="og:url" content="{SITE}{path}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{SITE}/assets/img/hero-home-1200.jpg"><meta property="og:url" content="{SITE}{path}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
@@ -95,6 +95,18 @@ def page(path, title, desc, body, schema=None):
 
 def photo(label, cls=''):
     return f'<div class="photo {cls}"><span class="ph">Photo: {label}</span></div>'
+
+
+def picture(name, alt, pos='50% 50%', cls='', eager=False, w=2496, h=1664):
+    """A real photo in a .photo frame: AVIF/WebP/JPEG at 800-2000px from assets/img/<name>-<w>.<ext>."""
+    sizes = '(max-width:860px) 100vw, 640px'
+    src = lambda ext: ', '.join(f'/assets/img/{name}-{x}.{ext} {x}w' for x in (800, 1200, 1600, 2000))
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<div class="photo has-img {cls}"><picture>'
+            f'<source type="image/avif" srcset="{src("avif")}" sizes="{sizes}">'
+            f'<source type="image/webp" srcset="{src("webp")}" sizes="{sizes}">'
+            f'<img src="/assets/img/{name}-1200.jpg" srcset="{src("jpg")}" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" style="object-position:{pos}" {load}>'
+            '</picture></div>')
 
 
 def ctas(quote='/request-a-quote/', label='Request service'):
@@ -169,7 +181,7 @@ home = f'''<section class="hero"><div class="wrap hgrid">
     {ctas()}
     <figure class="hq"><blockquote>“Extremely easy to ahold of, showed up on time, completed the job and charged a fair price.”</blockquote><figcaption>Stewart O., Facebook review</figcaption></figure>
   </div>
-  {photo('Austin with the ProFlow work vehicle')}
+  {picture('hero-home', 'A ProFlow plumber with his tool bag walking from the ProFlow van to the front door of a stone and brick home', pos='56% 62%', eager=True)}
 </div></section>
 <section class="trust"><div class="wrap">
   {part('facts.html')}

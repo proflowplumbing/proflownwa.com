@@ -488,3 +488,7 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 header.open{background:var(--bg)}
 /* ZIP check fills the column on phones; the input takes the spare width */
 @media(max-width:760px){form.zip{width:auto}.ziprow input{flex:1 1 auto;width:auto}}
+/* real photos: no placeholder mark behind them */
+.photo.has-img{padding:0;background:#dfe5ec}
+.photo.has-img::before{display:none}
+.photo picture{position:absolute;inset:0}
