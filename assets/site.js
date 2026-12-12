@@ -97,6 +97,16 @@ if(lb)lb.addEventListener('click',()=>{const A=window.PFAREA;if(!A)return;
     else{zr.innerHTML='Looks like you\'re outside Northwest Arkansas right now. Enter the ZIP code of the property instead.';zr.classList.add('no')}
   },()=>{lb.removeAttribute('aria-busy');zr.textContent='We couldn\'t get your location. Enter your ZIP code instead.';zr.classList.add('no')},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})});
 }
+/* content eases in as it scrolls into view; siblings follow one after another */
+if(!calm&&'IntersectionObserver' in window){
+  const sel='.head,.howto h2,.svc2>a,.facts li,.steps.n .step,.quotes figure,.pull,.count>div,.split>div,.jobs .job,.faqh,.faql details,.towns>*,.ctain>*,.revin>*,.why,form.apply,.tease>*,.about>div,.rq-more';
+  const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.hero,header,.mnav'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.classList.add('in');
+    /* hand the element back to its own hover transitions once it has settled */
+    setTimeout(()=>t.classList.remove('rv','in'),1900+(+t.style.getPropertyValue('--d')||0)*80)}),{rootMargin:'0px 0px -6% 0px',threshold:.12});
+  const seen=new Map();
+  els.forEach(e=>{const k=e.parentElement,n=seen.get(k)||0;seen.set(k,n+1);e.style.setProperty('--d',Math.min(n,5));e.classList.add('rv');io.observe(e)});
+}
 /* forms: required fields; on a local preview nothing is sent */
 const live=/(proflownwa\.com|netlify\.app)$/.test(location.hostname);
 const wire=(id,okId,errId,nId,pId,msg)=>{const f=$(id);if(!f)return;const ok=$(okId),err=$(errId);

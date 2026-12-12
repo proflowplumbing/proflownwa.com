@@ -30,9 +30,11 @@ header{position:sticky;top:0;z-index:7;background:color-mix(in srgb,var(--bg) 94
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 /* hero */
 .trust{border-top:1px solid var(--line);padding:clamp(24px,3vw,32px) max(5vw,16px) clamp(32px,4vw,44px)}
-.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px}
-.facts li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
-.facts svg{flex:none;margin-top:3px}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 28px}
+.facts li{display:flex;gap:14px;align-items:center}
+.facts .cic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#e8f1fe;color:var(--blue)}
+.facts b{display:block;font:700 15.5px/1.3 Montserrat,sans-serif;letter-spacing:-.005em}
+.facts small{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:var(--mute)}
 .scene{display:block;position:relative;width:100%;aspect-ratio:1440/480;height:auto;min-height:220px;max-height:620px;margin-top:clamp(-190px,-12vw,-24px)}
 .dark{background:var(--blk);color:#eef1f5}
 .dark .mute{color:#a9b1bc}
@@ -169,9 +171,14 @@ form.zip{display:block;width:fit-content;max-width:100%;margin-top:28px;backgrou
 /* faq */
 .faq{max-width:860px}
 details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{cursor:pointer;font:700 18px/1.35 Montserrat,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
-summary::after{content:"+";font-size:26px;color:var(--blue);flex:none}
-details[open] summary::after{content:"\2013"}
+summary{cursor:pointer;font:700 18px/1.35 Montserrat,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center;transition:color .15s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--blue)}
+/* plus that folds into a minus */
+summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--blue),var(--blue)) center/16px 2.4px no-repeat,linear-gradient(var(--blue),var(--blue)) center/2.4px 16px no-repeat;transition:background-size .3s ease,transform .3s ease}
+details[open] summary::after{background-size:16px 2.4px,2.4px 0;transform:rotate(180deg)}
+details[open]>p{animation:faqin .35s ease both}
+@keyframes faqin{from{opacity:0;transform:translateY(-6px)}}
 details p{color:var(--mute);margin-top:8px;max-width:62ch}
 /* contact */
 .cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
@@ -367,3 +374,78 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 .tbd{color:#101214!important}
 .step a{color:inherit}
 .hl{color:var(--blue)}
+
+/* ---- Dec 12 full pass ---- */
+/* home hero: one real review under the buttons */
+.hq{margin:26px 0 0;padding-left:16px;border-left:3px solid var(--blue);max-width:31em}
+.hq blockquote{margin:0;font:600 15.5px/1.5 Montserrat,sans-serif;letter-spacing:-.005em}
+.hq figcaption{margin-top:6px;font-size:13.5px;color:var(--mute)}
+/* reviews: quote mark; white cards on the soft bands */
+.qm{color:var(--blue);flex:none}
+.quotes figure{gap:14px}
+.areas .quotes figure{background:var(--bg);border:1px solid var(--line)}
+.pull{margin:0 auto;max-width:880px;text-align:center;display:grid;justify-items:center;gap:18px}
+.pull blockquote{margin:0;font:700 clamp(22px,2.6vw,30px)/1.38 Montserrat,sans-serif;letter-spacing:-.015em;text-wrap:balance}
+.pull figcaption{color:var(--mute);font-size:15px}.pull figcaption b{color:var(--ink);margin-right:6px}
+/* service pages: icon over each heading, checklist in a card */
+.sic.big{width:50px;height:50px;border-radius:13px;margin-bottom:18px}
+.split{align-items:center}
+.chk{background:var(--soft);border-radius:14px;padding:clamp(22px,2.6vw,30px)}
+.chk .chkh{margin:0;font:700 12px/1.2 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.chk .checks{margin-top:16px}
+.count.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.count.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.count.c4{grid-template-columns:minmax(0,1fr)}}
+/* FAQ: heading and a call line on the left, answers on the right */
+.faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 72px;align-items:start}
+.faqh{position:sticky;top:96px}
+.faqh p{margin-top:14px;max-width:24em}
+.faqh a{color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap}
+.faql details:first-child{padding-top:4px}
+@media(max-width:860px){.faqg{grid-template-columns:minmax(0,1fr)}.faqh{position:static}}
+/* steps: numbers joined by a dashed water line (desktop), a timeline on phones */
+.steps.n{margin-top:32px}
+.steps.n .step{position:relative}
+.steps.n .step:not(:last-child)::after{content:"";position:absolute;top:17px;left:48px;right:-12px;height:2px;background:repeating-linear-gradient(90deg,var(--blue) 0 7px,transparent 7px 12px);opacity:.45;transform-origin:left}
+@media(min-width:861px){.steps.n{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:860px){
+  .steps.n{grid-template-columns:minmax(0,1fr);gap:26px}
+  .steps.n .step{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:16px;row-gap:6px}
+  .steps.n .num{grid-row:span 2}
+  .steps.n h3{align-self:center}
+  .steps.n .step p{margin:0;grid-column:2}
+  .steps.n .step:not(:last-child)::after{top:46px;left:17px;right:auto;bottom:-16px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--blue) 0 7px,transparent 7px 12px);transform-origin:top}
+}
+/* careers: why on the left, form on the right */
+.cgrid2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 64px;align-items:start}
+.cgrid2 form.apply{margin-top:0;max-width:none}
+.why p{margin-top:14px;max-width:28em}
+@media(max-width:860px){.cgrid2{grid-template-columns:minmax(0,1fr)}}
+/* request page: phones get the form right after the intro */
+.rq{grid-template-areas:"intro form" "more form";grid-template-rows:auto 1fr;row-gap:0}
+.rq-intro{grid-area:intro}.rq form{grid-area:form}.rq-more{grid-area:more}
+.biglab{margin-top:30px;font-size:14px;font-weight:600;color:#a9b1bc}
+.rq .big{margin-top:2px}
+@media(max-width:760px){.rq{grid-template-areas:"intro" "form" "more";grid-template-rows:none;row-gap:28px}.rq .next{margin-top:0}}
+/* home: the ZIP card sits centred in its column */
+@media(min-width:861px){.tease .zip{justify-self:center}}
+/* phones: stacked full-width buttons, two-column footer links */
+@media(max-width:600px){
+  .ctas{flex-direction:column;align-items:stretch}.ctas .btn{width:100%}
+  .ft{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.ft>div:first-child,.ft>div:last-child{grid-column:1/-1}
+  .facts{gap:14px}
+}
+/* content eases in as it scrolls into view (added by site.js, skipped with reduced motion) */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .75s cubic-bezier(.22,.61,.36,1)!important;transition-delay:calc(var(--d,0) * 80ms)!important}
+.rv.in{opacity:1;transform:none}
+.steps.n .step.rv::after{transform:scaleX(0);transition:transform .7s cubic-bezier(.4,0,.2,1) calc(var(--d,0) * 80ms + .45s)}
+.steps.n .step.rv.in::after{transform:none}
+@media(max-width:860px){.steps.n .step.rv::after{transform:scaleY(0)}.steps.n .step.rv.in::after{transform:none}}
+/* page heroes settle in on load */
+@media(prefers-reduced-motion:no-preference){
+  .hero .eyebrow,.hero h1,.hero .lede,.hero .ctas,.hero .hq{animation:rise .7s cubic-bezier(.22,.61,.36,1) both}
+  .hero h1{animation-delay:.06s}.hero .lede{animation-delay:.14s}.hero .ctas{animation-delay:.22s}.hero .hq{animation-delay:.32s}
+  .hero .photo{animation:fadein .9s ease .15s both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes fadein{from{opacity:0}}

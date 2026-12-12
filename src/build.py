@@ -109,6 +109,13 @@ def faq(items, open_first=True):
     return ''.join(f'<details{" open" if (i == 0 and open_first) else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(items))
 
 
+def faq_band(title, items, sid='faq'):
+    return f'''<section class="band areas" id="{sid}"><div class="wrap faqg">
+  <div class="faqh"><h2>{title}</h2><p class="mute">Still have a question? Call <a href="{TEL}">{PHONE}</a>.</p></div>
+  <div class="faql">{faq(items)}</div>
+</div></section>'''
+
+
 def cta_band(h, p, quote='/request-a-quote/', label='Request service'):
     return f'''<section class="band cta"><div class="wrap ctain">
   <div><h2>{h}</h2><p>{p}</p></div>
@@ -116,18 +123,22 @@ def cta_band(h, p, quote='/request-a-quote/', label='Request service'):
 </div></section>'''
 
 
+def steps_html(items):
+    return '<div class="steps n">' + ''.join(f'<div class="step" style="--i:{i}"><div class="num">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(items)) + '</div>'
+
+
 TBD = lambda t: t   # unconfirmed wording: tracked privately in the 'Site claims to confirm' doc, not marked on the page
 STEPS = [('Request service', f'Call {PHONE} or <a href="/request-a-quote/">request online</a>. Tell us what\'s going on and where{TBD(", and add a photo if you can")}.'),
          ('Get on the schedule fast', f'Most service calls are booked within a couple of days, at a time that works for you.{TBD(" You\'ll get a text when we\'re on the way.")}'),
          ('Approve the price first', f'A clear, competitive quote before any work starts{TBD(", right on your phone")}. Nothing happens until you say yes.'),
-         ('Pay and done', f'We fix it, test it and clean up.{TBD(" Pay by card before we leave, and the receipt lands in your inbox.")}')]
+         ('Fixed, tested, cleaned up', f'We fix it, test it and clean up.{TBD(" Pay by card before we leave, and the receipt lands in your inbox.")}')]
 STREET = ('<svg class="street" viewBox="0 0 2138 736" preserveAspectRatio="xMidYMax slice" role="img" '
           'aria-label="Illustrated Northwest Arkansas street: a house and Main Street Market with the ProFlow van driving between them, and a blue water main under the road">'
           + street.scene() + '</svg>')
 
 REVIEWS = '''<div class="quotes">
-    <figure><blockquote>“Great company. Austin shows up when he says he’ll be there and will fix your problem fast and efficiently. Highly recommend!”</blockquote><figcaption><b>Mark B.</b><span>Facebook review, January 2024</span></figcaption></figure>
-    <figure><blockquote>“I was very impressed with Austin from ProFlow Plumbing Solutions. He was extremely easy to ahold of, showed up on time, completed the job and charged a fair price. I will use him in the future!”</blockquote><figcaption><b>Stewart O.</b><span>Facebook review, January 2024</span></figcaption></figure>
+    <figure><svg class="qm" width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6.5 4.6 1.4 12.6 0l1.6 3.6C9.5 5 7.4 8 7.2 11.6H13V26zm20 0V15c0-8.5 4.6-13.6 12.6-15l1.4 3.6C29.5 5 27.4 8 27.2 11.6H33V26z" fill="currentColor"/></svg><blockquote>Great company. Austin shows up when he says he’ll be there and will fix your problem fast and efficiently. Highly recommend!</blockquote><figcaption><b>Mark B.</b><span>Facebook review, January 2024</span></figcaption></figure>
+    <figure><svg class="qm" width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6.5 4.6 1.4 12.6 0l1.6 3.6C9.5 5 7.4 8 7.2 11.6H13V26zm20 0V15c0-8.5 4.6-13.6 12.6-15l1.4 3.6C29.5 5 27.4 8 27.2 11.6H33V26z" fill="currentColor"/></svg><blockquote>I was very impressed with Austin from ProFlow Plumbing Solutions. He was extremely easy to ahold of, showed up on time, completed the job and charged a fair price. I will use him in the future!</blockquote><figcaption><b>Stewart O.</b><span>Facebook review, January 2024</span></figcaption></figure>
   </div>'''
 
 ZIPFORM = '''<form class="zip" id="zipf" novalidate>
@@ -150,9 +161,9 @@ FAQ_GENERAL = [
 home = f'''<section class="hero"><div class="wrap hgrid">
   <div>
     <h1>Reliable plumbing, <span class="hl">done right</span>, across Northwest Arkansas.</h1>
-    <p class="lede">From quick repairs to full installations, ProFlow keeps the water moving and your property running smoothly. Homes, remodels and commercial spaces in Bentonville, Rogers, Springdale, Fayetteville and the rest of NWA.</p>
+    <p class="lede">From quick repairs to full installations, ProFlow keeps the water moving and your property running smoothly, for homes, remodels and businesses in Bentonville, Rogers, Springdale, Fayetteville and the rest of NWA.</p>
     {ctas()}
-    <div class="tline"><span>Licensed master plumber</span><span>Springdale based</span><span>Booked in a couple of days</span></div>
+    <figure class="hq"><blockquote>“Extremely easy to ahold of, showed up on time, completed the job and charged a fair price.”</blockquote><figcaption>Stewart O., Facebook review</figcaption></figure>
   </div>
   {photo('Austin with the ProFlow work vehicle')}
 </div></section>
@@ -180,7 +191,7 @@ home = f'''<section class="hero"><div class="wrap hgrid">
 
 <section class="band howto"><div class="wrap">
   <h2 style="max-width:16em">Getting a plumber shouldn't take a week</h2>
-  <div class="steps n" style="margin-top:32px">{''.join(f'<div class="step"><div class="num">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(STEPS))}</div>
+  {steps_html(STEPS)}
 </div>
 {STREET}
 </section>
@@ -213,26 +224,27 @@ residential = f'''<section class="hero phero"><div class="wrap hgrid">
 
 <section class="band"><div class="wrap">
   <div class="split" id="repairs">
-    <div><h2>Repairs and service</h2><p class="mute">When something's leaking, backing up or running cold, you want someone who picks up the phone and shows up when he says he will. That's what ProFlow's customers say about Austin.</p></div>
-    <div>{checks(['Leaks, clogs and slow drains', 'Water heaters, tank and tankless', 'Faucets, toilets and fixtures', 'Water lines and repipes'])}</div>
+    <div><span class="sic big">{_I("M12 3c3.5 4.4 5.5 7.6 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.6 8.5 7.4 12 3z")}</span><h2>Repairs and service</h2><p class="mute">When something's leaking, backing up or running cold, you want someone who picks up the phone and shows up when he says he will. That's what ProFlow's customers say about Austin.</p></div>
+    <div class="chk"><p class="chkh">What we handle</p>{checks(['Leaks, clogs and slow drains', 'Water heaters, tank and tankless', 'Faucets, toilets and fixtures', 'Water lines and repipes'])}</div>
   </div>
   <div class="split" id="remodels">
-    <div><h2>Remodels</h2><p class="mute">Kitchen and bath remodels, from rough-in to the last fixture. We work with you or alongside your contractor, so the plumbing is ready when the cabinets and tile go in.</p></div>
-    <div>{checks(['Rough-in for new layouts', 'Fixture moves and upgrades', 'Shower and tub installs', 'Work alongside your contractor', 'Final fixture installs and testing'])}</div>
+    <div><span class="sic big">{_I("M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2")}</span><h2>Remodels</h2><p class="mute">Kitchen and bath remodels, from rough-in to the last fixture. We work with you or alongside your contractor, so the plumbing is ready when the cabinets and tile go in.</p></div>
+    <div class="chk"><p class="chkh">What we handle</p>{checks(['Rough-in for new layouts', 'Fixture moves and upgrades', 'Shower and tub installs', 'Work alongside your contractor', 'Final fixture installs and testing'])}</div>
   </div>
+</div></section>
+
+<section class="band areas"><div class="wrap">
+  <figure class="pull"><svg class="qm" width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6.5 4.6 1.4 12.6 0l1.6 3.6C9.5 5 7.4 8 7.2 11.6H13V26zm20 0V15c0-8.5 4.6-13.6 12.6-15l1.4 3.6C29.5 5 27.4 8 27.2 11.6H33V26z" fill="currentColor"/></svg><blockquote>Great company. Austin shows up when he says he’ll be there and will fix your problem fast and efficiently. Highly recommend!</blockquote><figcaption><b>Mark B.</b> Facebook review</figcaption></figure>
 </div></section>
 
 <section class="band howto"><div class="wrap">
   <h2 style="max-width:16em">How a service call works</h2>
-  <div class="steps n" style="margin-top:32px">{''.join(f'<div class="step"><div class="num">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(STEPS))}</div>
+  {steps_html(STEPS)}
 </div>
 {STREET}
 </section>
 
-<section class="band areas" id="faq"><div class="wrap faq">
-  <h2 style="margin-bottom:12px">Home plumbing questions</h2>
-  {faq([FAQ_GENERAL[0], FAQ_GENERAL[1], FAQ_GENERAL[5], ('Do you work with my remodel contractor?', 'Yes. We can work straight for you or as the plumber on your contractor\'s crew, and we\'ll fit the rough-in and finish visits to their schedule.'), FAQ_GENERAL[3]])}
-</div></section>
+{faq_band('Home plumbing questions', [FAQ_GENERAL[0], FAQ_GENERAL[1], FAQ_GENERAL[5], ('Do you work with my remodel contractor?', 'Yes. We can work straight for you or as the plumber on your contractor\'s crew, and we\'ll fit the rough-in and finish visits to their schedule.'), FAQ_GENERAL[3]])}
 {cta_band('Need a plumber at home?', 'Tell us what\'s going on and we\'ll get you on the schedule, usually within a couple of days.', '/request-a-quote/?type=residential')}
 '''
 
@@ -249,29 +261,26 @@ commercial = f'''<section class="hero phero"><div class="wrap hgrid">
 
 <section class="band"><div class="wrap">
   <div class="split" id="commercial-service">
-    <div><h2>Commercial service</h2><p class="mute">Repairs, installs and scheduled service for businesses that can't afford a restroom out of order. Tell us your hours and we'll plan around them.</p></div>
-    <div>{checks(['Restrooms and break rooms', 'Commercial water heaters', 'Backflow and gas lines', 'Scheduled service and repairs'])}</div>
+    <div><span class="sic big">{_I("M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h2M14 10h2M8 13h2M14 13h2M2 21h20")}</span><h2>Commercial service</h2><p class="mute">Repairs, installs and scheduled service for businesses that can't afford a restroom out of order. Tell us your hours and we'll plan around them.</p></div>
+    <div class="chk"><p class="chkh">What we handle</p>{checks(['Restrooms and break rooms', 'Commercial water heaters', 'Backflow and gas lines', 'Scheduled service and repairs'])}</div>
   </div>
   <div class="split" id="tenant-finish-out">
-    <div><h2>Tenant finish-out</h2><p class="mute">In-fill plumbing for retail, office and restaurant spaces moving into new buildings. We rough in to your layout, work to the GC's schedule and leave it ready for inspection.</p></div>
-    <div>{checks(['Shell-space build-outs', 'Restaurant and salon layouts', 'Works to GC schedules', 'Inspection-ready rough-ins'])}</div>
+    <div><span class="sic big">{_I("M3 4h18v16H3zM3 9h7v11M10 14h11M15 4v5")}</span><h2>Tenant finish-out</h2><p class="mute">In-fill plumbing for retail, office and restaurant spaces moving into new buildings. We rough in to your layout, work to the GC's schedule and leave it ready for inspection.</p></div>
+    <div class="chk"><p class="chkh">What we handle</p>{checks(['Shell-space build-outs', 'Restaurant and salon layouts', 'Works to GC schedules', 'Inspection-ready rough-ins'])}</div>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="head"><h2>Easy to work with on the business side</h2><p class="mute">Property managers, owners and GCs get a plumber who runs like a business, not a guy in a truck.</p></div>
-  <div class="vals" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-    <div><b>Quotes your team can approve</b><span>Clear, itemized quotes by email{TBD(' that a manager can approve online')}.</span></div>
-    <div><b>Invoices that fit your books</b><span>{TBD('Invoices emailed straight to whoever pays them, and card or check accepted.')}</span></div>
-    <div><b>A record of every visit</b><span>{TBD('Job notes and photos kept for each location')}, so the next visit starts where the last one ended.</span></div>
-    <div><b>Planned around your hours</b><span>Service visits scheduled when the space is closed or quiet, to keep the disruption small.</span></div>
+  <div class="head"><h2>Easy to work with on the business side</h2><p class="mute">Property managers, owners and GCs get a plumber who's as organized on paper as on the job.</p></div>
+  <div class="count c4">
+    <div><span class="cic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/><path d="M14 16l1.5 1.5L18 15"/></svg></span><b>Quotes your team can approve</b><span>Clear, itemized quotes by email{TBD(' that a manager can approve online')}.</span></div>
+    <div><span class="cic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><b>Invoices that fit your books</b><span>{TBD('Invoices emailed straight to whoever pays them, and card or check accepted.')}</span></div>
+    <div><span class="cic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v13H4z"/><path d="M9 7V4h6v3M8 12h8M8 16h5"/></svg></span><b>A record of every visit</b><span>{TBD('Job notes and photos kept for each location')}, so the next visit starts where the last one ended.</span></div>
+    <div><span class="cic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Planned around your hours</b><span>Service visits scheduled when the space is closed or quiet, to keep the disruption small.</span></div>
   </div>
 </div></section>
-<section class="band areas" id="faq"><div class="wrap faq">
-  <h2 style="margin-bottom:12px">Commercial plumbing questions</h2>
-  {faq([('Do you work with general contractors?', 'Yes. On a tenant finish-out we\'re the plumber on the GC\'s team, and we plan our rough-in and finish visits around their schedule.'), ('Can you work around our business hours?', 'Tell us when the space is open and we\'ll plan service visits to keep the disruption small.'), FAQ_GENERAL[1], FAQ_GENERAL[3], FAQ_GENERAL[2]])}
-</div></section>
-{cta_band('Planning a build-out or need service?', 'Send us the address and what you need, and we\'ll come back with a straight quote.', '/request-a-quote/?type=commercial', 'Get a quote')}
+{faq_band('Commercial plumbing questions', [('Do you work with general contractors?', 'Yes. On a tenant finish-out we\'re the plumber on the GC\'s team, and we plan our rough-in and finish visits around their schedule.'), ('Can you work around our business hours?', 'Tell us when the space is open and we\'ll plan service visits to keep the disruption small.'), FAQ_GENERAL[1], FAQ_GENERAL[3], FAQ_GENERAL[2]])}
+{cta_band('Planning a build&#8209;out or need service?', 'Send us the address and what you need, and we\'ll come back with a straight quote.', '/request-a-quote/?type=commercial', 'Get a quote')}
 '''
 
 # ---------------------------------------------------------------- service areas
@@ -291,6 +300,7 @@ areas = f'''<section class="band areas"><div class="wrap agrid">
   <h2 class="h3like">Every town we serve</h2>
   {areamap.town_list()}
 </div></section>
+{cta_band('Need a plumber in Northwest Arkansas?', 'Tell us what\'s going on and where, and we\'ll get you on the schedule.')}
 '''
 
 # ---------------------------------------------------------------- about
@@ -316,7 +326,7 @@ about = f'''<section class="band"><div class="wrap about">
   </div>
 </div></section>
 <section class="band"><div class="wrap">
-  <div class="head"><h2>The crew</h2><p class="mute">Real photos of the ProFlow team are coming soon.</p></div>
+  <div class="head"><h2>The crew</h2><p class="mute">The faces behind ProFlow.</p></div>
   <div class="quotes">{photo('the ProFlow crew with the truck')}{photo('a tech on a job, in ProFlow shirts')}</div>
 </div></section>
 <section class="band areas" id="reviews"><div class="wrap">
@@ -324,8 +334,8 @@ about = f'''<section class="band"><div class="wrap about">
   {REVIEWS}
 </div></section>
 <section class="band rev"><div class="wrap revin">
-  <div><h2>Worked with ProFlow?</h2><p>A quick Google review helps neighbors find a plumber they can trust, and it means a lot to a young local business.</p></div>
-  <a class="btn" href="/request-a-quote/">Leave a Google review</a>
+  <div><h2>Worked with ProFlow?</h2><p>A quick review helps neighbors find a plumber they can trust, and it means a lot to a young local business.</p></div>
+  <a class="btn" href="{FB}" rel="noopener" target="_blank">Leave a review</a>
 </div></section>
 '''
 
@@ -336,10 +346,15 @@ JOBS = [('Journeyman Plumber', 'Lead residential and commercial jobs. Arkansas j
 careers = f'''<section class="band"><div class="wrap">
   <div class="head"><div><span class="eyebrow">Careers</span><h1 style="font-size:clamp(32px,4vw,48px)">Careers at ProFlow</h1></div><p class="mute">We're growing and looking for people who take pride in clean, code-right work. Experienced or just starting out, we'd like to hear from you.</p></div>
   <div class="jobs" id="jobs">{''.join(f'<div class="job"><h3>{t}</h3><p>{d}</p><a class="btn ghost" href="#apply" data-role="{t}">Apply</a></div>' for t, d in JOBS)}</div>
-  <div class="perks"><span>Steady work across NWA</span><span>Residential and commercial experience</span></div>
+</div></section>
+<section class="band areas"><div class="wrap cgrid2">
+  <div class="why">
+    <h2>Apply to join the crew</h2>
+    <p class="mute">Pick a role, or choose "Other / not sure" and tell us what you're looking for. A resume helps, but it's optional.</p>
+    {checks(['Steady work across Northwest Arkansas', 'Residential and commercial experience', 'Room to grow toward your next license'])}
+  </div>
   <form id="apply" name="careers" method="POST" action="/thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company" novalidate class="apply">
     <input type="hidden" name="form-name" value="careers"><p hidden><label>Leave blank<input name="company"></label></p>
-    <h3>Apply to join the crew</h3>
     <label>Name<input id="a-name" name="name" autocomplete="name" required></label>
     <label>Phone<input id="a-phone" name="phone" type="tel" autocomplete="tel" required></label>
     <label>Email<input id="a-email" name="email" type="email" autocomplete="email"></label>
@@ -356,22 +371,15 @@ careers = f'''<section class="band"><div class="wrap">
 '''
 
 # ---------------------------------------------------------------- request a quote
-quote = f'''<section class="band dark"><div class="wrap cgrid">
-  <div>
+quote = f'''<section class="band dark"><div class="wrap cgrid rq">
+  <div class="rq-intro">
     <span class="eyebrow" style="color:#4d9bff">Request service or a quote</span>
     <h1 style="font-size:clamp(32px,4vw,48px)">Tell us about the job</h1>
     <p class="mute" style="margin-top:14px">Send a few details and we'll call you back to schedule. For anything urgent, the phone is fastest.</p>
-    <ol class="next"><li><b>We call you back</b><span>{TBD('Usually the same business day,')} to ask a few questions and set a time.</span></li><li><b>You get the price first</b><span>A clear quote before any work starts{TBD(', which you can approve on your phone')}.</span></li><li><b>We do the work</b><span>Fixed, tested and cleaned up{TBD(', and you pay on the spot by card')}.</span></li></ol>
-    <a class="big" href="{TEL}">{PHONE}</a>
-    <div class="cinfo">
-      <div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div>
-      <div><b>Hours</b>Mon–Fri, 7:30 am–5:00 pm</div>
-      <div><b>Service area</b>Bentonville, Rogers, Springdale, Fayetteville and the rest of <a href="/service-areas/">Northwest Arkansas</a></div>
-    </div>
   </div>
   <form id="quote" name="quote" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company" novalidate>
     <input type="hidden" name="form-name" value="quote"><p hidden><label>Leave blank<input name="company"></label></p>
-    <h2 style="font-size:24px" class="full">Request service or a quote</h2>
+    <h2 style="font-size:24px" class="full">Your request</h2>
     <label>Name<input id="q-name" name="name" autocomplete="name" required></label>
     <label>Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label>
     <label>Email<input id="q-email" name="email" type="email" autocomplete="email"></label>
@@ -382,11 +390,18 @@ quote = f'''<section class="band dark"><div class="wrap cgrid">
     <button class="btn full" type="submit">Send request</button>
     <p class="ok" id="ok" role="status"></p>
   </form>
+  <div class="rq-more">
+    <ol class="next"><li><b>We call you back</b><span>{TBD('Usually the same business day,')} to ask a few questions and set a time.</span></li><li><b>You get the price first</b><span>A clear quote before any work starts{TBD(', which you can approve on your phone')}.</span></li><li><b>We do the work</b><span>Fixed, tested and cleaned up{TBD(', and you pay on the spot by card')}.</span></li></ol>
+    <p class="biglab">Prefer to talk? Call</p>
+    <a class="big" href="{TEL}">{PHONE}</a>
+    <div class="cinfo">
+      <div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+      <div><b>Hours</b>Mon–Fri, 7:30 am–5:00 pm</div>
+      <div><b>Service area</b>Bentonville, Rogers, Springdale, Fayetteville and the rest of <a href="/service-areas/">Northwest Arkansas</a></div>
+    </div>
+  </div>
 </div></section>
-<section class="band areas" id="faq"><div class="wrap faq">
-  <h2 style="margin-bottom:12px">Common questions</h2>
-  {faq(FAQ_GENERAL)}
-</div></section>
+{faq_band('Common questions', FAQ_GENERAL)}
 '''
 
 T = ' | ProFlow Plumbing &amp; Supply'
