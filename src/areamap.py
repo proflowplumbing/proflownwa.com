@@ -101,7 +101,7 @@ def svg():
     # I-49 as the water main (OpenStreetMap geometry)
     d = smooth(dp(D['i49'], 3.2))
     o.append(f'<path class="i49c" d="{d}"/><path class="i49" id="i49" d="{d}" pathLength="1"/><path class="i49f" d="{d}"/>')
-    sx, sy = P(36.1227, -94.2504)   # just west of I-49, between Siloam Springs and Farmington (Chase)
+    sx, sy = P(36.1096, -94.2423)   # just west of I-49, between Siloam Springs and Farmington (Chase)
     o.append('<path class="svcl" id="svcl" d="M0 0"/>')
     # towns, north to south
     order = sorted(TOWNS, key=lambda t: -t[1])

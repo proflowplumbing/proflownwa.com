@@ -56,13 +56,13 @@ form.zip{display:block;width:fit-content;max-width:100%;margin-top:28px;backgrou
 .zip label{font:700 18px/1.3 Montserrat,sans-serif}
 .ziprow{display:flex;align-items:center;gap:10px;margin-top:12px}
 .ziprow input{flex:none;width:9.5em;letter-spacing:.06em}.ziprow .btn{flex:none}
-.locb{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:8px 0 -6px -4px;padding:0 4px;border:0;background:none;color:var(--blue);font:600 15px/1 Inter,sans-serif;cursor:pointer;border-radius:6px}
+.locb{display:flex;width:fit-content;align-items:center;gap:6px;min-height:36px;margin:8px 0 -8px -4px;padding:0 4px;border:0;background:none;color:var(--blue);font:600 15px/1 Inter,sans-serif;cursor:pointer;border-radius:6px}
 .locb:hover{text-decoration:underline;text-underline-offset:3px}
 .locb[aria-busy=true]{opacity:.6;cursor:progress}
 .locb[aria-busy=true] svg{animation:locp 1s ease-in-out infinite alternate}
 @keyframes locp{to{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.locb[aria-busy=true] svg{animation:none}}
-.zipres{margin:0;font-weight:500;width:0;min-width:100%}.zipres:not(:empty){margin-top:12px}.zipres a{white-space:nowrap}
+.zip .zipres{margin:0;font-weight:500;width:0;min-width:100%}.zip .zipres:not(:empty){margin-top:12px}.zipres a{white-space:nowrap}
 .zipres.yes{color:light-dark(#0b7a3b,#5fd68f)}.zipres.no{color:var(--mute)}
 /* service-area map */
 .amap{position:relative}
