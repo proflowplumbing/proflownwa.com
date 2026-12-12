@@ -9,6 +9,7 @@ const hd=document.querySelector('header'),mb=$('menu');
 const setMenu=o=>{hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.classList.toggle('menu-open',o);
   if(o)document.documentElement.style.setProperty('--hdh',hd.getBoundingClientRect().bottom+'px')};
 if(mb)mb.addEventListener('click',()=>setMenu(!hd.classList.contains('open')));
+document.querySelectorAll('.mnav .mlab,.mnav .mh,.mnav .si,.mnav .mlinks a,.mnav .mcta .btn').forEach((n,i)=>{n.classList.add('mi');n.style.setProperty('--i',i)});
 matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches&&hd.classList.contains('open'))setMenu(false)});
 /* header shrinks and gains a shadow once the page scrolls */
 const onScroll=()=>hd.classList.toggle('scrolled',scrollY>8);onScroll();addEventListener('scroll',onScroll,{passive:true});
@@ -30,6 +31,11 @@ document.addEventListener('focusout',()=>document.body.classList.remove('typing'
 /* service-area map + ZIP checker */
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,amap=$('amap');
 if(amap){
+  /* the rest of the state runs off the right edge of the page: widen the svg into the page margin */
+  const sv=amap.querySelector('.amap-svg'),fr=sv.dataset.frame.split(' ').map(Number);
+  const fit=()=>{const cw=amap.clientWidth;if(!cw)return;const W=cw+Math.max(0,document.documentElement.clientWidth-amap.getBoundingClientRect().right);
+    sv.style.width=W+'px';sv.setAttribute('viewBox',`${fr[0]} ${fr[1]} ${fr[2]*W/cw} ${fr[3]}`)};
+  fit();addEventListener('resize',fit);
   if(!calm&&'IntersectionObserver' in window){amap.classList.add('anim');const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){amap.classList.add('in');io.disconnect()}},{threshold:.2});io.observe(amap)}
   amap.querySelectorAll('.town').forEach(t=>t.addEventListener('click',()=>{const on=!t.classList.contains('show');amap.querySelectorAll('.town.show').forEach(x=>x.classList.remove('show'));t.classList.toggle('show',on)}));
 }
