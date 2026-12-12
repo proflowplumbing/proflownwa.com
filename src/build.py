@@ -348,7 +348,6 @@ areas = f'''<section class="band areas"><div class="wrap agrid">
   </div>
   <div class="amap" id="amap">
     {areamap.svg()}
-    <p class="amaphint"><span class="hdot" aria-hidden="true"></span>Every dot is a town we serve. Tap or hover over one to see its name.</p>
   </div>
 </div></section>
 {cta_band('Need a plumber in Northwest Arkansas?', 'Tell us what\'s going on and where, and we\'ll get you on the schedule.')}
