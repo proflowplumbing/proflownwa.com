@@ -137,6 +137,15 @@ form.zip{display:block;width:fit-content;max-width:100%;margin-top:28px;backgrou
 .vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
 .vals b{display:block;font:700 17px/1.3 Montserrat,sans-serif}
 .vals span{color:var(--mute);font-size:15px}
+.count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.count>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.count>div:hover{border-color:color-mix(in srgb,var(--blue) 35%,var(--line));box-shadow:0 10px 26px rgba(16,18,20,.06);transform:translateY(-2px)}
+.count .cic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e8f1fe;color:var(--blue);margin-bottom:10px}
+.count b{font:700 17px/1.3 Montserrat,sans-serif}
+.count span:not(.cic){color:var(--mute);font-size:15px}
+@media(max-width:960px){.count{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.count{grid-template-columns:minmax(0,1fr);gap:12px}.count>div{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:2px;padding:18px}.count .cic{grid-row:span 2;margin:0}}
+@media(prefers-reduced-motion:reduce){.count>div{transition:none}}
 /* reviews */
 .rev{background:var(--blue);color:#fff}
 .revin{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
@@ -233,6 +242,12 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 
 .street .flow{animation:flow 1.6s linear infinite}
 .street .drift{animation:drift 16s ease-in-out infinite alternate}.street .drift.slow{animation-duration:22s}
+/* the van drives in from the right once, when the street scrolls into view, and parks */
+.street .truck{transition:transform 2.4s cubic-bezier(.16,.72,.22,1)}
+.street.pre .truck{transform:translateX(1250px)}
+.street .speed{transition:transform 2.4s cubic-bezier(.16,.72,.22,1)}
+.street.pre .speed{transform:translateX(40px) scaleX(1.6)}
+.street.pre .speed,.street .speed{transform-box:fill-box;transform-origin:left center}
 
 /* service pages */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -262,7 +277,7 @@ footer{background:#000;color:#c9d0da;font-size:15px}
   .hd>.btn{display:none}
 }
 @media(max-width:600px){.svc2 .cols{grid-template-columns:minmax(0,1fr)}.hero .photo{aspect-ratio:3/2}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.street .flow,.street .drift{animation:none}.svc2 a{transition:none}.callbar{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.street .flow,.street .drift{animation:none}.street .truck,.street .speed{transition:none}.svc2 a{transition:none}.callbar{transition:none}}
 
 /* ---- nav (Dec 11 polish) ---- */
 header.scrolled{border-bottom-color:transparent;box-shadow:0 1px 0 rgba(16,18,20,.04),0 6px 20px rgba(16,18,20,.07)}

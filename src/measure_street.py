@@ -166,6 +166,13 @@ for name,seed,bbox in (('bushL1',((70,525),(140,495)),(0,440,230,560)),('bushL2'
 # clouds: outline is light blue, not navy
 cl=(im[:,:,2]-im[:,:,0]>60)&(lum<235)
 for name,seed,bbox in (('cloud1',(714,140),(580,55,860,175)),('cloud2',(1818,128),(1680,45,1960,165))):
-    S[name]={'outer':smooth_path(region(seed,bbox,cl),grow=3,sigma=3,step=8)[:1],'dark':[]}
+    rg=region(seed,bbox,cl)
+    S[name]={'outer':smooth_path(rg,grow=3,sigma=3,step=8)[:1],'dark':[]}
+    # true-geometry version (Dec 11): top bumps and rounded ends as circles, a flat base line
+    g=cv2.dilate(rg,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7)))
+    ys,xs=np.nonzero(g); yb=int(ys.max()); row=xs[ys>=yb-4]
+    lb=fit_circles(g,sigma=3,max_r=90,tol=1.2,margin=5)
+    lb['base']=[int(row.min()),yb]+[int(row.max())]
+    S[name]['lobes']=lb
 json.dump(S,open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'shapes.json'),'w'))
 for k,v in S.items(): print(k,len(v['outer']),len(v['dark']),[len(x) for x in v['outer']])

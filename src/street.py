@@ -99,12 +99,15 @@ def ctree(key, tx, tw, top):
     C=SH[key]['lobes']['c']; I=SH[key]['lobes']['in']; D=SH[key]['dlobes']['c']
     dbody=SH[key]['dlobes']['body'][0]   # under the dark bumps, down past the canopy (clipped by it)
     light,dark='#acd1f7','#82b7f1'
-    o=trunk+''.join(f'<circle cx="{x}" cy="{y}" r="{r+L/2}" fill="{NAVY}"/>' for x,y,r in C)
-    o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r-L/2}" fill="{light}"/>' for x,y,r in C)
-    o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{light}"/>' for x,y,r in I)
+    # every circle (rim and inner) gets the navy disc at r+L/2 and the light disc at r-L/2, so the only
+    # navy left showing is a band of width L around the outside of the whole union: the outline can never
+    # sit under a fill, even where an inner circle reaches the edge (e.g. low on the canopy).
+    A=C+I
+    o=trunk+''.join(f'<circle cx="{x}" cy="{y}" r="{r+L/2}" fill="{NAVY}"/>' for x,y,r in A)
+    o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r-L/2}" fill="{light}"/>' for x,y,r in A)
     cid=uid('t')
-    o+=(f'<clipPath id="{cid}">'+''.join(f'<circle cx="{x}" cy="{y}" r="{r-L/2}"/>' for x,y,r in C)
-        +''.join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x,y,r in I)+f'</clipPath><g clip-path="url(#{cid})">')
+    o+=(f'<clipPath id="{cid}">'+''.join(f'<circle cx="{x}" cy="{y}" r="{r-L/2}"/>' for x,y,r in A)
+        +f'</clipPath><g clip-path="url(#{cid})">')
     o+=''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{dark}"/>' for x,y,r in D)+f'<path d="{dbody}" fill="{dark}"/>'
     for x,y,r in C:   # highlight only where this circle is the outer edge, above the dark half
         a=math.radians(233); px,py=x+(r+2)*math.cos(a),y+(r+2)*math.sin(a)
@@ -147,8 +150,18 @@ def plant():
     return o
 
 def mcloud(key,cls):
-    d=SH[key]['outer'][0]
-    return f'<g class="{cls}"><path d="{d}" fill="#ffffff" stroke="#5ca8fa" stroke-width="{L}" stroke-linejoin="round"/></g>'
+    """Cloud from true circles (bumps fitted to the reference by measure_street.py) cut by one flat base line.
+    Blue discs at r+L/2 under white discs at r-L/2 leave one even outline around the union; a polygon through
+    the circle centres fills the bottom without touching the valleys between bumps."""
+    lb=SH[key]['lobes']; C=sorted(lb['c']+lb['in'],key=lambda c:c[0]); yb=lb['base'][1]
+    blue='#5ca8fa'; h=L/2
+    poly=f'{C[0][0]},{yb+h} '+' '.join(f'{x},{y}' for x,y,r in C)+f' {C[-1][0]},{yb+h}'
+    cb,cw=uid('cb'),uid('cw')
+    o=(f'<clipPath id="{cb}"><rect x="0" y="0" width="2138" height="{yb+h}"/></clipPath>'
+       f'<clipPath id="{cw}"><rect x="0" y="0" width="2138" height="{yb-h}"/></clipPath>')
+    o+=f'<g clip-path="url(#{cb})">'+''.join(f'<circle cx="{x}" cy="{y}" r="{r+h}" fill="{blue}"/>' for x,y,r in C)+f'<polygon points="{poly}" fill="{blue}"/></g>'
+    o+=f'<g clip-path="url(#{cw})">'+''.join(f'<circle cx="{x}" cy="{y}" r="{r-h}" fill="#ffffff"/>' for x,y,r in C)+f'<polygon points="{poly}" fill="#ffffff"/></g>'
+    return f'<g class="{cls}">{o}</g>'
 
 def scene(mark='/mark.png'):
     _n[0]=0
@@ -227,8 +240,7 @@ def scene(mark='/mark.png'):
     o.append(f'<rect x="-20" y="620" width="2180" height="32" fill="#1869bf"/>'+ln('M-20 620H2160')+ln('M-20 652H2160'))
     o.append('<path class="flow" d="M-8.6 637.5H2160" fill="none" stroke="#f2f6fc" stroke-width="7" stroke-linecap="butt" stroke-dasharray="27 41.6"/>')
     # van with speed lines
-    o.append(ln('M1184 488H1256',3.2,' stroke-opacity=".6"')+ln('M1192 506H1228',3.2,' stroke-opacity=".6"'))
-    o.append(f'<g class="truck">{van(mark)}</g>')
+    o.append(f'<g class="truck"><g class="speed">'+ln('M1184 488H1256',3.2,' stroke-opacity=".6"')+ln('M1192 506H1228',3.2,' stroke-opacity=".6"')+f'</g>{van(mark)}</g>')
     return '\n'.join(o)
 
 CSS='''@keyframes flow{to{stroke-dashoffset:-68.6}}

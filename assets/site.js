@@ -28,6 +28,10 @@ document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>s
 /* hide the sticky call bar while someone is typing in a form */
 document.addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))document.body.classList.add('typing')});
 document.addEventListener('focusout',()=>document.body.classList.remove('typing'));
+/* street: the van drives in once when the drawing scrolls into view */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.querySelectorAll('svg.street').forEach(st=>{
+  if(st.getBoundingClientRect().top<innerHeight*.9)return;   /* already on screen at load: leave it parked */
+  st.classList.add('pre');const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){requestAnimationFrame(()=>st.classList.remove('pre'));io.disconnect()}},{threshold:.35});io.observe(st)});
 /* service-area map + ZIP checker */
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,amap=$('amap');
 if(amap){
