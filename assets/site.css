@@ -228,13 +228,14 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 .phero .photo{aspect-ratio:3/2}
 /* service cards (home) */
 .svc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.svc2 a{display:flex;flex-direction:column;gap:12px;background:#171a1f;border:1px solid #2a2f37;border-radius:12px;padding:clamp(22px,3vw,32px);text-decoration:none;transition:border-color .2s,transform .2s}
-.svc2 a:hover{border-color:#4d9bff;transform:translateY(-2px)}
+.svc2 .sc{position:relative;display:flex;flex-direction:column;gap:12px;background:#171a1f;border:1px solid #2a2f37;border-radius:12px;padding:clamp(22px,3vw,32px);text-decoration:none;transition:border-color .2s,transform .2s}
+.svc2 .sc:hover{border-color:#4d9bff;transform:translateY(-2px)}
 .svc2 h3{font-size:24px}
 .svc2 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;margin-top:6px}
 .svc2 h4{margin:0 0 4px;font:700 14px Montserrat,sans-serif;color:#fff}
 .svc2 ul{margin:0;padding-left:18px;color:#c9d0da;font-size:15px}
 .more{margin-top:auto;padding-top:8px;font:700 15px Montserrat,sans-serif;color:#4d9bff}
+.sc .more{text-decoration:none}.sc .more::before{content:"";position:absolute;inset:0;border-radius:12px}
 .more::after{content:" \2192"}
 /* how it works + line-art street (kept light in both themes: it is a drawing on white) */
 .howto{color-scheme:light;background:#fff;color:#101214;border-top:1px solid #e3e8ef;padding-bottom:0}
@@ -285,7 +286,7 @@ footer{background:#000;color:#c9d0da;font-size:15px}
   .hd>.btn{display:none}
 }
 @media(max-width:600px){.svc2 .cols{grid-template-columns:minmax(0,1fr)}.hero .photo{aspect-ratio:3/2}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.street .flow,.street .drift{animation:none}.street .wheel,.street .speed path{animation:none;opacity:1}.svc2 a{transition:none}.callbar{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.street .flow,.street .drift{animation:none}.street .wheel,.street .speed path{animation:none;opacity:1}.svc2 .sc{transition:none}.callbar{transition:none}}
 
 /* ---- nav (Dec 11 polish) ---- */
 header.scrolled{border-bottom-color:transparent;box-shadow:0 1px 0 rgba(16,18,20,.04),0 6px 20px rgba(16,18,20,.07)}
@@ -468,4 +469,18 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
   .agrid>.amap{order:1;margin-top:22px}
   .acopy .zip{order:2;margin-top:6px}
   .acopy .ctas{display:none}
+}
+/* home service cards on phones: two tappable service rows instead of the bullet lists */
+.svc2 .rows{display:none}
+@media(max-width:600px){
+  .svc2 .cols{display:none}
+  .svc2 .rows{display:grid;margin-top:4px;border-top:1px solid #2a2f37}
+  .svc2 .row{position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #2a2f37;text-decoration:none;color:#fff}
+  .svc2 .row::after{content:"\203A";margin-left:auto;font-size:22px;line-height:1;color:#6b7480;transition:transform .2s,color .2s}
+  .svc2 .row:active::after,.svc2 .row:hover::after{color:#4d9bff;transform:translateX(3px)}
+  .svc2 .row .sic{background:rgba(77,155,255,.14);color:#4d9bff}
+  .svc2 .row b{display:block;font:700 15.5px/1.25 Montserrat,sans-serif}
+  .svc2 .row small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:#a9b1bc}
+  .svc2 .sc{gap:10px}
+  .svc2 .more{padding-top:6px}
 }

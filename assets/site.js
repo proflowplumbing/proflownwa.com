@@ -105,7 +105,7 @@ if(lb)lb.addEventListener('click',()=>{const A=window.PFAREA;if(!A)return;
 }
 /* content eases in as it scrolls into view; siblings follow one after another */
 if(!calm&&'IntersectionObserver' in window){
-  const sel='.head,.howto h2,.svc2>a,.facts li,.steps.n .step,.quotes figure,.pull,.count>div,.split>div,.jobs .job,.faqh,.faql details,.towns>*,.ctain>*,.revin>*,.why,form.apply,.tease>*,.about>div,.rq-more';
+  const sel='.head,.howto h2,.svc2>.sc,.facts li,.steps.n .step,.quotes figure,.pull,.count>div,.split>div,.jobs .job,.faqh,.faql details,.towns>*,.ctain>*,.revin>*,.why,form.apply,.tease>*,.about>div,.rq-more';
   const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.hero,header,.mnav'));
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.classList.add('in');
     /* hand the element back to its own hover transitions once it has settled */

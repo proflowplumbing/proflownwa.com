@@ -127,6 +127,10 @@ def steps_html(items):
     return '<div class="steps n">' + ''.join(f'<div class="step" style="--i:{i}"><div class="num">{i+1}</div><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(items)) + '</div>'
 
 
+def rows(g):
+    return '<div class="rows">' + ''.join(f'<a class="row" href="{h}"><span class="sic">{_I(ic)}</span><span><b>{t}</b><small>{d}</small></span></a>' for h, t, d, ic in SVC[g][2]) + '</div>'
+
+
 TBD = lambda t: t   # unconfirmed wording: tracked privately in the 'Site claims to confirm' doc, not marked on the page
 STEPS = [('Request service', f'Call {PHONE} or <a href="/request-a-quote/">request online</a>. Tell us what\'s going on and where{TBD(", and add a photo if you can")}.'),
          ('Get on the schedule fast', f'Most service calls are booked within a couple of days, at a time that works for you.{TBD(" You\'ll get a text when we\'re on the way.")}'),
@@ -174,18 +178,20 @@ home = f'''<section class="hero"><div class="wrap hgrid">
 <section class="band dark"><div class="wrap">
   <div class="head"><h2>Plumbing for homes and businesses</h2><p class="mute">From a dripping faucet to the rough-in for a new restaurant, one crew handles it. Tell us about the job and we'll give you a straight quote before any work starts.</p></div>
   <div class="svc2">
-    <a href="/residential/">
+    <div class="sc">
       <h3>Residential</h3><p class="mute">Repairs, service and remodels for homes across NWA.</p>
       <div class="cols"><div><h4>Repairs and service</h4><ul><li>Leaks, clogs and slow drains</li><li>Water heaters</li><li>Faucets, toilets and fixtures</li></ul></div>
       <div><h4>Remodels</h4><ul><li>Kitchen and bath rough-in</li><li>Shower and tub installs</li><li>Fixture moves and upgrades</li></ul></div></div>
-      <span class="more">Residential plumbing</span>
-    </a>
-    <a href="/commercial/">
+      {rows(0)}
+      <a class="more" href="/residential/">Residential plumbing</a>
+    </div>
+    <div class="sc">
       <h3>Commercial</h3><p class="mute">Service, installs and build-outs for businesses and new spaces.</p>
       <div class="cols"><div><h4>Commercial service</h4><ul><li>Restrooms and break rooms</li><li>Commercial water heaters</li><li>Backflow and gas lines</li></ul></div>
       <div><h4>Tenant finish-out</h4><ul><li>Shell-space build-outs</li><li>Restaurant and salon layouts</li><li>Works to GC schedules</li></ul></div></div>
-      <span class="more">Commercial plumbing</span>
-    </a>
+      {rows(1)}
+      <a class="more" href="/commercial/">Commercial plumbing</a>
+    </div>
   </div>
 </div></section>
 
