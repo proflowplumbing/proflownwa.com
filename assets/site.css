@@ -459,7 +459,8 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 /* phones: the hero photo leads as a full-bleed strip, so the page opens on a picture, not a wall of text */
 @media(max-width:860px){
   .hero{padding-top:16px}
-  .hero .photo{order:-1;margin:0 0 2px;border-radius:16px;aspect-ratio:var(--hero-ar,4/3)}
+  .hero .photo{order:-1;margin:0 0 2px;border-radius:16px;aspect-ratio:var(--hero-ar,7/6)}
+  .hero .photo img{object-position:63% 62%!important}
 }
 @media(max-width:600px){.hero .lede .lt{display:none}}
 /* service areas on phones: intro, then the map, then the ZIP check right under it (the sticky bar carries call / request) */
