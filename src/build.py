@@ -161,7 +161,7 @@ FAQ_GENERAL = [
 home = f'''<section class="hero"><div class="wrap hgrid">
   <div>
     <h1>Reliable plumbing, <span class="hl">done right</span>, across Northwest Arkansas.</h1>
-    <p class="lede">From quick repairs to full installations, ProFlow keeps the water moving and your property running smoothly, for homes, remodels and businesses in Bentonville, Rogers, Springdale, Fayetteville and the rest of NWA.</p>
+    <p class="lede">From quick repairs to full installations, ProFlow keeps the water moving and your property running smoothly.<span class="lt"> Homes, remodels and businesses in Bentonville, Rogers, Springdale, Fayetteville and the rest of NWA.</span></p>
     {ctas()}
     <figure class="hq"><blockquote>“Extremely easy to ahold of, showed up on time, completed the job and charged a fair price.”</blockquote><figcaption>Stewart O., Facebook review</figcaption></figure>
   </div>

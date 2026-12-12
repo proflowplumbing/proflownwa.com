@@ -28,7 +28,8 @@ document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>s
 /* the sticky call bar steps aside while a page's own call / request buttons (or a form) are on screen */
 const cbar=document.querySelector('.callbar'),dup=document.querySelectorAll('main .ctas,main form:not(.zip)');
 if(cbar&&dup.length&&'IntersectionObserver' in window){const on=new Set();
-  const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));document.body.classList.toggle('ctas-in',on.size>0)});
+  /* buttons count once they're mostly in view; a form counts as soon as any of it shows */
+  const io=new IntersectionObserver(es=>{es.forEach(e=>(e.target.tagName==='FORM'?e.isIntersecting:e.intersectionRatio>=.6)?on.add(e.target):on.delete(e.target));document.body.classList.toggle('ctas-in',on.size>0)},{threshold:[0,.6,1]});
   dup.forEach(d=>io.observe(d))}
 /* hide the sticky call bar while someone is typing in a form */
 document.addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))document.body.classList.add('typing')});
