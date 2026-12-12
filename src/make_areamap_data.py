@@ -1,6 +1,6 @@
 """One-off: build src/areamap.json for the service-area map.
 County outlines: Census cb_2016 1:500k (bundled in the plotly-geo package).
-I-49: southbound carriageway from OpenStreetMap (Overpass, Dec 2026), simplified ~25 m, in src/i49_osm.txt.
+I-49: southbound carriageway from OpenStreetMap (Overpass, Dec 2026), simplified ~25-45 m, lat 36.86 (Missouri) to 35.49, in src/i49_osm.txt.
 Run: pip install plotly-geo pyshp && python3 src/make_areamap_data.py"""
 import json, math, os, shapefile, _plotly_geo
 HERE = os.path.dirname(__file__)
