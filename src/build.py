@@ -175,7 +175,7 @@ def rows(g):
 
 TBD = lambda t: t   # unconfirmed wording: tracked privately in the 'Site claims to confirm' doc, not marked on the page
 STEPS = [('Request service', f'Call {PHONE} or <a href="/request-a-quote/">request online</a>. Tell us what\'s going on and where{TBD(", and add a photo if you can")}.'),
-         ('Get on the schedule fast', f'Most service calls are booked within a couple of days, at a time that works for you.{TBD(" You\'ll get a text when we\'re on the way.")}'),
+         ('Get on the schedule fast', f'We\'ll find a time that works for you, usually within a couple of days.{TBD(" You\'ll get a text when we\'re on the way.")}'),
          ('Approve the price first', f'A clear, competitive quote before any work starts{TBD(", right on your phone")}. Nothing happens until you say yes.'),
          ('Fixed, tested, cleaned up', f'We fix it, test it and clean up.{TBD(" Pay by card before we leave, and the receipt lands in your inbox.")}')]
 STREET = ('<svg class="street" viewBox="0 0 2138 736" preserveAspectRatio="xMidYMax slice" role="img" '
@@ -270,7 +270,7 @@ residential = f'''<section class="hero phero"><div class="wrap hgrid">
   <div>
     <span class="eyebrow">Residential plumbing</span>
     <h1>Home plumbing repairs and remodels in Northwest Arkansas</h1>
-    <p class="lede">Leaks, clogs, water heaters and full kitchen or bath remodels. Most service calls are booked within a couple of days, and you get a straight quote before any work starts.</p>
+    <p class="lede">Leaks, clogs, water heaters and full kitchen or bath remodels. Most service calls are scheduled within a couple of days, and you get a straight quote before any work starts.</p>
     {ctas('/request-a-quote/?type=residential')}
   </div>
   {photo('Austin at work in a customer\'s home')}
