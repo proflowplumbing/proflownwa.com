@@ -101,14 +101,7 @@ def svg():
     # I-49 as the water main (OpenStreetMap geometry)
     d = smooth(dp(D['i49'], 3.2))
     o.append(f'<path class="i49c" d="{d}"/><path class="i49" id="i49" d="{d}" pathLength="1"/><path class="i49f" d="{d}"/>')
-    sx, sy = P(35.86, -94.245)
-    # Interstate shield: our outline, real proportions inside (thin red band, white rule, blue field)
-    inner = 'M5 4Q11 2 17 4.5Q23 2 29 4V14Q29 25.5 17 31Q5 25.5 5 14Z'
-    o.append(f'<g class="shd" transform="translate({f(sx - 17)} {f(sy - 17)})"><clipPath id="shclip"><path d="{inner}"/></clipPath>'
-             '<path d="M3 2Q11 -0.5 17 2.5Q23 -0.5 31 2V14Q31 27 17 33Q3 27 3 14Z" fill="#fff" stroke="#1d2026" stroke-width=".7"/>'
-             '<g clip-path="url(#shclip)"><rect x="0" y="0" width="34" height="34" fill="#003f87"/><rect x="0" y="0" width="34" height="8.6" fill="#af1e2d"/>'
-             '<rect x="0" y="8.6" width="34" height="1.1" fill="#fff"/></g>'
-             '<text x="17" y="23.2" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">49</text></g>')
+    sx, sy = P(36.097, -94.1876)   # sits on the I-49 line, mid-map, like a road-map route marker
     o.append('<path class="svcl" id="svcl" d="M0 0"/>')
     # towns, north to south
     order = sorted(TOWNS, key=lambda t: -t[1])
@@ -130,6 +123,13 @@ def svg():
                  + (f'<circle class="ping" cx="{f(x)}" cy="{f(y)}" r="{r}"/>' if home else '')
                  + f'<circle class="rip" cx="{f(x)}" cy="{f(y)}" r="{r}"/><circle class="dot" cx="{f(x)}" cy="{f(y)}" r="{r}"/>'
                  f'<text x="{f(x + dx)}" y="{f(y + dy)}" text-anchor="{anc}">{n}</text>{tag}</g>')
+    # Interstate shield: our outline, real proportions inside (thin red band, white rule, blue field)
+    inner = 'M5 4Q11 2 17 4.5Q23 2 29 4V14Q29 25.5 17 31Q5 25.5 5 14Z'
+    o.append(f'<g class="shd" transform="translate({f(sx - 17)} {f(sy - 17)})"><clipPath id="shclip"><path d="{inner}"/></clipPath>'
+             '<path d="M3 2Q11 -0.5 17 2.5Q23 -0.5 31 2V14Q31 27 17 33Q3 27 3 14Z" fill="#fff" stroke="#1d2026" stroke-width=".7"/>'
+             '<g clip-path="url(#shclip)"><rect x="0" y="0" width="34" height="34" fill="#003f87"/><rect x="0" y="0" width="34" height="8.6" fill="#af1e2d"/>'
+             '<rect x="0" y="8.6" width="34" height="1.1" fill="#fff"/></g>'
+             '<text x="17" y="23.2" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">49</text></g>')
     o.append('<g class="drop" id="drop"><path d="M0 -11C4 -5 7 -2 7 2.5A7 7 0 0 1 -7 2.5C-7 -2 -4 -5 0 -11Z"/></g>')
     o.append('</svg>')
     return ''.join(o)

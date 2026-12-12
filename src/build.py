@@ -285,7 +285,6 @@ areas = f'''<section class="band areas"><div class="wrap agrid">
   </div>
   <div class="amap" id="amap">
     {areamap.svg()}
-    <p class="amap-key"><span class="ki"><span class="k-line"></span>I-49 corridor</span><span class="ki"><span class="k-dot"></span>Towns we serve</span><span class="ki"><span class="k-home"></span>Home base, Springdale</span></p>
   </div>
 </div>
 <div class="wrap towns">
