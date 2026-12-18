@@ -361,7 +361,7 @@ areas = f'''<section class="band areas"><div class="wrap agrid">
 '''
 
 # ---------------------------------------------------------------- about
-about = f'''<section class="band"><div class="wrap about">
+about = f'''<section class="band abt"><div class="wrap about">
   <div>
     <span class="eyebrow">About ProFlow</span>
     <h1 style="font-size:clamp(32px,4vw,48px)">A local crew that answers the phone</h1>
