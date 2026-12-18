@@ -131,4 +131,11 @@ if(jobs)jobs.addEventListener('click',e=>{const a=e.target.closest('[data-role]'
 /* quote form: ?type=commercial preselects the kind of work */
 const qt=$('q-type'),want=new URLSearchParams(location.search).get('type');
 if(qt&&want)[...qt.options].forEach(o=>{if(o.dataset.k===want)qt.value=o.text});
+/* the FAQ used to live on the request page: send old #faq links to the FAQ page */
+if(qt&&location.hash==='#faq')location.replace('/faq/');
+/* FAQ page: highlight the topic you're reading */
+const fnav=document.querySelector('.faqnav');
+if(fnav){const links=[...fnav.querySelectorAll('a')],groups=links.map(a=>document.querySelector(a.getAttribute('href')));
+  const spy=()=>{let cur=groups[0];groups.forEach(g=>{if(g&&g.getBoundingClientRect().top<innerHeight*.35)cur=g});links.forEach((a,i)=>a.classList.toggle('on',groups[i]===cur))};
+  addEventListener('scroll',spy,{passive:true});spy()}
 })();

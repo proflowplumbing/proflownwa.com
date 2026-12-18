@@ -20,10 +20,6 @@
   from = "/quote"
   to = "/request-a-quote/"
   status = 301
-[[redirects]]
-  from = "/faq"
-  to = "/request-a-quote/#faq"
-  status = 301
 
 # Build sources live in the repo but are not part of the website
 [[redirects]]

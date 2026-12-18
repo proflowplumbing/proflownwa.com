@@ -16,7 +16,7 @@ FB = 'https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/'
 SITE = 'https://proflownwa.com'
 part = lambda n: open(os.path.join(ROOT, 'src', 'partials', n)).read().strip()
 
-NAV = [('/service-areas/', 'Service Areas'), ('/about/', 'About'), ('/careers/', 'Careers')]
+NAV = [('/service-areas/', 'Service Areas'), ('/about/', 'About'), ('/faq/', 'FAQ'), ('/careers/', 'Careers')]
 # Services menu: (overview page, group label, [(link, title, line, icon path)])
 _I = lambda d: f'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 SVC = [('/residential/', 'For Homes', [
@@ -111,7 +111,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
   <div class="ft">
     <div><div class="lockup foot" role="img" aria-label="ProFlow Plumbing &amp; Supply"><img src="/mark.png" alt=""><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></div><p style="margin-top:14px">Residential, remodel and commercial plumbing in Northwest Arkansas.</p></div>
     <div><p class="fh">Services</p><ul><li><a href="/residential/">Residential repairs</a></li><li><a href="/residential/#remodels">Remodels</a></li><li><a href="/commercial/">Commercial</a></li><li><a href="/commercial/#tenant-finish-out">Tenant finish-out</a></li></ul></div>
-    <div><p class="fh">Company</p><ul><li><a href="/about/">About</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/careers/">Careers</a></li><li><a href="/request-a-quote/#faq">FAQ</a></li></ul></div>
+    <div><p class="fh">Company</p><ul><li><a href="/about/">About</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/careers/">Careers</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
     <div><p class="fh">Contact</p><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul><div class="social"><a href="{FB}" aria-label="ProFlow on Facebook" rel="noopener" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a></div></div>
   </div>
   <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply</span><span>Arkansas Master Plumber License MP7136</span></div>
@@ -153,7 +153,7 @@ def faq(items, open_first=True):
 
 def faq_band(title, items, sid='faq'):
     return f'''<section class="band areas" id="{sid}"><div class="wrap faqg">
-  <div class="faqh"><h2>{title}</h2><p class="mute">Still have a question? Call <a href="{TEL}">{PHONE}</a>.</p></div>
+  <div class="faqh"><h2>{title}</h2><p class="mute">Still have a question? Call <a href="{TEL}">{PHONE}</a> or see <a href="/faq/">all FAQs</a>.</p></div>
   <div class="faql">{faq(items)}</div>
 </div></section>'''
 
@@ -206,7 +206,14 @@ FAQ_GENERAL = [
 
 RES_FAQ = [FAQ_GENERAL[0], FAQ_GENERAL[6], FAQ_GENERAL[1], FAQ_GENERAL[5], ('Do you work with my remodel contractor?', 'Yes. We can work straight for you or as the plumber on your contractor\'s crew, and we\'ll fit the rough-in and finish visits to their schedule.'), FAQ_GENERAL[3]]
 COM_FAQ = [('Do you work with general contractors?', 'Yes. On a tenant finish-out we\'re the plumber on the GC\'s team, and we plan our rough-in and finish visits around their schedule.'), ('Can you work around our business hours?', 'Tell us when the space is open and we\'ll plan service visits to keep the disruption small.'), FAQ_GENERAL[1], FAQ_GENERAL[3], FAQ_GENERAL[2]]
-REQ_FAQ = [FAQ_GENERAL[0], FAQ_GENERAL[6]] + FAQ_GENERAL[1:6]
+FAQ_GROUPS = [
+    ('scheduling', 'Scheduling and pricing', [FAQ_GENERAL[0], FAQ_GENERAL[6], FAQ_GENERAL[1],
+        ('What should I put in my request?', 'Your name, phone number, city and a quick description of what\'s going on. A photo of the problem helps too. You can <a href="/request-a-quote/">send a request online</a> or call ' + PHONE + '.')]),
+    ('services', 'Our services', [FAQ_GENERAL[5], RES_FAQ[4], FAQ_GENERAL[4], COM_FAQ[0], COM_FAQ[1]]),
+    ('about', 'About ProFlow', [FAQ_GENERAL[2], FAQ_GENERAL[3],
+        ('Are you hiring?', 'We\'re growing and always glad to hear from good plumbers and people who want to learn the trade. See open positions on our <a href="/careers/">careers page</a>.')]),
+]
+ALL_FAQ = [qa for _, _, items in FAQ_GROUPS for qa in items]
 
 # ---------------------------------------------------------------- home
 home = f'''<section class="hero"><div class="wrap hgrid">
@@ -452,11 +459,23 @@ quote = f'''<section class="band dark"><div class="wrap cgrid rq">
       <div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div>
       <div><b>Hours</b>Mon–Fri, 7:30 am–5:00 pm</div>
       <div><b>Service area</b>Bentonville, Rogers, Springdale, Fayetteville and the rest of <a href="/service-areas/">Northwest Arkansas</a></div>
+      <div><b>Questions first?</b><a href="/faq/">Read our FAQ</a></div>
     </div>
   </div>
 </div></section>
-{faq_band('Common questions', REQ_FAQ)}
 '''
+
+# ---------------------------------------------------------------- FAQ
+faqpage = f"""<section class="band phero"><div class="wrap">
+  <span class="eyebrow">FAQ</span>
+  <h1>Frequently asked questions</h1>
+  <p class="lede">Quick answers about scheduling, pricing and the work we do. Don't see your question? Call <a class="tl" href="{TEL}">{PHONE}</a>.</p>
+</div></section>
+<section class="band"><div class="wrap faqpage">
+  <nav class="faqnav" aria-label="FAQ topics">{''.join(f'<a href="#{gid}">{gt}</a>' for gid, gt, _ in FAQ_GROUPS)}</nav>
+  <div class="faqgroups">{''.join(f'<div class="fgroup" id="{gid}"><h2>{gt}</h2><div class="faql">{faq(items, open_first=False)}</div></div>' for gid, gt, items in FAQ_GROUPS)}</div>
+</div></section>
+{cta_band('Ready to get on the schedule?', 'Tell us what\'s going on and we\'ll take it from there, usually within a couple of days.')}"""
 
 # ---------------------------------------------------------------- thanks + 404 (not in the sitemap, noindex)
 thanks = f"""<section class="band"><div class="wrap msg">
@@ -498,7 +517,9 @@ PAGES = [
     ('/careers/', 'careers/index.html', 'Plumbing Jobs in Northwest Arkansas | ProFlow',
      'Join the ProFlow crew. Journeyman plumber, apprentice and service technician openings in Northwest Arkansas. Apply online in a few minutes.', careers, None, 'Careers'),
     ('/request-a-quote/', 'request-a-quote/index.html', 'Request Plumbing Service or a Quote | ProFlow',
-     'Request plumbing service or a quote from ProFlow, or call 479.871.5200. Quick scheduling and up-front pricing across Northwest Arkansas.', quote, [faq_ld(REQ_FAQ)], 'Request service'),
+     'Request plumbing service or a quote from ProFlow, or call 479.871.5200. Quick scheduling and up-front pricing across Northwest Arkansas.', quote, None, 'Request service'),
+    ('/faq/', 'faq/index.html', 'Plumbing FAQ | ProFlow Plumbing &amp; Supply',
+     'Answers about scheduling, pricing, service areas, licensing, remodels and commercial work from ProFlow Plumbing &amp; Supply in Northwest Arkansas.', faqpage, [faq_ld(ALL_FAQ)], 'FAQ'),
 ]
 EXTRA = [('/thanks.html', 'thanks.html', 'Thanks | ProFlow Plumbing &amp; Supply', 'Your request was sent to ProFlow Plumbing &amp; Supply.', thanks),
          ('/thanks-apply.html', 'thanks-apply.html', 'Application sent | ProFlow Plumbing &amp; Supply', 'Your application was sent to ProFlow Plumbing &amp; Supply.', thanks_apply),
