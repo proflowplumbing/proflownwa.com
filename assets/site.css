@@ -136,7 +136,7 @@ form.zip{display:block;width:fit-content;max-width:100%;margin-top:28px;backgrou
 .lockup b{font:800 clamp(40px,5.4vw,64px)/1 Montserrat,sans-serif;letter-spacing:.01em;margin-top:10px}
 .lockup small{font:600 clamp(12px,1.4vw,17px)/1.3 Montserrat,sans-serif;letter-spacing:.3em;padding-left:.3em}
 .lockup.foot{justify-items:start;justify-self:start;text-align:left}
-.lockup.foot img{width:56px;filter:invert(1)}.lockup.foot b{font-size:29.8px;color:#fff;margin:6px 0 0 -1.2px}.lockup.foot small{font-size:10.5px;color:#fff;padding-left:0}
+.lockup.foot img{width:42px;filter:invert(1)}.lockup.foot b{font-size:29.8px;color:#fff;margin:4px 0 0 -1.2px}.lockup.foot small{font-size:10.5px;color:#fff;padding-left:0}
 .vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
 .vals b{display:block;font:700 17px/1.3 Montserrat,sans-serif}
 .vals span{color:var(--mute);font-size:15px}
