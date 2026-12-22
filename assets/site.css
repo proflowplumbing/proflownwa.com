@@ -441,7 +441,7 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 .rq .big{margin-top:2px}
 @media(max-width:760px){.rq{grid-template-areas:"intro" "form" "more";grid-template-rows:none;row-gap:28px}.rq .next{margin-top:0}}
 /* home: the ZIP card sits centred in its column */
-@media(min-width:861px){.tease .zip{justify-self:center}}
+@media(min-width:861px){.tease .zip{justify-self:end}}
 /* phones: stacked full-width buttons, two-column footer links */
 @media(max-width:600px){
   /* hero and CTA-band buttons sit side by side like the sticky bar: number on the left, request on the right */
