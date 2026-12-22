@@ -11,8 +11,6 @@ const setMenu=o=>{hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',
 if(mb)mb.addEventListener('click',()=>setMenu(!hd.classList.contains('open')));
 document.querySelectorAll('.mnav .mlab,.mnav .mh,.mnav .si,.mnav .mlinks a,.mnav .mcta .btn').forEach((n,i)=>{n.classList.add('mi');n.style.setProperty('--i',i)});
 matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches&&hd.classList.contains('open'))setMenu(false)});
-/* the header card tightens once the page scrolls */
-const onScroll=()=>hd.classList.toggle('scrolled',scrollY>8);onScroll();addEventListener('scroll',onScroll,{passive:true});
 /* Services dropdown: opens on hover (with a short grace period) or click; Esc / outside click closes */
 const dd=document.querySelector('.dd'),ddb=dd&&dd.querySelector('.ddb');
 if(dd){let t;const set=o=>{clearTimeout(t);dd.classList.toggle('open',o);ddb.setAttribute('aria-expanded',o)};
