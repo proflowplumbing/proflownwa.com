@@ -629,12 +629,12 @@ header{view-transition-name:pf-nav}.callbar{view-transition-name:pf-bar}
 ::selection{background:var(--blue);color:#fff}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.count>div::after,.textlink::after,.more::after{transition:none}}
 
-/* phones: the photo stays put and the page slides up over it like a sheet */
+/* phones: the photo stays put and the page slides up over it, with a straight edge so the nav stays the only floating card */
 @media(max-width:860px){
   .hero,.abt{--pad:max(5vw,16px);padding-top:0}
   .hero .hgrid,.abt .about{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .hero .photo,.abt .about>.photo{order:-1;position:sticky;top:0;flex:none;aspect-ratio:auto;height:clamp(320px,94vw,440px);margin:calc(-1*var(--navh)) calc(-1*var(--pad)) 0;border-radius:0;padding-bottom:42px}
-  .hero .hgrid>div:first-child,.abt .about>div:first-child{position:relative;z-index:1;margin:-26px calc(-1*var(--pad)) 0;padding:28px var(--pad) 0;border-radius:24px 24px 0 0;background:var(--bg)}
+  .hero .hgrid>div:first-child,.abt .about>div:first-child{position:relative;z-index:1;margin:-26px calc(-1*var(--pad)) 0;padding:28px var(--pad) 0;background:var(--bg)}
   .phero .hgrid>div:first-child{background:var(--soft)}
 }
 /* crew photos: a wide and a tall one together; on phones a strip you swipe */
@@ -667,3 +667,5 @@ header{view-transition-name:pf-nav}.callbar{view-transition-name:pf-bar}
 }
 html{--arw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 11' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5.5h12.5M9.5 1.3l4.2 4.2-4.2 4.2'/%3E%3C/svg%3E")}
 .quotes blockquote{text-wrap:pretty}
+/* the nav casts a deeper shadow, so it reads as the top layer over photos and the page */
+.hd,header.scrolled .hd{box-shadow:0 0 0 1px rgba(16,18,20,.07),0 2px 6px rgba(16,18,20,.08),0 16px 40px rgba(16,18,20,.18)}

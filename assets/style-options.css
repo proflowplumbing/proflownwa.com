@@ -9,7 +9,7 @@
   html[data-hero=a] .phero .photo{height:clamp(420px,min(56vw,100svh - 250px),820px)}
   html[data-hero=a] .hero .photo img{object-position:50% 66%!important}
   html[data-hero=a] .hero .photo .ph{padding-bottom:28px}
-  html[data-hero=a] .hero .hgrid>div:first-child{position:relative;z-index:1;margin-top:-34px;padding:clamp(34px,3vw,46px) max(5vw,16px,calc((100% - 1240px)/2)) clamp(30px,2.6vw,40px);border-radius:34px 34px 0 0;background:var(--bg);
+  html[data-hero=a] .hero .hgrid>div:first-child{position:relative;z-index:1;margin-top:-34px;padding:clamp(34px,3vw,46px) max(5vw,16px,calc((100% - 1240px)/2)) clamp(30px,2.6vw,40px);background:var(--bg);
     display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 clamp(28px,4vw,56px)}
   html[data-hero=a] .phero .hgrid>div:first-child{background:var(--soft)}
   html[data-hero=a] .hero .hgrid>div>*{grid-column:1}
@@ -25,7 +25,7 @@
   html[data-hero=b] .hero .photo img{object-position:50% 58%!important}
   html[data-hero=b] .hero~section,html[data-hero=b] main~footer{position:relative;z-index:1}
   :where(html[data-hero=b] .hero~section){background-color:var(--bg)}
-  html[data-hero=b] .hero+section{margin-top:-34px;border-top:0;border-radius:34px 34px 0 0}
+  html[data-hero=b] .hero+section{margin-top:-34px;border-top:0}
   html[data-hero=b] .hero .hgrid>div:first-child{position:absolute;z-index:1;left:max(5vw,16px,calc((100% - 1240px)/2))}
   html[data-hero=b] .hero .photo .ph{margin-left:auto;padding-bottom:28px}
   /* B: the words sit on a white card, the same family as the nav card */
@@ -40,13 +40,14 @@
 @media(min-width:861px) and (max-width:1180px){html[data-hero=a] .hero .cw{display:none}}
 @media(prefers-reduced-motion:reduce){html[data-hero] .hero{position:relative!important}html[data-hero=a] .hero .photo{position:relative!important}}
 
-/* how the page edge meets the photo: 1 straight, 2 small corners like the nav, 3 the big corners */
-html[data-edge="1"] .hero .hgrid>div:first-child,html[data-edge="1"] .abt .about>div:first-child,html[data-edge="1"][data-hero=b] .hero+section{--er:0px}
-html[data-edge="2"] .hero .hgrid>div:first-child,html[data-edge="2"] .abt .about>div:first-child,html[data-edge="2"][data-hero=b] .hero+section{--er:14px}
-@media(max-width:860px){html:is([data-edge="1"],[data-edge="2"]) .hero .hgrid>div:first-child,html:is([data-edge="1"],[data-edge="2"]) .abt .about>div:first-child{border-radius:var(--er) var(--er) 0 0}}
-@media(min-width:861px){html[data-hero=a]:is([data-edge="1"],[data-edge="2"]) .hero .hgrid>div:first-child,html[data-hero=b]:is([data-edge="1"],[data-edge="2"]) .hero+section{border-radius:var(--er) var(--er) 0 0}}
-/* the nav casts a deeper shadow, so it reads as the top layer over photos and the page */
-html:is([data-edge="1"],[data-edge="2"]) .hd{box-shadow:0 0 0 1px rgba(16,18,20,.07),0 2px 6px rgba(16,18,20,.08),0 16px 40px rgba(16,18,20,.2)}
+/* nav buttons: 1 = one loud request button at a time. While the page's own call / request buttons are on screen the pair in the nav
+   goes quiet; it fills back in as they scroll away. 2 = always blue */
+@media(min-width:1001px){
+  html[data-nav="1"] .hd>.btn{transition:font-size .25s,color .3s}
+  html[data-nav="1"] .hd>.btn::before,html[data-nav="1"] .hd>.btn::after,html[data-nav="1"] .hd .phone::before{transition:background .3s,left .28s cubic-bezier(.3,.7,.3,1),right .28s cubic-bezier(.3,.7,.3,1)!important}
+  html[data-nav="1"] body.ctas-in .hd>.btn:not(:hover){--fill:#e8f1fe;color:var(--blue)}
+  html[data-nav="1"] body.ctas-in .hd .phone:not(:hover){--fill:#fff}
+}
 .sw{position:fixed;z-index:30;right:18px;bottom:14px;display:flex;gap:18px;padding:8px 12px 8px 16px;border-radius:12px;background:#101214;color:#fff;font:600 13px/1 Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
 .sw>div{display:flex;align-items:center;gap:6px}.sw button{border:0;border-radius:7px;min-width:34px;height:32px;padding:0 8px;background:#2a2f37;color:#fff;font:700 13px Montserrat,sans-serif;cursor:pointer}.sw button.on{background:#0a64e6}
-@media(max-width:860px){.sw{right:50%;transform:translateX(50%);bottom:90px}.sw .hs{display:none}}
+@media(max-width:860px){.sw{display:none}}
