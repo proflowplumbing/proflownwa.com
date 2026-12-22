@@ -426,10 +426,10 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 .rq{grid-template-areas:"intro form" "more form";grid-template-rows:auto 1fr;row-gap:0}
 .rq-intro{grid-area:intro}.rq .jform{grid-area:form}.rq-more{grid-area:more}
 /* the Jobber form: our card around their frame, with room held while it loads */
-.jform{background:#fff;color:var(--ink);border-radius:10px;padding:clamp(8px,1.4vw,16px);min-width:0}
+.jform{background:#fff;color:var(--ink);border-radius:10px;padding:0 clamp(0px,1.4vw,16px) clamp(4px,1vw,12px);min-width:0}
 .jform .jslot:empty,.jform .jobber-spinner{position:relative;min-height:640px}
 .jform iframe{padding:0;border-radius:6px}
-.jmiss{display:none}.jmiss,.jform noscript{padding:12px}
+.jmiss{display:none}.jmiss,.jno{padding:24px 20px 20px}
 .jform .tl{color:var(--blue);font-weight:600}
 .jform h2{font-size:24px;margin-bottom:8px}
 .jform.miss:not(:has(iframe)) .jslot{display:none}.jform.miss:not(:has(iframe)) .jmiss{display:block}

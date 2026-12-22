@@ -445,7 +445,7 @@ quote = f'''<section class="band dark"><div class="wrap cgrid rq">
   <div class="jform">
     <div class="jslot" id="{JOBBER_ID}"></div>
     <div class="jmiss"><h2>The form didn't load.</h2><p><a class="tl" href="{JOBBER_LINK}">Open the request form here</a>, call <a class="tl" href="{TEL}">{PHONE}</a> or email <a class="tl" href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>
-    <noscript><style>.jslot{{display:none}}</style><h2>Send us your request</h2><p><a class="tl" href="{JOBBER_LINK}">Open the request form</a>, call <a class="tl" href="{TEL}">{PHONE}</a> or email <a class="tl" href="mailto:{EMAIL}">{EMAIL}</a>.</p></noscript>
+    <noscript><style>.jslot{{display:none}}</style><div class="jno"><h2>Send us your request</h2><p><a class="tl" href="{JOBBER_LINK}">Open the request form</a>, call <a class="tl" href="{TEL}">{PHONE}</a> or email <a class="tl" href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></noscript>
     <link rel="stylesheet" href="{JOBBER_CDN}/external/work_request_embed.css">
     <script defer src="{JOBBER_CDN}/static_link/work_request_embed_snippet.js" clienthub_id="{JOBBER_ID}" form_url="https://clienthub.getjobber.com/client_hubs/{JOBBER_HUB}/public/work_request/embedded_work_request_form?form_id={JOBBER_FORM}"></script>
   </div>

@@ -129,7 +129,9 @@ const jobs=$('jobs');
 if(jobs)jobs.addEventListener('click',e=>{const a=e.target.closest('[data-role]');if(a){const s=$('a-role');[...s.options].forEach(o=>{if(o.text===a.dataset.role)s.value=o.text})}});
 /* request page: if Jobber's form never shows up, offer the other ways to reach us */
 const jf=document.querySelector('.jform');
-if(jf){setTimeout(()=>jf.classList.toggle('miss',!jf.querySelector('iframe')),9000);
+if(jf){
+  new MutationObserver(()=>{const f=jf.querySelector('iframe');if(f)f.title='Request service form'}).observe(jf.querySelector('.jslot'),{childList:true});
+  setTimeout(()=>jf.classList.toggle('miss',!jf.querySelector('iframe')),9000);
   /* the FAQ used to live on this page: send old #faq links to the FAQ page */
   if(location.hash==='#faq')location.replace('/faq/')}
 /* FAQ page: highlight the topic you're reading */
