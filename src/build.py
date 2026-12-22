@@ -88,7 +88,6 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/style-options.css"><script src="/assets/style-options.js"></script>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
