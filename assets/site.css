@@ -427,7 +427,7 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 .rq-intro{grid-area:intro}.rq .jform{grid-area:form}.rq-more{grid-area:more}
 /* the Jobber form: our card around their frame, with room held while it loads */
 .jform{background:#fff;color:var(--ink);border-radius:10px;padding:0 clamp(0px,1.4vw,16px) clamp(4px,1vw,12px);min-width:0}
-.jform .jslot:empty,.jform .jobber-spinner{position:relative;min-height:640px}
+.jform .jslot:empty,.jform .jobber-spinner{position:relative}.jform:not(.ready) .jslot{min-height:750px}
 .jform iframe{padding:0;border-radius:6px}
 /* their frame ends with about 48px of blank space under the buttons: trim it to match the sides */
 .jform{overflow:hidden;overflow:clip}.jform .jslot{margin-bottom:-28px}

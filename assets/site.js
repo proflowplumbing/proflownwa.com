@@ -130,7 +130,9 @@ if(jobs)jobs.addEventListener('click',e=>{const a=e.target.closest('[data-role]'
 /* request page: if Jobber's form never shows up, offer the other ways to reach us */
 const jf=document.querySelector('.jform');
 if(jf){
-  new MutationObserver(()=>{const f=jf.querySelector('iframe');if(f)f.title='Request service form'}).observe(jf.querySelector('.jslot'),{childList:true});
+  const slot=jf.querySelector('.jslot');
+  /* 'ready' lets go of the loading height once their form has sized itself, so the card doesn't collapse and jump */
+  new MutationObserver(()=>{const f=jf.querySelector('iframe');if(f)f.title='Request service form';if(parseInt(slot.style.height)>300)jf.classList.add('ready')}).observe(slot,{childList:true,attributes:true,attributeFilter:['style']});
   /* each new page of the form starts at its top, not wherever Next was tapped */
   addEventListener('message',e=>{if(e.origin!=='https://clienthub.getjobber.com'||e.data!=='scrolltop')return;
     const y=jf.getBoundingClientRect().top;if(y<0)scrollTo({top:scrollY+y-84,behavior:calm?'auto':'smooth'})});
