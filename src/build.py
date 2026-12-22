@@ -87,7 +87,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/nav-ideas.css"><script>try{{var k=localStorage.getItem('navidea');if(k===null)k='c';if(k)document.documentElement.dataset.nav=k}}catch(e){{}}</script>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -118,7 +118,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
   <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply</span><span>Arkansas Master Plumber License MP7136</span></div>
 </div></footer>
 <div class="callbar" aria-label="Contact ProFlow"><a class="btn ghost" href="{TEL}" aria-label="Call {PHONE}">{PHONE_IC}<span>{PHONE}</span></a><a class="btn" href="/requestservice/">Request Service</a></div>
-<script src="/assets/area.js" defer></script><script src="/assets/site.js" defer></script>
+<script src="/assets/area.js" defer></script><script src="/assets/site.js" defer></script><script src="/assets/nav-ideas.js" defer></script>
 </body>
 </html>
 '''
