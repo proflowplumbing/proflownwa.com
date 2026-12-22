@@ -165,7 +165,7 @@ def mcloud(key,cls):
     o+=f'<g clip-path="url(#{cw})">'+''.join(f'<circle cx="{x}" cy="{y}" r="{r-h}" fill="#ffffff"/>' for x,y,r in C)+f'<polygon points="{poly}" fill="#ffffff"/></g>'
     return f'<g class="{cls}">{o}</g>'
 
-def scene(mark='/mark.png'):
+def scene(mark='/mark.png', trees=True):
     _n[0]=0
     o=[]
     o.append('<defs>'
@@ -186,9 +186,9 @@ def scene(mark='/mark.png'):
     o.append(f'<path d="M-20 352C120 330 300 250 400 232C450 236 500 290 545 302C580 290 640 272 700 271C780 274 840 292 885 290C960 284 1060 250 1140 243C1240 246 1400 244 1500 234C1600 228 1700 214 1765 212C1880 214 1960 230 2160 252V560H-20Z" fill="url(#sthill1)" stroke="#ffffff" stroke-width="4"/>')
     o.append(f'<path d="M-20 345C150 350 400 360 640 371C760 386 900 400 1000 395C1100 380 1200 356 1300 344C1450 352 1650 366 1800 378C1950 390 2050 398 2160 404V560H-20Z" fill="url(#sthill2)" stroke="#ffffff" stroke-width="4"/>')
     # trees behind everything
-    o.append(ctree('treeL',146,22,370))
-    o.append(ctree('treeM',1395,22,330))
-    o.append(ctree('treeR',2042,20,360))
+    if trees: o.append(ctree('treeL',146,22,370))
+    if trees: o.append(ctree('treeM',1395,22,330))
+    if trees: o.append(ctree('treeR',2042,20,360))
     # house
     o.append(sh('M502 214H546V320H502Z','#ffffff')+sh('M494 206H554V222H494Z','#ffffff'))
     o.append(sh('M212 356H597V556H212Z','#ffffff'))
@@ -205,8 +205,8 @@ def scene(mark='/mark.png'):
     o.append(plant())
     o.append(lobes([(52,546,27),(84,512,29),(130,496,31),(176,501,29),(120,535,32)]))
     o.append(lobes([(140,548,22),(178,535,27),(220,545,24)],'#86bbf2','#5d9de8'))
-    o.append(lobes([(624,485,32),(665,506,28),(693,537,24),(640,522,30)]))
-    o.append(lobes([(543,540,24),(583,528,30),(635,545,22)],'#86bbf2','#5d9de8'))
+    if trees: o.append(lobes([(624,485,32),(665,506,28),(693,537,24),(640,522,30)]))
+    if trees: o.append(lobes([(543,540,24),(583,528,30),(635,545,22)],'#86bbf2','#5d9de8'))
     # street lamp
     o.append(f'<circle cx="1290" cy="400" r="46" fill="url(#stglow)"/>')
     o.append(ln('M1340 548V400Q1340 352 1306 352Q1290 352 1290 372',6))

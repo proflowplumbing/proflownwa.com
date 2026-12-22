@@ -4,7 +4,7 @@ Run from the repo root:  python3 src/build.py
 It writes index.html and one folder per page (residential/index.html, ...).
 Edit the page text here (or the partials), never the generated HTML.
 """
-import street
+import math, street
 import areamap
 import json, os, re, sys, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,6 +50,21 @@ _strip = lambda h: re.sub(r'<[^>]+>', '', h).replace('&amp;', '&').replace('&#82
 
 def faq_ld(items):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": _strip(q), "acceptedAnswer": {"@type": "Answer", "text": _strip(a)}} for q, a in items]}
+
+
+def lean_clip(cid, w, h, rad=16):
+    """Clip shape for a w x h photo: the left side leans 13 degrees like the logo, corners stay round."""
+    pts = [(h * math.tan(math.radians(13)), 0), (w, 0), (w, h), (0, h)]
+    d = ''
+    for i, (x, y) in enumerate(pts):
+        a, b = (((ax - x) * rad / math.hypot(ax - x, ay - y) + x, (ay - y) * rad / math.hypot(ax - x, ay - y) + y)
+                for ax, ay in (pts[i - 1], pts[(i + 1) % 4]))
+        d += f'{"L" if d else "M"}{a[0]/w:.4f} {a[1]/h:.4f}Q{x/w:.4f} {y/h:.4f} {b[0]/w:.4f} {b[1]/h:.4f}'
+    return f'<clipPath id="{cid}" clipPathUnits="objectBoundingBox"><path d="{d}Z"/></clipPath>'
+
+
+LEANS = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
+         + lean_clip('lean65', 624, 520) + lean_clip('lean32', 624, 416) + lean_clip('lean43', 596, 447) + '</defs></svg>')
 
 
 def page(path, title, desc, body, schema=None, robots=None, h1=None):
@@ -117,6 +132,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
   </div>
   <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply</span><span>Arkansas Master Plumber License MP7136</span></div>
 </div></footer>
+{LEANS}
 <div class="callbar" aria-label="Contact ProFlow"><a class="btn ghost" href="{TEL}" aria-label="Call {PHONE}">{PHONE_IC}<span>{PHONE}</span></a><a class="btn" href="/requestservice/">Request Service</a></div>
 <script src="/assets/area.js" defer></script><script src="/assets/site.js" defer></script>
 </body>
@@ -126,6 +142,15 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
 
 def photo(label, cls=''):
     return f'<div class="photo {cls}"><span class="ph">Photo: {label}</span></div>'
+
+
+ART = {'house': '36 172 738 492', 'market': '1380 172 738 492', 'van': '652 226 588 441'}
+
+
+def art(kind, label):
+    """A close crop of the street drawing, standing in until there's a real photo for this spot."""
+    return (f'<div class="photo art"><svg viewBox="{ART[kind]}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{label}">'
+            + '\n'.join(p for p in street.scene(trees=kind != 'van').split('\n') if kind == 'van' or not ('class="truck"' in p or 'class="drift' in p)) + '</svg></div>')
 
 
 def picture(name, alt, pos='50% 50%', cls='', eager=False, w=2496, h=1664):
@@ -262,13 +287,15 @@ home = f'''<section class="hero"><div class="wrap hgrid">
   {REVIEWS}
 </div></section>
 
-<section class="band areas"><div class="wrap tease">
-  <div>
+<section class="band areas"><div class="wrap agrid">
+  <div class="acopy">
     <h2>Serving all of Northwest Arkansas</h2>
-    <p class="mute" style="margin-top:14px">From Bella Vista to Farmington and out to Siloam Springs, ProFlow covers every town in Benton and Washington counties.</p>
-    <p style="margin-top:18px"><a class="textlink" href="/service-areas/">See the full service area</a></p>
+    <p class="mute">From Bella Vista to Farmington and out to Siloam Springs, ProFlow covers every town in Benton and Washington counties.</p>
+    {ZIPFORM}
   </div>
-  {ZIPFORM}
+  <div class="amap" id="amap">
+    {areamap.svg()}
+  </div>
 </div></section>
 {cta_band('Need a plumber? We make it easy.', 'Call or send a quick request and we\'ll get you on the schedule, usually within a couple of days.')}
 '''
@@ -281,7 +308,7 @@ residential = f'''<section class="hero phero"><div class="wrap hgrid">
     <p class="lede">Leaks, clogs, water heaters and full kitchen or bath remodels. Most service calls are scheduled within a couple of days, and you get a straight quote before any work starts.</p>
     {ctas('/requestservice/')}
   </div>
-  {photo('Austin at work in a customer\'s home')}
+  {art('house', 'Illustrated Northwest Arkansas home with the water main running under the street')}
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -299,13 +326,6 @@ residential = f'''<section class="hero phero"><div class="wrap hgrid">
   <figure class="pull"><svg class="qm" width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M0 26V15C0 6.5 4.6 1.4 12.6 0l1.6 3.6C9.5 5 7.4 8 7.2 11.6H13V26zm20 0V15c0-8.5 4.6-13.6 12.6-15l1.4 3.6C29.5 5 27.4 8 27.2 11.6H33V26z" fill="currentColor"/></svg><blockquote>Great company. Austin shows up when he says he’ll be there and will fix your problem fast and efficiently. Highly recommend!</blockquote><figcaption><b>Mark B.</b> Facebook review</figcaption></figure>
 </div></section>
 
-<section class="band howto"><div class="wrap">
-  <h2 style="max-width:16em">How a service call works</h2>
-  {steps_html(STEPS)}
-</div>
-{STREET}
-</section>
-
 {faq_band('Home plumbing questions', RES_FAQ)}
 {cta_band('Need a plumber at home?', 'Tell us what\'s going on and we\'ll get you on the schedule, usually within a couple of days.', '/requestservice/')}
 '''
@@ -318,7 +338,7 @@ commercial = f'''<section class="hero phero"><div class="wrap hgrid">
     <p class="lede">Service and installs for shops, offices and restaurants, plus the plumbing for new spaces as NWA keeps growing. We work to your schedule and your general contractor's.</p>
     {ctas('/requestservice/', 'Get a quote')}
   </div>
-  {photo('ProFlow crew on a commercial build-out')}
+  {art('market', 'Illustrated Main Street shop with the water main running under the street')}
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -370,7 +390,7 @@ about = f'''<section class="band abt"><div class="wrap about">
     <p class="mute">Austin has been a licensed plumber since 2018. He spent more than five years as a journeyman before starting ProFlow, and he now holds an Arkansas master plumber license, the highest level the state issues.</p>
     {ctas()}
   </div>
-  {photo('Austin Stamps, owner and master plumber')}
+  {art('van', 'Illustrated ProFlow van on a Northwest Arkansas street')}
 </div></section>
 <section class="band areas"><div class="wrap">
   <div class="head"><h2>What you can count on</h2><p class="mute">The same standards on every job, from a single faucet to a full build-out.</p></div>
@@ -382,10 +402,6 @@ about = f'''<section class="band abt"><div class="wrap about">
     <div><span class="cic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.9 4.9 4.9 1.9-4.9 1.9L11 17.1l-1.9-4.9-4.9-1.9 4.9-1.9z"/><path d="M18.5 15l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg></span><b>Clean job sites</b><span>We protect floors, test our work and haul off the mess.</span></div>
     <div><span class="cic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><b>Local to Northwest Arkansas</b><span>Based in Springdale since 2023, serving every town in Benton and Washington counties.</span></div>
   </div>
-</div></section>
-<section class="band"><div class="wrap">
-  <div class="head"><h2>The crew</h2><p class="mute">The faces behind ProFlow.</p></div>
-  <div class="quotes">{photo('the ProFlow crew with the truck')}{photo('a tech on a job, in ProFlow shirts')}</div>
 </div></section>
 <section class="band areas" id="reviews"><div class="wrap">
   <div class="head"><h2>What customers are saying</h2><p class="mute">Real reviews from ProFlow's Facebook page.</p></div>

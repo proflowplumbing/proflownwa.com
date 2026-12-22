@@ -578,3 +578,45 @@ input[type=file]:hover::file-selector-button{background:var(--blue);color:#fff}
   .faqnav a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
   .faqnav a.on{border-color:var(--blue)}
 }
+
+/* ---- ideas preview ---- */
+.photo.art{padding:0;background:#eef5fe}.photo.art::before{display:none}.photo.art svg{position:absolute;inset:0;width:100%;height:100%}
+.photo.art .flow{animation:flow 1.6s linear infinite}.photo.art .drift{animation:drift 16s ease-in-out infinite alternate}
+.photo.art .wheel{transform-box:fill-box;transform-origin:center;animation:spin 1.1s linear infinite}
+/* the logo's lean on the hero photo */
+@media(min-width:861px){.hero:not(.phero) .photo{border-radius:0;clip-path:url(#lean65)}.phero .photo{border-radius:0;clip-path:url(#lean32)}.about>.photo{border-radius:0;clip-path:url(#lean43)}}
+/* icon tiles and step numbers lean the same way */
+.sic,.facts .cic,.count .cic,.steps.n .num{position:relative;isolation:isolate;background:none!important}
+.sic::before,.cic::before,.steps.n .num::before{content:"";position:absolute;z-index:-1;inset:0 4px;border-radius:9px;background:#e8f1fe;transform:skewX(-13deg)}
+.svc2 .row .sic::before{background:rgba(77,155,255,.14)}
+.steps.n .num{width:44px;height:38px;line-height:38px}.steps.n .num::before{background:var(--blue);border-radius:8px}
+/* the steps sit on a water line that fills as they come into view */
+.steps.n .step:not(:last-child)::after,.steps.n .step:not(:last-child)::before{content:"";position:absolute;z-index:0;top:16px;left:38px;right:-30px;height:6px;opacity:1;background:#d6e6fd;border-radius:0;transform:none!important;transition:none!important}
+.steps.n .step:not(:last-child)::before{z-index:1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 9px,transparent 9px 22px) 0 50%/22px 2px repeat-x,var(--blue);animation:stflow 1.4s linear infinite}
+@keyframes stflow{to{background-position:22px 50%,0 0}}
+.steps.n .num{z-index:2}
+.steps.n .step.rv:not(:last-child)::before{clip-path:inset(0 100% 0 0)}
+.steps.n .step.rv.in:not(:last-child)::before{clip-path:inset(0);transition:clip-path .45s linear calc(.25s + var(--i)*.45s)!important}
+@media(max-width:860px){
+  .steps.n .step{grid-template-columns:44px minmax(0,1fr)}
+  .steps.n .step:not(:last-child)::after,.steps.n .step:not(:last-child)::before{top:36px;left:19px;right:auto;bottom:-28px;width:6px;height:auto}
+  .steps.n .step:not(:last-child)::before{background:repeating-linear-gradient(180deg,rgba(255,255,255,.75) 0 9px,transparent 9px 22px) 50% 0/2px 22px repeat-y,var(--blue);animation-name:stflowv}
+  .steps.n .step.rv:not(:last-child)::before{clip-path:inset(0 0 100% 0)}
+  .steps.n .step.rv.in:not(:last-child)::before{clip-path:inset(0);transition:clip-path .5s linear .25s!important}
+}
+@keyframes stflowv{to{background-position:50% 22px,0 0}}
+/* the seam between call and request leans toward the one being pointed at */
+.ctas .btn::before,.hd>.btn::before,.hd .phone::before{transition:background .2s,left .28s cubic-bezier(.3,.7,.3,1),right .28s cubic-bezier(.3,.7,.3,1)!important}
+@media(hover:hover) and (min-width:601px){
+  .ctas:has(.btn:first-child:hover) .btn:first-child{--b:-2px}.ctas:has(.btn:first-child:hover) .btn+.btn{--a:14px}
+  .ctas:has(.btn+.btn:hover) .btn:first-child{--b:14px}.ctas:has(.btn+.btn:hover) .btn+.btn{--a:-2px}
+}
+@media(hover:hover) and (min-width:1001px){
+  .hd:has(>.btn:hover) .phone{--b:11px}.hd:has(>.btn:hover)>.btn{--a:-1px}
+  .hd:has(.phone:hover) .phone{--b:-3px}.hd:has(.phone:hover)>.btn{--a:13px}
+}
+/* pages fade into each other and the nav bar stays put */
+@view-transition{navigation:auto}
+header{view-transition-name:pf-nav}.callbar{view-transition-name:pf-bar}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.steps.n .step::before,.photo.art *{animation:none!important}}
