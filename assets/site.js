@@ -131,6 +131,9 @@ if(jobs)jobs.addEventListener('click',e=>{const a=e.target.closest('[data-role]'
 const jf=document.querySelector('.jform');
 if(jf){
   new MutationObserver(()=>{const f=jf.querySelector('iframe');if(f)f.title='Request service form'}).observe(jf.querySelector('.jslot'),{childList:true});
+  /* each new page of the form starts at its top, not wherever Next was tapped */
+  addEventListener('message',e=>{if(e.origin!=='https://clienthub.getjobber.com'||e.data!=='scrolltop')return;
+    const y=jf.getBoundingClientRect().top;if(y<0)scrollTo({top:scrollY+y-84,behavior:calm?'auto':'smooth'})});
   setTimeout(()=>jf.classList.toggle('miss',!jf.querySelector('iframe')),9000);
   /* the FAQ used to live on this page: send old #faq links to the FAQ page */
   if(location.hash==='#faq')location.replace('/faq/')}
