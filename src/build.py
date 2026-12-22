@@ -20,10 +20,10 @@ part = lambda n: open(os.path.join(ROOT, 'src', 'partials', n)).read().strip()
 NAV = [('/service-areas/', 'Service Areas'), ('/about/', 'About'), ('/faq/', 'FAQ'), ('/careers/', 'Careers')]
 # Services menu: (overview page, group label, [(link, title, line, icon path)])
 _I = lambda d: f'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-SVC = [('/residential/', 'For Homes', [
+SVC = [('/residential/', 'Residential', [
           ('/residential/#repairs', 'Repairs & Service', 'Leaks, clogs, water heaters and fixtures', 'M12 3c3.5 4.4 5.5 7.6 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.6 8.5 7.4 12 3z'),
           ('/residential/#remodels', 'Remodels', 'Kitchen and bath, rough-in to final fixture', 'M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2')]),
-       ('/commercial/', 'For Businesses', [
+       ('/commercial/', 'Commercial', [
           ('/commercial/#commercial-service', 'Commercial Service', 'Repairs and scheduled service for businesses', 'M4 21V7l8-4 8 4v14M9 21v-5h6v5M8 10h2M14 10h2M8 13h2M14 13h2M2 21h20'),
           ('/commercial/#tenant-finish-out', 'Tenant Finish-Out', 'Plumbing for new retail, office and restaurant spaces', 'M3 4h18v16H3zM3 9h7v11M10 14h11M15 4v5')])]
 CHEV = '<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -57,11 +57,11 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
     nav = ''.join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in NAV)
     insvc = path in ('/residential/', '/commercial/')
     item = lambda h, t, d, ic: f'<a class="si" href="{h}"><span class="sic">{_I(ic)}</span><span><b>{t}</b><small>{d}</small></span></a>'
-    ddcols = ''.join(f'<div class="ddc"><a class="ddh" href="{o}"{cur(o)}>{g} <span aria-hidden="true">&rarr;</span></a>' + ''.join(item(*x) for x in xs) + '</div>' for o, g, xs in SVC)
+    ddcols = ''.join(f'<div class="ddc"><a class="ddh" href="{o}"{cur(o)}>{g}</a>' + ''.join(item(*x) for x in xs) + '</div>' for o, g, xs in SVC)
     dd = (f'<div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="svcmenu"{" data-current" if insvc else ""}>Services{CHEV}</button>'
           f'<div class="ddp" id="svcmenu"><div class="ddg">{ddcols}</div>'
           f'<div class="ddf"><span>Not sure what you need? Just tell us what\'s going on.</span><a class="textlink" href="/requestservice/">Request Service</a></div></div></div>')
-    mcols = ''.join(f'<p class="mh"><a href="{o}"{cur(o)}>{g}</a></p>' + ''.join(item(*x) for x in xs) for o, g, xs in SVC)
+    mcols = ''.join(f'<div class="mg"><a class="ddh" href="{o}"{cur(o)}>{g}</a>' + ''.join(item(*x) for x in xs) + '</div>' for o, g, xs in SVC)
     name = _strip(h1 or title.split(' | ')[0])
     graph = [BUSINESS, WEBSITE, {"@type": "WebPage", "@id": SITE + path + '#page', "url": SITE + path, "name": _strip(title),
                                  "description": _strip(desc), "isPartOf": {"@id": WEB_ID}, "about": {"@id": BIZ_ID}}]
@@ -100,7 +100,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
 <nav class="mnav" id="mnav" aria-label="Mobile"><div class="mwrap">
-  <p class="mlab">Services</p>{mcols}
+  <div class="mgs">{mcols}</div>
   <div class="mlinks">{nav}</div>
   <div class="mcta">{ctas(label='Request Service')}</div>
 </div></nav>
@@ -110,7 +110,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
 </main>
 <footer class="band"><div class="wrap">
   <div class="ft">
-    <div><img class="fmark" src="/mark.png" alt="ProFlow Plumbing &amp; Supply" width="42" height="42"><p>Residential, remodel and commercial plumbing in Northwest Arkansas.</p></div>
+    <div><img class="fmark" src="/mark.png" alt="ProFlow Plumbing &amp; Supply" width="42" height="42"></div>
     <div><p class="fh">Services</p><ul><li><a href="/residential/">Residential repairs</a></li><li><a href="/residential/#remodels">Remodels</a></li><li><a href="/commercial/">Commercial</a></li><li><a href="/commercial/#tenant-finish-out">Tenant finish-out</a></li></ul></div>
     <div><p class="fh">Company</p><ul><li><a href="/about/">About</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/careers/">Careers</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
     <div><p class="fh">Contact</p><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul><div class="social"><a href="{FB}" aria-label="ProFlow on Facebook" rel="noopener" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a><a href="{IG}" aria-label="ProFlow on Instagram" rel="noopener" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r="1.15" fill="currentColor" stroke="none"/></svg></a></div></div>
