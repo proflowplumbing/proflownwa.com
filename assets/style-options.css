@@ -40,6 +40,13 @@
 @media(min-width:861px) and (max-width:1180px){html[data-hero=a] .hero .cw{display:none}}
 @media(prefers-reduced-motion:reduce){html[data-hero] .hero{position:relative!important}html[data-hero=a] .hero .photo{position:relative!important}}
 
+/* how the page edge meets the photo: 1 straight, 2 small corners like the nav, 3 the big corners */
+html[data-edge="1"] .hero .hgrid>div:first-child,html[data-edge="1"] .abt .about>div:first-child,html[data-edge="1"][data-hero=b] .hero+section{--er:0px}
+html[data-edge="2"] .hero .hgrid>div:first-child,html[data-edge="2"] .abt .about>div:first-child,html[data-edge="2"][data-hero=b] .hero+section{--er:14px}
+@media(max-width:860px){html:is([data-edge="1"],[data-edge="2"]) .hero .hgrid>div:first-child,html:is([data-edge="1"],[data-edge="2"]) .abt .about>div:first-child{border-radius:var(--er) var(--er) 0 0}}
+@media(min-width:861px){html[data-hero=a]:is([data-edge="1"],[data-edge="2"]) .hero .hgrid>div:first-child,html[data-hero=b]:is([data-edge="1"],[data-edge="2"]) .hero+section{border-radius:var(--er) var(--er) 0 0}}
+/* the nav casts a deeper shadow, so it reads as the top layer over photos and the page */
+html:is([data-edge="1"],[data-edge="2"]) .hd{box-shadow:0 0 0 1px rgba(16,18,20,.07),0 2px 6px rgba(16,18,20,.08),0 16px 40px rgba(16,18,20,.2)}
 .sw{position:fixed;z-index:30;right:18px;bottom:14px;display:flex;gap:18px;padding:8px 12px 8px 16px;border-radius:12px;background:#101214;color:#fff;font:600 13px/1 Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
 .sw>div{display:flex;align-items:center;gap:6px}.sw button{border:0;border-radius:7px;min-width:34px;height:32px;padding:0 8px;background:#2a2f37;color:#fff;font:700 13px Montserrat,sans-serif;cursor:pointer}.sw button.on{background:#0a64e6}
-@media(max-width:860px){.sw{display:none}}
+@media(max-width:860px){.sw{right:50%;transform:translateX(50%);bottom:90px}.sw .hs{display:none}}
