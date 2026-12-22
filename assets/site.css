@@ -216,7 +216,7 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(36px,4.6vw,56px);max-width:12.5em}
 .lede{font-size:clamp(17px,1.5vw,19px);color:var(--mute);margin-top:16px;max-width:32em}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.ctas{display:flex;margin-top:26px}
 .tline{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;font-weight:600;font-size:14px;color:var(--mute)}
 .tline span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:8px;vertical-align:1px}
 .eyebrow{display:block;font:700 13px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
@@ -267,8 +267,6 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 .checks li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
 .checks li::before{content:"";flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 12 3.5 3.5L17 9' stroke='%23fff' stroke-width='2.6' fill='none'/%3E%3C/svg%3E") center/100% no-repeat}
 .cta{background:var(--blue);color:#fff}
-.cta .btn{background:#fff;color:#0a3f94;border-color:#fff}
-.cta .btn.ghost{background:transparent;color:#fff;border-color:#fff}
 .cta p{opacity:.92;margin-top:8px;max-width:38em}
 .ctain{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}
 /* home area teaser */
@@ -305,18 +303,26 @@ nav[aria-label=Main]>a:hover,.ddb:hover,.dd.open .ddb,nav[aria-label=Main]>a[ari
 .glide{position:absolute;top:50%;left:0;height:40px;margin-top:-20px;border-radius:8px;background:#f1f3f6;opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.22,.61,.36,1),width .32s cubic-bezier(.22,.61,.36,1),opacity .2s}
 .glide.on{opacity:1}
 .ddb:focus-visible,.menu:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
-/* angled buttons, in the header and the phone call bar: a leaning tile (::before) and a square one (::after) read as one shape
-   with four soft corners. The lean matches the logo: 13 degrees */
-.hd>.btn,.hd .phone,.callbar .btn,.menu{--fill:var(--blue);position:relative;isolation:isolate;border:0;background:none;border-radius:8px}
-.hd .phone,.callbar .ghost{--fill:#e8f1fe;color:var(--ink)}
-.hd>.btn::before,.hd>.btn::after,.hd .phone::before,.callbar .btn::before,.callbar .btn::after,.menu::before,.menu::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;background:var(--fill);transition:background .2s}
-.hd>.btn::before,.callbar .btn::before{left:6px;right:24px;border-radius:7px;transform:skewX(-13deg)}
-.hd>.btn::after,.callbar .btn::after{left:50%;right:0;border-radius:0 8px 8px 0}
-.hd .phone::before{left:4px;right:4px;border-radius:7px;transform:skewX(-13deg)}
-.callbar .ghost::before{left:24px;right:6px}
-.callbar .ghost::after{left:0;right:50%;border-radius:8px 0 0 8px}
-.hd>.btn:hover,.callbar .btn:hover{--fill:#0855c7;filter:none}
-.hd .phone:hover,.callbar .ghost:hover{--fill:#d6e6fd}
+/* angled buttons: the header, the phone call bar and every call + request pair (.ctas). A leaning tile (::before) and a square
+   one (::after) read as one shape with four soft corners; the lean matches the logo, 13 degrees. --a to --d place the two tiles:
+   the default leans on the left, the "left half" set below leans on the right */
+.hd>.btn,.hd .phone,.callbar .btn,.ctas .btn,.menu{--fill:var(--blue);--a:6px;--b:24px;--c:50%;--d:0;--r:0 8px 8px 0;position:relative;isolation:isolate;border:0;background:none;border-radius:8px}
+.callbar .ghost,.ctas .btn:first-child{--a:24px;--b:6px;--c:0;--d:50%;--r:8px 0 0 8px}
+.hd .phone{--a:4px;--b:4px;--c:50%;--d:50%}
+.menu{--a:5px;--b:16px}
+.hd>.btn::before,.hd .phone::before,.callbar .btn::before,.ctas .btn::before,.menu::before{content:"";position:absolute;z-index:-1;inset:0 var(--b) 0 var(--a);border-radius:7px;background:var(--fill);transform:skewX(-13deg);transition:background .2s}
+.hd>.btn::after,.callbar .btn::after,.ctas .btn::after,.menu::after{content:"";position:absolute;z-index:-1;inset:0 var(--d) 0 var(--c);border-radius:var(--r);background:var(--fill);transition:background .2s}
+.hd .phone,.callbar .ghost,.ctas .ghost{--fill:#e8f1fe;color:var(--ink)}
+.hd>.btn:hover,.callbar .btn:hover,.ctas .btn:hover{--fill:#0855c7;filter:none}
+.hd .phone:hover,.callbar .ghost:hover,.ctas .ghost:hover{--fill:#d6e6fd}
+.ctas .btn{min-height:50px;padding:0 24px 0 30px}
+.ctas .btn:first-child{padding:0 30px 0 24px}
+.ctas .btn+.btn{margin-left:-5px}
+.ctas .callb svg{flex:none;width:18px;height:18px;color:var(--blue)}
+/* on the pale sections the call button is white; on the blue banner request is white and call a deeper blue */
+.phero .ctas .ghost,.areas .ctas .ghost{--fill:#fff}.phero .ctas .ghost:hover,.areas .ctas .ghost:hover{--fill:#dfeafd}
+.cta .ctas .btn{--fill:#fff;color:#0a3f94}.cta .ctas .btn:hover{--fill:#e8f1fe}
+.cta .ctas .ghost{--fill:#0750bd;color:#fff}.cta .ctas .ghost:hover{--fill:#06439f}.cta .ctas .callb svg{color:#fff}
 .hd>.btn,.hd .phone{align-self:stretch;margin-block:var(--in);transition:font-size .25s}
 .hd>.btn{min-height:0;margin-left:-1px;padding:0 24px 0 30px}
 header.scrolled .hd>.btn{font-size:14px}
@@ -345,8 +351,6 @@ header.scrolled .phone{gap:8px;font-size:15px}
 .pic svg{transition:transform .25s}
 header.scrolled .pic svg{transform:scale(.85)}
 .menu{display:none;align-self:stretch;width:62px;margin:var(--in) 0;padding:0;cursor:pointer}
-.menu::before{left:5px;right:16px;border-radius:7px;transform:skewX(-13deg)}
-.menu::after{left:50%;right:0;border-radius:0 8px 8px 0}
 .menu span{position:absolute;left:21px;width:22px;height:2.2px;margin-top:calc((var(--hh) - 2*var(--in) - 44px) / 2);border-radius:2px;background:#fff;transition:top .22s ease .2s,transform .25s ease,opacity .15s .2s,margin .25s}
 header.open .menu span{transition:top .22s ease,transform .3s cubic-bezier(.3,1.25,.5,1) .2s,opacity .15s}
 .menu span:nth-child(1){top:15px}.menu span:nth-child(2){top:21px}.menu span:nth-child(3){top:27px}
@@ -362,7 +366,7 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
   :root{--navh:72px}html{scroll-padding-top:78px}
   header{--hh:60px;--in:6px;padding-top:10px}header.scrolled{--hh:54px;--in:5px;padding-top:8px}
   .menu{--fill:#e8f1fe;display:block}.menu span{background:var(--ink)}
-  .hd>.btn{margin-left:auto;padding:0 26px}.hd>.btn::before{left:5px;right:5px}.hd>.btn::after{display:none}
+  .hd>.btn{margin-left:auto;padding:0 26px}.hd>.btn{--a:5px;--b:5px}.hd>.btn::after{display:none}
   .brand img{height:34px}.brand b{font-size:18px}.brand small{font-size:8.5px;letter-spacing:.24em}
   .mnav{display:block;pointer-events:auto;position:absolute;left:var(--gut);right:var(--gut);top:calc(100% + 8px);max-height:calc(100dvh - var(--hdh,72px) - 20px);z-index:8;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(16,18,20,.2);overflow-y:auto;overscroll-behavior:contain;
     visibility:hidden;opacity:0;clip-path:inset(0 0 100% 0);transition:clip-path .45s cubic-bezier(.4,0,.2,1) .05s,opacity .35s ease .12s,visibility 0s .5s}
@@ -467,10 +471,12 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 /* phones: stacked full-width buttons, two-column footer links */
 @media(max-width:600px){
   /* hero and CTA-band buttons sit side by side like the sticky bar: number on the left, request on the right */
-  .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .ctas .btn{min-height:50px;padding:0 10px;gap:7px}
+  .ctas{display:grid;grid-template-columns:1fr 1fr}
+  .ctas .btn{padding:0 8px 0 16px;gap:7px}.ctas .btn:first-child,.ctas .btn.callb{padding:0 12px 0 8px}
   .ctain>.ctas{flex:1 1 100%}
-  .ctas .callb{order:-1}.ctas .callb .cw{display:none}.ctas .callb svg{display:block}
+  /* call sits on the left on phones, like the bar at the bottom, so the two halves swap their leaning side */
+  .ctas .btn.callb{order:-1;margin-left:0;--a:24px;--b:6px;--c:0;--d:50%;--r:8px 0 0 8px}.ctas .callb .cw{display:none}
+  .ctas .reqb:first-child{margin-left:-5px;padding:0 8px 0 16px;--a:6px;--b:24px;--c:50%;--d:0;--r:0 8px 8px 0}
   .ft{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.ft>div:first-child,.ft>div:last-child{grid-column:1/-1}
   .facts{gap:14px}
 }
@@ -488,8 +494,8 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 }
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes fadein{from{opacity:0}}
-.callb svg{display:none;flex:none;width:18px;height:18px}
-@media(max-width:374px){.ctas .btn{font-size:14px;padding:0 6px;gap:5px}.ctas .callb svg{width:16px;height:16px}}
+@media(max-width:374px){.ctas .btn{font-size:14px;gap:5px}.ctas .btn.callb{padding:0 8px 0 4px}.ctas .reqb:first-child{padding:0 2px 0 10px}.ctas .callb svg{width:16px;height:16px}}
+@media(max-width:340px){.ctas .btn{font-size:13px}}
 /* phones: the hero photo leads as a full-bleed strip, so the page opens on a picture, not a wall of text */
 @media(max-width:860px){
   .hero{padding-top:16px}

@@ -141,7 +141,7 @@ def picture(name, alt, pos='50% 50%', cls='', eager=False, w=2496, h=1664):
 
 
 def ctas(quote='/requestservice/', label='Request service'):
-    return f'<div class="ctas"><a class="btn" href="{quote}">{label}</a><a class="btn ghost callb" href="{TEL}" aria-label="Call {PHONE}">{PHONE_IC}<span><span class="cw">Call </span>{PHONE}</span></a></div>'
+    return f'<div class="ctas"><a class="btn reqb" href="{quote}">{label}</a><a class="btn ghost callb" href="{TEL}" aria-label="Call {PHONE}">{PHONE_IC}<span><span class="cw">Call </span>{PHONE}</span></a></div>'
 
 
 def checks(items):
