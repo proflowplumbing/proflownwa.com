@@ -11,7 +11,7 @@ const setMenu=o=>{hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',
 if(mb)mb.addEventListener('click',()=>setMenu(!hd.classList.contains('open')));
 document.querySelectorAll('.mnav .mlab,.mnav .mh,.mnav .si,.mnav .mlinks a,.mnav .mcta .btn').forEach((n,i)=>{n.classList.add('mi');n.style.setProperty('--i',i)});
 matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches&&hd.classList.contains('open'))setMenu(false)});
-/* header shrinks and gains a shadow once the page scrolls */
+/* the header card tightens once the page scrolls */
 const onScroll=()=>hd.classList.toggle('scrolled',scrollY>8);onScroll();addEventListener('scroll',onScroll,{passive:true});
 /* Services dropdown: opens on hover (with a short grace period) or click; Esc / outside click closes */
 const dd=document.querySelector('.dd'),ddb=dd&&dd.querySelector('.ddb');
@@ -25,6 +25,17 @@ if(dd){let t;const set=o=>{clearTimeout(t);dd.classList.toggle('open',o);ddb.set
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){set(false);ddb.focus()}});}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('open')){setMenu(false);mb.focus()}});
 document.querySelectorAll('.mnav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+/* tapping the dimmed page behind the menu closes it */
+hd.addEventListener('click',e=>{if(e.target===hd&&hd.classList.contains('open'))setMenu(false)});
+/* soft tile behind the main links: rests on the current page, slides to the link being pointed at */
+const mn=hd.querySelector('nav[aria-label=Main]');
+if(mn){const g=document.createElement('span');g.className='glide';mn.prepend(g);
+  const ls=[...mn.querySelectorAll(':scope>a,.ddb')],cur=ls.find(l=>l.matches('[aria-current=page],[data-current]'));let at=null;
+  const place=()=>{const t=at||cur;g.classList.toggle('on',!!t);if(t){const r=t.getBoundingClientRect();g.style.width=r.width+'px';g.style.transform=`translateX(${r.left-mn.getBoundingClientRect().left}px)`}};
+  ls.forEach(l=>{const z=l.classList.contains('ddb')?l.parentNode:l;
+    z.addEventListener('mouseenter',()=>{at=l;place()});z.addEventListener('mouseleave',()=>{at=null;setTimeout(()=>{if(!at)place()},120)});
+    l.addEventListener('focus',()=>{at=l;place()});l.addEventListener('blur',()=>{at=null;place()})});
+  place();addEventListener('resize',place);if(document.fonts)document.fonts.ready.then(place)}
 /* the sticky call bar steps aside while a page's own call / request buttons (or a form) are on screen */
 const cbar=document.querySelector('.callbar'),dup=document.querySelectorAll('main .ctas,main form:not(.zip),main .jform');
 if(cbar&&dup.length&&'IntersectionObserver' in window){const on=new Set();

@@ -87,7 +87,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/nav-ideas.css"><script>try{{var k=localStorage.getItem('navidea');if(!k||'bc'.includes(k))k='e';if(k)document.documentElement.dataset.nav=k}}catch(e){{}}</script>
+<link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -118,7 +118,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
   <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply</span><span>Arkansas Master Plumber License MP7136</span></div>
 </div></footer>
 <div class="callbar" aria-label="Contact ProFlow"><a class="btn ghost" href="{TEL}" aria-label="Call {PHONE}">{PHONE_IC}<span>{PHONE}</span></a><a class="btn" href="/requestservice/">Request Service</a></div>
-<script src="/assets/area.js" defer></script><script src="/assets/site.js" defer></script><script src="/assets/nav-ideas.js" defer></script>
+<script src="/assets/area.js" defer></script><script src="/assets/site.js" defer></script>
 </body>
 </html>
 '''
@@ -481,7 +481,7 @@ thanks_apply = f"""<section class="band"><div class="wrap msg">
   <span class="eyebrow">Application sent</span>
   <h1>Thanks for applying.</h1>
   <p class="lede">Your application is on its way to ProFlow. We read every one, and we'll reach out by phone or email if it's a fit.</p>
-  <div class="ctas"><a class="btn" href="/">Back to the home page</a><a class="btn ghost" href="/about/">About ProFlow</a></div>
+  <div class="ctas"><a class="btn" href="/">Back to home</a><a class="btn ghost" href="/about/">About ProFlow</a></div>
 </div></section>"""
 notfound = f"""<section class="band"><div class="wrap msg">
   <span class="eyebrow">Page not found</span>
