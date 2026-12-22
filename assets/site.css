@@ -280,7 +280,9 @@ nav[aria-label=Main]{position:relative;display:flex;align-items:center;gap:2px;m
 nav[aria-label=Main]>a,.ddb{position:relative;z-index:1;text-decoration:none;padding:9px 13px;white-space:nowrap}
 nav[aria-label=Main]>a:hover,.ddb:hover,.dd.open .ddb,nav[aria-label=Main]>a[aria-current=page],.ddb[data-current]{color:var(--blue)}
 /* one soft tile (added by site.js) rests on the current page's link and slides to the one you point at */
-.glide{position:absolute;top:50%;left:0;height:40px;margin-top:-20px;border-radius:8px;background:#f1f3f6;opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.22,.61,.36,1),width .32s cubic-bezier(.22,.61,.36,1),opacity .2s}
+.glide{position:absolute;top:50%;left:0;height:40px;margin-top:-20px;opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.22,.61,.36,1),width .32s cubic-bezier(.22,.61,.36,1),opacity .2s}
+/* the highlight leans 13 degrees like the phone and request buttons beside it */
+.glide::before{content:"";position:absolute;inset:0 5px;border-radius:7px;background:#f1f3f6;transform:skewX(-13deg)}
 .glide.on{opacity:1}
 .ddb:focus-visible,.menu:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
 /* angled buttons: the header, the phone call bar and every call + request pair (.ctas). A leaning tile (::before) and a square
@@ -321,11 +323,11 @@ nav[aria-label=Main]>a:hover,.ddb:hover,.dd.open .ddb,nav[aria-label=Main]>a[ari
 .ddh::after{content:"";width:16px;height:12px;margin-left:9px;background:var(--blue);-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat;transition:transform .25s}
 .ddh::before{content:"";position:absolute;inset:-10px -14px}
 .ddh:hover::after{transform:translateX(4px)}.ddh[aria-current=page]{color:var(--blue)}
-.si{display:flex;gap:13px;align-items:center;padding:13px 14px;border-radius:12px;background:#f4f7fb;text-decoration:none;color:var(--ink);transition:background .2s}
+.si{display:flex;gap:13px;align-items:flex-start;padding:14px;border-radius:12px;background:#f4f7fb;text-decoration:none;color:var(--ink);transition:background .2s}
 .si:hover{background:#e8f1fe}
-.si::after{content:"";flex:none;margin-left:auto;width:15px;height:11px;background:#a3adba;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat;transition:transform .25s,background .2s}
+.si::after{content:"";flex:none;margin:4px 0 0 auto;width:15px;height:11px;background:#a3adba;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat;transition:transform .25s,background .2s}
 .si:hover::after{background:var(--blue);transform:translateX(3px)}
-.sic{flex:none;display:grid;place-items:center;width:28px;height:28px;color:var(--blue)}.sic svg{width:26px;height:26px}
+.sic{flex:none;display:grid;place-items:center;width:28px;height:28px;color:var(--blue)}.si .sic{margin-top:-4px}.sic svg{width:26px;height:26px}
 .si b{display:block;font:700 15px/1.25 Montserrat,sans-serif}
 .si small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--mute);text-wrap:pretty}
 .ddf{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 20px;padding:14px 0 16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
@@ -342,7 +344,7 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 .mnav{display:none}
 @media(max-width:1220px){nav[aria-label=Main]>a,.ddb{padding-inline:9px}.phone{margin-left:12px;padding:0 20px}.hd>.btn{padding:0 18px 0 25px}}
 @media(max-width:1120px){.pic{display:none}.phone{font-size:15px}}
-@media(max-width:1080px){.hd{padding-left:14px}nav[aria-label=Main]{gap:0}nav[aria-label=Main]>a,.ddb{padding-inline:8px}.phone{margin-left:4px;padding:0 17px}.hd>.btn{padding:0 14px 0 20px}}
+@media(max-width:1080px){.glide::before{inset:0 1px}.hd{padding-left:14px}nav[aria-label=Main]{gap:0}nav[aria-label=Main]>a,.ddb{padding-inline:8px}.phone{margin-left:4px;padding:0 17px}.hd>.btn{padding:0 14px 0 20px}}
 @media(max-width:1000px){
   nav[aria-label=Main],.hd>.phone{display:none}
   :root{--navh:66px}html{scroll-padding-top:74px}
@@ -364,16 +366,19 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
   @media(min-width:601px){.mgs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}}
   .mgs{display:grid;gap:18px}
   /* phones: names only, so the whole menu and the call buttons fit on one screen */
-  @media(max-width:600px){.mnav .si{padding:11px 14px}.mnav .si small{display:none}.mnav .si b{font-size:15.5px}}
-  .mlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:16px;padding-top:8px;border-top:1px solid var(--line)}
-  .mlinks a{display:flex;align-items:center;min-height:44px;text-decoration:none;font:600 16.5px Montserrat,sans-serif}
+  @media(max-width:600px){.mnav .si{align-items:center;padding:11px 14px}.mnav .si .sic,.mnav .si::after{margin-top:0}.mnav .si small{display:none}.mnav .si b{font-size:15.5px}}
+  .mlinks{display:flex;justify-content:space-between;margin-top:15px;padding-top:8px;border-top:1px solid var(--line)}
+  .mlinks a{display:flex;align-items:center;min-height:44px;text-decoration:none;font:600 15px Montserrat,sans-serif}
+  .mlinks a{position:relative}.mlinks a::before{content:"";position:absolute;inset:0 -6px}
   .mlinks a[aria-current=page]{color:var(--blue)}
-  @media(min-width:601px){.mlinks{grid-template-columns:repeat(4,auto);justify-content:start;gap:0 36px}}
-  .mcta{margin-top:12px}
+  @media(min-width:601px){.mlinks{justify-content:start;gap:36px}.mlinks a{font-size:16px}}
+  @media(max-width:374px){.mlinks a{font-size:14px}.mnav .si{gap:10px;padding-inline:12px}.mnav .si b{font-size:14.5px}}
+  .mcta .ctas{margin-top:10px}
   body.menu-open{overflow:hidden}
   body.menu-open .callbar{transform:translateY(calc(100% + 40px))}
 }
-@media(max-width:860px){.menu{--fill:var(--blue);margin-left:auto}.menu span{background:#fff}}
+/* alone in the bar the menu button is a plain rounded square; it only leans when it sits beside Request Service */
+@media(max-width:860px){.menu{--fill:var(--blue);--c:0;width:54px;margin-left:auto;--r:8px}.menu::before{display:none}.menu span{left:16px;background:#fff}}
 @media(prefers-reduced-motion:reduce){header,header::before,.hd,.hd .btn,.hd .phone,.pic svg,.brand img,.brand small,.glide,.ddp,.chev,.menu span,.mnav,.mnav .mi{transition:none!important}}
 
 /* request page: what happens next */
