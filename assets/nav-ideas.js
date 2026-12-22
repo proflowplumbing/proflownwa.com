@@ -1,7 +1,7 @@
 /* PREVIEW ONLY: nav bar switcher (A, D and three ways to make the buttons stand out) */
 (()=>{
 const root=document.documentElement,hd=document.querySelector('header'),nav=hd.querySelector('nav[aria-label=Main]'),wide=matchMedia('(min-width:1001px)');
-const names={a:'A',d:'D',e:'E: Framed',f:'F: One angle',g:'G: Outline'};
+const names={a:'A',d:'D',e:'E: Black',h:'E2: Light blue',f:'F',g:'G'};
 const sw=document.createElement('div');sw.className='navsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Compare nav bars');
 for(const k in names){const b=document.createElement('button');b.type='button';b.textContent=names[k];b.dataset.k=k;b.onclick=()=>set(k);sw.append(b)}
 document.body.append(sw);
@@ -24,10 +24,10 @@ addEventListener('resize',place);addEventListener('scroll',()=>{if(!wide.matches
 hd.addEventListener('transitionend',e=>{if(e.target!==glide&&!rail.contains(e.target))place()});
 if(document.fonts)document.fonts.ready.then(place);
 /* a card menu on phones closes when the dimmed page is tapped */
-document.addEventListener('click',e=>{if('adefg'.includes(root.dataset.nav||'-')&&hd.classList.contains('open')&&e.target===hd)document.getElementById('menu').click()});
+document.addEventListener('click',e=>{if('adefgh'.includes(root.dataset.nav||'-')&&hd.classList.contains('open')&&e.target===hd)document.getElementById('menu').click()});
 function set(k){if(k)root.dataset.nav=k;else delete root.dataset.nav;try{localStorage.setItem('navidea',k)}catch(e){}
   sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));place()}
-/* ?nav=a (or d, e, f, g) opens a page on that version */
+/* ?nav=a (or d, e, h, f, g; h is E2) opens a page on that version */
 const q=new URLSearchParams(location.search).get('nav');
 const now=q!==null&&q in names?q:root.dataset.nav;set(now in names?now:'e');
 })();
