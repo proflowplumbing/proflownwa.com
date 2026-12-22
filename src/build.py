@@ -87,7 +87,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/nav-ideas.css"><script>try{{var k=localStorage.getItem('navidea');if(k===null)k='d';if(k)document.documentElement.dataset.nav=k}}catch(e){{}}</script>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/nav-ideas.css"><script>try{{var k=localStorage.getItem('navidea');if(!k||'bc'.includes(k))k='e';if(k)document.documentElement.dataset.nav=k}}catch(e){{}}</script>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>

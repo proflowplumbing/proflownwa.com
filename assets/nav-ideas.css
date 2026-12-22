@@ -1,38 +1,38 @@
-/* PREVIEW ONLY: four nav bar directions, switched by data-nav on <html>. Never merge to main as is. */
+/* PREVIEW ONLY: nav bar directions, switched by data-nav on <html>. Never merge to main as is. */
 :root{--gut:max(5vw,16px,calc((100vw - 1240px) / 2))}
 
 [data-nav] .brand{flex:none}
 @media(max-width:1120px){[data-nav] .hd .phone{font-size:15px}}
 
 /* ============ A: Inset card ============ */
-:is([data-nav=a],[data-nav=d]){--navh:88px;scroll-padding-top:92px}
-:is([data-nav=a],[data-nav=d]) body>header{position:fixed;left:0;right:0;top:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:16px;transition:padding .3s;pointer-events:none}
-:is([data-nav=a],[data-nav=d]) .hd{pointer-events:auto;margin-inline:var(--gut);padding:0 12px 0 20px;height:72px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(16,18,20,.08),0 10px 30px rgba(16,18,20,.07);transition:height .3s,box-shadow .3s}
-:is([data-nav=a],[data-nav=d]) main>section:first-child{border-top:var(--navh) solid transparent}
-:is([data-nav=a],[data-nav=d]) header.scrolled{padding-top:10px}
-:is([data-nav=a],[data-nav=d]) header.scrolled .hd{padding-block:0;height:58px;box-shadow:0 0 0 1px rgba(16,18,20,.08),0 14px 36px rgba(16,18,20,.14)}
-:is([data-nav=a],[data-nav=d]) .hd .btn{border-radius:8px}
-:is([data-nav=a],[data-nav=d]) .ddp{top:calc(100% + 20px)}
-:is([data-nav=a],[data-nav=d]) .ddp::before{top:-22px;height:22px}
-:is([data-nav=a],[data-nav=d]) header.scrolled .ddp{top:calc(100% + 14px)}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]){--navh:88px;scroll-padding-top:92px}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) body>header{position:fixed;left:0;right:0;top:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:16px;transition:padding .3s;pointer-events:none}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .hd{pointer-events:auto;margin-inline:var(--gut);padding:0 12px 0 20px;height:72px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(16,18,20,.08),0 10px 30px rgba(16,18,20,.07);transition:height .3s,box-shadow .3s}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) main>section:first-child{border-top:var(--navh) solid transparent}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) header.scrolled{padding-top:10px}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) header.scrolled .hd{padding-block:0;height:58px;box-shadow:0 0 0 1px rgba(16,18,20,.08),0 14px 36px rgba(16,18,20,.14)}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .hd .btn{border-radius:8px}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .ddp{top:calc(100% + 20px)}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .ddp::before{top:-22px;height:22px}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) header.scrolled .ddp{top:calc(100% + 14px)}
 /* one soft tile slides between the links */
-:is([data-nav=a],[data-nav=d]) nav[aria-label=Main]{position:relative;gap:2px}
-:is([data-nav=a],[data-nav=d]) nav[aria-label=Main]>a,:is([data-nav=a],[data-nav=d]) .ddb{padding:9px 13px;z-index:1}
-:is([data-nav=a],[data-nav=d]) nav[aria-label=Main]>a::after,:is([data-nav=a],[data-nav=d]) .ddb::after{display:none}
-:is([data-nav=a],[data-nav=d]) .glide{position:absolute;top:50%;left:0;height:40px;margin-top:-20px;border-radius:8px;background:#e8f0fd;opacity:0;transition:transform .32s cubic-bezier(.22,.61,.36,1),width .32s cubic-bezier(.22,.61,.36,1),opacity .2s}
-:is([data-nav=a],[data-nav=d]) .glide.on{opacity:1}
-@media(max-width:1120px){:is([data-nav=a],[data-nav=d]) .hd{gap:12px}:is([data-nav=a],[data-nav=d]) nav[aria-label=Main]>a,:is([data-nav=a],[data-nav=d]) .ddb{padding-inline:9px}}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) nav[aria-label=Main]{position:relative;gap:2px}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) nav[aria-label=Main]>a,:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .ddb{padding:9px 13px;z-index:1}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) nav[aria-label=Main]>a::after,:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .ddb::after{display:none}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .glide{position:absolute;top:50%;left:0;height:40px;margin-top:-20px;border-radius:8px;background:#e8f0fd;opacity:0;transition:transform .32s cubic-bezier(.22,.61,.36,1),width .32s cubic-bezier(.22,.61,.36,1),opacity .2s}
+:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .glide.on{opacity:1}
+@media(max-width:1120px){:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .hd{gap:12px}:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) nav[aria-label=Main]>a,:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .ddb{padding-inline:9px}}
 @media(max-width:1000px){
-  :is([data-nav=a],[data-nav=d]){--navh:72px;scroll-padding-top:78px}
-  :is([data-nav=a],[data-nav=d]) body>header{padding-top:10px}
-  :is([data-nav=a],[data-nav=d]) .hd{height:60px;padding:0 12px 0 14px}
-  :is([data-nav=a],[data-nav=d]) header.scrolled{padding-top:8px}:is([data-nav=a],[data-nav=d]) header.scrolled .hd{height:52px}
-  :is([data-nav=a],[data-nav=d]) .mnav{pointer-events:auto;top:calc(100% + 8px);left:var(--gut);right:var(--gut);height:auto;max-height:calc(100dvh - var(--hdh,72px) - 20px);border-radius:14px;box-shadow:0 0 0 1px rgba(16,18,20,.08),0 24px 60px rgba(16,18,20,.2)}
-  :is([data-nav=a],[data-nav=d]) .mwrap{padding:18px 18px 22px}
-  :is([data-nav=a],[data-nav=d]) body>header::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(14,16,19,.45);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
-  :is([data-nav=a],[data-nav=d]) body>header.open::before{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s}
+  :is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]){--navh:72px;scroll-padding-top:78px}
+  :is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) body>header{padding-top:10px}
+  :is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .hd{height:60px;padding:0 12px 0 14px}
+  :is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) header.scrolled{padding-top:8px}:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) header.scrolled .hd{height:52px}
+  :is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .mnav{pointer-events:auto;top:calc(100% + 8px);left:var(--gut);right:var(--gut);height:auto;max-height:calc(100dvh - var(--hdh,72px) - 20px);border-radius:14px;box-shadow:0 0 0 1px rgba(16,18,20,.08),0 24px 60px rgba(16,18,20,.2)}
+  :is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .mwrap{padding:18px 18px 22px}
+  :is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) body>header::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(14,16,19,.45);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+  :is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) body>header.open::before{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s}
 }
-@media(max-width:860px){:is([data-nav=a],[data-nav=d]) .menu{margin-right:-4px}}
+@media(max-width:860px){:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .menu{margin-right:-4px}}
 
 /* ============ B: The line ============ */
 [data-nav=b] body>header{border-bottom-color:transparent;box-shadow:none}
@@ -72,33 +72,72 @@
 @media(max-width:860px){[data-nav=c] .menu{margin-left:auto;background:var(--blue)}}
 
 /* ============ D: A's card with C's angled panels built into its right end ============ */
-[data-nav=d]{--hh:72px;--cut:17px}
-[data-nav=d] header.scrolled{--hh:58px;--cut:14px}
-[data-nav=d] .hd,[data-nav=d] header.scrolled .hd{height:var(--hh);padding-right:0;gap:0;background:linear-gradient(var(--end,var(--blue)),var(--end,var(--blue))) right/20px 100% no-repeat,#fff}
+:is([data-nav=d],[data-nav=g]){--hh:72px;--cut:17px}
+:is([data-nav=d],[data-nav=g]) header.scrolled{--hh:58px;--cut:14px}
+:is([data-nav=d],[data-nav=g]) .hd,:is([data-nav=d],[data-nav=g]) header.scrolled .hd{height:var(--hh);padding-right:0;gap:0;background:linear-gradient(var(--end,var(--blue)),var(--end,var(--blue))) right/20px 100% no-repeat,#fff}
 /* a grey hairline and a softer black keep the card in one piece over the dark sections */
-[data-nav=d] .hd{box-shadow:0 0 0 1px rgba(128,140,158,.3),0 10px 30px rgba(16,18,20,.07)}
-[data-nav=d] header.scrolled .hd{box-shadow:0 0 0 1px rgba(128,140,158,.3),0 14px 36px rgba(16,18,20,.14)}
-[data-nav=d] .hd .phone{align-self:stretch;margin-left:22px;padding:0 calc(var(--cut) + 20px) 0 calc(var(--cut) + 18px);background:#191d24;color:#fff;clip-path:polygon(calc(var(--cut) + 1px) 0,100% 0,100% 100%,1px 100%);transition:background .2s}
-[data-nav=d] .hd .phone:hover{background:#2a303a;color:#fff}
-[data-nav=d] .hd .pic{background:none;color:#fff;width:auto;height:auto}
-[data-nav=d] .hd>.btn,[data-nav=d] header.scrolled .hd>.btn{align-self:stretch;min-height:0;border:0;border-radius:0 14px 14px 0;margin-left:calc(-1*var(--cut) - 2px);padding:0 28px 0 calc(var(--cut) + 24px);clip-path:polygon(calc(var(--cut) + 1px) 0,100% 0,100% 100%,1px 100%);transition:background .2s}
-[data-nav=d] .hd>.btn:hover{filter:none;background:#0855c7}
-@media(max-width:1220px){[data-nav=d] .hd .phone{margin-left:12px;padding-inline:calc(var(--cut) + 10px) calc(var(--cut) + 12px)}[data-nav=d] .hd>.btn,[data-nav=d] header.scrolled .hd>.btn{padding:0 20px 0 calc(var(--cut) + 14px)}[data-nav=d] nav[aria-label=Main]>a,[data-nav=d] .ddb{padding-inline:9px}}
-@media(max-width:1080px){[data-nav=d] .hd{padding-left:14px}[data-nav=d] nav[aria-label=Main]{gap:0}[data-nav=d] nav[aria-label=Main]>a,[data-nav=d] .ddb{padding-inline:8px}[data-nav=d] .hd .phone{margin-left:6px;padding-inline:calc(var(--cut) + 5px) calc(var(--cut) + 7px)}[data-nav=d] .hd>.btn,[data-nav=d] header.scrolled .hd>.btn{padding:0 16px 0 calc(var(--cut) + 9px)}}
+:is([data-nav=d],[data-nav=g]) .hd{box-shadow:0 0 0 1px rgba(128,140,158,.3),0 10px 30px rgba(16,18,20,.07)}
+:is([data-nav=d],[data-nav=g]) header.scrolled .hd{box-shadow:0 0 0 1px rgba(128,140,158,.3),0 14px 36px rgba(16,18,20,.14)}
+:is([data-nav=d],[data-nav=g]) .hd .phone{align-self:stretch;margin-left:22px;padding:0 calc(var(--cut) + 20px) 0 calc(var(--cut) + 18px);background:#191d24;color:#fff;clip-path:polygon(calc(var(--cut) + 1px) 0,100% 0,100% 100%,1px 100%);transition:background .2s}
+:is([data-nav=d],[data-nav=g]) .hd .phone:hover{background:#2a303a;color:#fff}
+:is([data-nav=d],[data-nav=g]) .hd .pic{background:none;color:#fff;width:auto;height:auto}
+:is([data-nav=d],[data-nav=g]) .hd>.btn,:is([data-nav=d],[data-nav=g]) header.scrolled .hd>.btn{align-self:stretch;min-height:0;border:0;border-radius:0 14px 14px 0;margin-left:calc(-1*var(--cut) - 2px);padding:0 28px 0 calc(var(--cut) + 24px);clip-path:polygon(calc(var(--cut) + 1px) 0,100% 0,100% 100%,1px 100%);transition:background .2s}
+:is([data-nav=d],[data-nav=g]) .hd>.btn:hover{filter:none;background:#0855c7}
+@media(max-width:1220px){:is([data-nav=d],[data-nav=g]) .hd .phone{margin-left:12px;padding-inline:calc(var(--cut) + 10px) calc(var(--cut) + 12px)}:is([data-nav=d],[data-nav=g]) .hd>.btn,:is([data-nav=d],[data-nav=g]) header.scrolled .hd>.btn{padding:0 20px 0 calc(var(--cut) + 14px)}:is([data-nav=d],[data-nav=g]) nav[aria-label=Main]>a,:is([data-nav=d],[data-nav=g]) .ddb{padding-inline:9px}}
+@media(max-width:1080px){:is([data-nav=d],[data-nav=g]) .hd{padding-left:14px}:is([data-nav=d],[data-nav=g]) nav[aria-label=Main]{gap:0}:is([data-nav=d],[data-nav=g]) nav[aria-label=Main]>a,:is([data-nav=d],[data-nav=g]) .ddb{padding-inline:8px}:is([data-nav=d],[data-nav=g]) .hd .phone{margin-left:6px;padding-inline:calc(var(--cut) + 5px) calc(var(--cut) + 7px)}:is([data-nav=d],[data-nav=g]) .hd>.btn,:is([data-nav=d],[data-nav=g]) header.scrolled .hd>.btn{padding:0 16px 0 calc(var(--cut) + 9px)}}
 @media(max-width:1000px){
-  [data-nav=d]{--hh:60px;--cut:14px;--end:#191d24}[data-nav=d] header.scrolled{--hh:52px;--cut:12px}
-  [data-nav=d] .hd>.btn,[data-nav=d] header.scrolled .hd>.btn{margin-left:auto;border-radius:0;padding:0 calc(var(--cut) + 18px)}
-  [data-nav=d] .menu{align-self:stretch;height:auto;width:calc(var(--cut) + 62px);margin:0 0 0 calc(-1*var(--cut) - 2px);border-radius:0 14px 14px 0;background:#191d24;clip-path:polygon(calc(var(--cut) + 1px) 0,100% 0,100% 100%,1px 100%)}
-  [data-nav=d] .menu span{left:calc(var(--cut) + 16px);right:auto;width:24px;background:#fff;margin-top:calc((var(--hh) - 44px)/2);transition:top .22s ease .2s,transform .25s ease,opacity .15s .2s,margin .25s}
+  :is([data-nav=d],[data-nav=g]){--hh:60px;--cut:14px;--end:#191d24}:is([data-nav=d],[data-nav=g]) header.scrolled{--hh:52px;--cut:12px}
+  :is([data-nav=d],[data-nav=g]) .hd>.btn,:is([data-nav=d],[data-nav=g]) header.scrolled .hd>.btn{margin-left:auto;border-radius:0;padding:0 calc(var(--cut) + 18px)}
+  :is([data-nav=d],[data-nav=g]) .menu{align-self:stretch;height:auto;width:calc(var(--cut) + 62px);margin:0 0 0 calc(-1*var(--cut) - 2px);border-radius:0 14px 14px 0;background:#191d24;clip-path:polygon(calc(var(--cut) + 1px) 0,100% 0,100% 100%,1px 100%)}
+  :is([data-nav=d],[data-nav=g]) .menu span{left:calc(var(--cut) + 16px);right:auto;width:24px;background:#fff;margin-top:calc((var(--hh) - 44px)/2);transition:top .22s ease .2s,transform .25s ease,opacity .15s .2s,margin .25s}
 }
-@media(max-width:860px){[data-nav=d]{--end:var(--blue)}[data-nav=d] .menu{margin:0 0 0 auto;background:var(--blue)}}
+@media(max-width:860px){:is([data-nav=d],[data-nav=g]){--end:var(--blue)}:is([data-nav=d],[data-nav=g]) .menu{margin:0 0 0 auto;background:var(--blue)}}
+
+/* ============ G: D with a white outline all the way around ============ */
+[data-nav=g] .hd{box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(16,18,20,.1),0 10px 30px rgba(16,18,20,.1)}
+[data-nav=g] header.scrolled .hd{box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(16,18,20,.1),0 14px 36px rgba(16,18,20,.18)}
+[data-nav=g] .hd>.btn,[data-nav=g] header.scrolled .hd>.btn{clip-path:polygon(calc(var(--cut) + 5px) 0,100% 0,100% 100%,5px 100%)}
+[data-nav=g] .hd .phone{clip-path:polygon(calc(var(--cut) + 1px) 0,100% 0,calc(100% - var(--cut)) 100%,1px 100%)}
+@media(max-width:1000px){[data-nav=g] .menu{clip-path:polygon(calc(var(--cut) + 5px) 0,100% 0,100% 100%,5px 100%)}}
+
+/* ============ E + F: angled buttons set inside the white card ============ */
+:is([data-nav=e],[data-nav=f]){--hh:72px;--in:7px}
+:is([data-nav=e],[data-nav=f]) header.scrolled{--hh:60px;--in:6px}
+:is([data-nav=e],[data-nav=f]) .hd,:is([data-nav=e],[data-nav=f]) header.scrolled .hd{height:var(--hh);padding-right:var(--in);gap:0}
+:is([data-nav=e],[data-nav=f]) .hd>.btn,:is([data-nav=e],[data-nav=f]) header.scrolled .hd>.btn{position:relative;isolation:isolate;align-self:stretch;margin:var(--in) 0 var(--in) 12px;min-height:0;border:0;background:none;border-radius:8px;padding:0 24px 0 30px}
+/* a leaning tile for the left edge and a square one for the right edge make one shape with four soft corners */
+:is([data-nav=e],[data-nav=f]) .hd>.btn::before,:is([data-nav=e],[data-nav=f]) .hd>.btn::after,[data-nav=e] .hd .phone::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;background:var(--blue);transition:background .2s}
+:is([data-nav=e],[data-nav=f]) .hd>.btn::before{left:6px;right:24px;border-radius:7px;transform:skewX(-13deg)}
+:is([data-nav=e],[data-nav=f]) .hd>.btn::after{left:50%;right:0;border-radius:0 8px 8px 0}
+:is([data-nav=e],[data-nav=f]) .hd>.btn:hover{filter:none}
+:is([data-nav=e],[data-nav=f]) .hd>.btn:hover::before,:is([data-nav=e],[data-nav=f]) .hd>.btn:hover::after{background:#0855c7}
+[data-nav=e] .hd .phone{position:relative;isolation:isolate;align-self:stretch;margin:var(--in) 0 var(--in) 24px;padding:0 26px;color:#fff}
+[data-nav=e] .hd .phone::before{left:4px;right:4px;border-radius:7px;transform:skewX(-13deg);background:#14171c}
+[data-nav=e] .hd .phone:hover::before{background:#2a303a}
+[data-nav=e] .hd .pic{background:none;color:#fff;width:auto;height:auto}
+[data-nav=e] .hd>.btn,[data-nav=e] header.scrolled .hd>.btn{margin-left:-1px}
+[data-nav=f] .hd .phone{margin-left:22px}
+[data-nav=f] .pic{border-radius:9px;transform:skewX(-13deg)}[data-nav=f] .pic svg{transform:skewX(13deg)}[data-nav=f] header.scrolled .pic svg{transform:skewX(13deg) scale(.85)}
+@media(max-width:1220px){[data-nav=e] .hd .phone{margin-left:12px;padding:0 20px}[data-nav=f] .hd .phone{margin-left:12px}:is([data-nav=e],[data-nav=f]) nav[aria-label=Main]>a,:is([data-nav=e],[data-nav=f]) .ddb{padding-inline:9px}:is([data-nav=e],[data-nav=f]) .hd>.btn,:is([data-nav=e],[data-nav=f]) header.scrolled .hd>.btn{padding:0 18px 0 25px}}
+@media(max-width:1080px){:is([data-nav=e],[data-nav=f]) .hd{padding-left:14px}:is([data-nav=e],[data-nav=f]) nav[aria-label=Main]{gap:0}:is([data-nav=e],[data-nav=f]) nav[aria-label=Main]>a,:is([data-nav=e],[data-nav=f]) .ddb{padding-inline:8px}[data-nav=e] .hd .phone{margin-left:4px;padding:0 17px}:is([data-nav=e],[data-nav=f]) .hd>.btn,:is([data-nav=e],[data-nav=f]) header.scrolled .hd>.btn{padding:0 14px 0 20px}[data-nav=f] .hd>.btn,[data-nav=f] header.scrolled .hd>.btn{margin-left:8px}}
+@media(max-width:1000px){
+  :is([data-nav=e],[data-nav=f]){--hh:60px;--in:6px}:is([data-nav=e],[data-nav=f]) header.scrolled{--hh:54px;--in:5px}
+  :is([data-nav=e],[data-nav=f]) .hd>.btn,:is([data-nav=e],[data-nav=f]) header.scrolled .hd>.btn{margin-left:auto;padding:0 26px}
+  :is([data-nav=e],[data-nav=f]) .hd>.btn::before{left:5px;right:5px}:is([data-nav=e],[data-nav=f]) .hd>.btn::after{display:none}
+  :is([data-nav=e],[data-nav=f]) .menu{isolation:isolate;align-self:stretch;height:auto;width:62px;margin:var(--in) 0;background:none}
+  :is([data-nav=e],[data-nav=f]) .menu::before,:is([data-nav=e],[data-nav=f]) .menu::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;background:#14171c}
+  :is([data-nav=e],[data-nav=f]) .menu::before{left:5px;right:16px;border-radius:7px;transform:skewX(-13deg)}
+  :is([data-nav=e],[data-nav=f]) .menu::after{left:50%;right:0;border-radius:0 8px 8px 0}
+  :is([data-nav=e],[data-nav=f]) .menu span{left:21px;right:auto;width:22px;background:#fff;margin-top:calc((var(--hh) - 2*var(--in) - 44px)/2);transition:top .22s ease .2s,transform .25s ease,opacity .15s .2s,margin .25s}
+}
+@media(max-width:860px){:is([data-nav=e],[data-nav=f]) .menu{margin-left:auto;margin-right:0}:is([data-nav=e],[data-nav=f]) .menu::before,:is([data-nav=e],[data-nav=f]) .menu::after{background:var(--blue)}}
 
 .glide,.rail{pointer-events:none}
-html:not([data-nav=a],[data-nav=d]) .glide,html:not([data-nav=b]) .rail{display:none}
+html:not([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .glide,html:not([data-nav=b]) .rail{display:none}
 @media(prefers-reduced-motion:reduce){[data-nav] .glide,[data-nav] .rail i,[data-nav] .hd,[data-nav] body>header,[data-nav] body>header::before{transition:none!important}}
 
 /* phones: the card menu fits its buttons without scrolling on most screens */
-@media(max-width:1000px){:is([data-nav=a],[data-nav=d]) .mwrap{padding-bottom:18px}:is([data-nav=a],[data-nav=d]) .mnav .si{padding-block:6px}:is([data-nav=a],[data-nav=d]) .mh{margin-top:10px}:is([data-nav=a],[data-nav=d]) .mlinks{margin-top:10px}:is([data-nav=a],[data-nav=d]) .mlinks a{min-height:46px}:is([data-nav=a],[data-nav=d]) .mcta{margin-top:16px}:is([data-nav=a],[data-nav=d]) .mcta .btn{min-height:48px}}
+@media(max-width:1000px){:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .mwrap{padding-bottom:18px}:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .mnav .si{padding-block:6px}:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .mh{margin-top:10px}:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .mlinks{margin-top:10px}:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .mlinks a{min-height:46px}:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .mcta{margin-top:16px}:is([data-nav=a],[data-nav=d],[data-nav=e],[data-nav=f],[data-nav=g]) .mcta .btn{min-height:48px}}
 
 /* the switcher itself */
 .navsw{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:5px;background:#0e1013;border-radius:12px;box-shadow:0 12px 36px rgba(16,18,20,.3);font:600 14px/1 Inter,system-ui,sans-serif}
