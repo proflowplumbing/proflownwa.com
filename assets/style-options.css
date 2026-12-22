@@ -1,23 +1,34 @@
-/* PREVIEW ONLY: desktop hero A or B, picked with the switcher */
+/* PREVIEW ONLY: desktop hero A1, A2 or B, picked with the switcher */
 @media(min-width:861px){
   html[data-hero] .hero{padding:0}
   html[data-hero] .hero>.wrap{max-width:none}
   html[data-hero] .hero .photo{aspect-ratio:auto!important;border-radius:0}
-  /* A: the phone idea on desktop. The words sit in one low row, so the photo gets nearly all of the first screen */
-  html[data-hero=a] .hero .hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}
-  html[data-hero=a] .hero .photo{order:-1;position:sticky;top:0;flex:none;height:clamp(440px,min(60vw,100svh - 196px),900px);margin-top:calc(-1*var(--navh))}
-  html[data-hero=a] .phero .photo{height:clamp(420px,min(56vw,100svh - 250px),820px)}
-  html[data-hero=a] .hero .photo img{object-position:50% 66%!important}
-  html[data-hero=a] .hero .photo .ph{padding-bottom:28px}
-  html[data-hero=a] .hero .hgrid>div:first-child{position:relative;z-index:1;margin-top:-34px;padding:clamp(34px,3vw,46px) max(5vw,16px,calc((100% - 1240px)/2)) clamp(30px,2.6vw,40px);background:var(--bg);
-    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 clamp(28px,4vw,56px)}
-  html[data-hero=a] .phero .hgrid>div:first-child{background:var(--soft)}
-  html[data-hero=a] .hero .hgrid>div>*{grid-column:1}
-  html[data-hero=a] .hero h1{max-width:none;font-size:clamp(33px,3.3vw,48px)}
-  html[data-hero=a] .phero h1{font-size:clamp(31px,2.9vw,42px)}
-  html[data-hero=a] .hero .lede{max-width:44em;margin-top:12px;font-size:17px;text-wrap:balance}
-  html[data-hero=a] .hero .hgrid>div>.ctas{grid-column:2;grid-row:1/5;align-self:center;margin:0}
-  html[data-hero=a] .hero :is(.hq,.lt){display:none}
+  /* A: the phone idea on desktop. A tall photo, and the page slides up over it */
+  html:is([data-hero=a1],[data-hero=a2]) .hero .hgrid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  html:is([data-hero=a1],[data-hero=a2]) .hero .photo{order:-1;position:sticky;top:0;flex:none;height:clamp(430px,min(60vw,100svh - 212px),900px);margin-top:calc(-1*var(--navh))}
+  html:is([data-hero=a1],[data-hero=a2]) .phero .photo{height:clamp(410px,min(56vw,100svh - 262px),820px)}
+  html:is([data-hero=a1],[data-hero=a2]) .hero .photo img{object-position:50% 66%!important}
+  html:is([data-hero=a1],[data-hero=a2]) .hero .photo .ph{padding-bottom:28px}
+  /* two columns that match every section heading below: 48px apart, the right one starts where those paragraphs start */
+  html:is([data-hero=a1],[data-hero=a2]) .hero .hgrid>div:first-child{position:relative;z-index:1;margin-top:-34px;padding:clamp(34px,3vw,44px) max(5vw,16px,calc((100% - 1240px)/2)) clamp(32px,2.8vw,44px);background:var(--bg);
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 48px}
+  html:is([data-hero=a1],[data-hero=a2]) .phero .hgrid>div:first-child{background:var(--soft)}
+  html:is([data-hero=a1],[data-hero=a2]) .hero h1{max-width:none}
+  html:is([data-hero=a1],[data-hero=a2]) .hero .lede{margin:0;max-width:none;font-size:17px;text-wrap:pretty}
+  html:is([data-hero=a1],[data-hero=a2]) .hero .hgrid>div>.eyebrow{grid-column:1/-1}
+  html:is([data-hero=a1],[data-hero=a2]) .hero :is(.hq,.lt){display:none}
+  /* A1: headline left, text and buttons right */
+  html[data-hero=a1] .hero .hgrid>div:first-child{grid-template-rows:auto auto 1fr}
+  html[data-hero=a1] .hero .hgrid>div>h1{grid-column:1;grid-row:2/4;font-size:clamp(33px,3.55vw,52px)}
+  html[data-hero=a1] .phero .hgrid>div>h1{font-size:clamp(30px,3.1vw,45px)}
+  html[data-hero=a1] .hero .hgrid>div>.lede{grid-column:2;grid-row:2;padding-top:5px;font-size:16.5px;line-height:1.58}
+  @media(min-width:1240px){html[data-hero=a1] .hero .lt{display:inline}}
+  html[data-hero=a1] .hero .hgrid>div>.ctas{grid-column:2;grid-row:3;margin-top:22px}
+  /* A2: headline across, buttons right under it on the left, text beside them */
+  html[data-hero=a2] .hero .hgrid>div>h1{grid-column:1/-1;font-size:clamp(33px,3.5vw,52px)}
+  html[data-hero=a2] .phero .hgrid>div>h1{font-size:clamp(31px,3.05vw,45px)}
+  html[data-hero=a2] .hero .hgrid>div>.ctas{grid-column:1;grid-row:3;margin-top:24px}
+  html[data-hero=a2] .hero .hgrid>div>.lede{grid-column:2;grid-row:3;margin-top:22px}
   /* B: one big photo that stays put while the whole page slides up over it */
   html[data-hero=b] .hero{position:sticky;top:0;border-bottom:0}
   html[data-hero=b] .hero .hgrid{display:block;position:relative;margin-top:calc(-1*var(--navh));height:clamp(600px,min(54vw,100svh - 112px),900px)}
@@ -37,17 +48,9 @@
   html[data-hero=b] .hero .hq,html[data-hero=b] .hero .lt{display:none}
   html[data-hero=b] .phero .ctas .ghost{--fill:#e8f1fe}
 }
-@media(min-width:861px) and (max-width:1180px){html[data-hero=a] .hero .cw{display:none}}
-@media(prefers-reduced-motion:reduce){html[data-hero] .hero{position:relative!important}html[data-hero=a] .hero .photo{position:relative!important}}
+@media(min-width:861px) and (max-width:1180px){html:is([data-hero=a1],[data-hero=a2]) .hero .cw{display:none}}
+@media(prefers-reduced-motion:reduce){html[data-hero] .hero{position:relative!important}html:is([data-hero=a1],[data-hero=a2]) .hero .photo{position:relative!important}}
 
-/* nav buttons: 1 = one loud request button at a time. While the page's own call / request buttons are on screen the pair in the nav
-   goes quiet; it fills back in as they scroll away. 2 = always blue */
-@media(min-width:1001px){
-  html[data-nav="1"] .hd>.btn{transition:font-size .25s,color .3s}
-  html[data-nav="1"] .hd>.btn::before,html[data-nav="1"] .hd>.btn::after,html[data-nav="1"] .hd .phone::before{transition:background .3s,left .28s cubic-bezier(.3,.7,.3,1),right .28s cubic-bezier(.3,.7,.3,1)!important}
-  html[data-nav="1"] body.ctas-in .hd>.btn:not(:hover){--fill:#e8f1fe;color:var(--blue)}
-  html[data-nav="1"] body.ctas-in .hd .phone:not(:hover){--fill:#fff}
-}
 .sw{position:fixed;z-index:30;right:18px;bottom:14px;display:flex;gap:18px;padding:8px 12px 8px 16px;border-radius:12px;background:#101214;color:#fff;font:600 13px/1 Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
 .sw>div{display:flex;align-items:center;gap:6px}.sw button{border:0;border-radius:7px;min-width:34px;height:32px;padding:0 8px;background:#2a2f37;color:#fff;font:700 13px Montserrat,sans-serif;cursor:pointer}.sw button.on{background:#0a64e6}
 @media(max-width:860px){.sw{display:none}}
