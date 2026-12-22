@@ -205,7 +205,7 @@ footer{background:#000;color:#c9d0da;font-size:15px}
 .social a:hover{background:#fff;border-color:#fff;color:#0e1013}
 .legal{border-top:1px solid #23272e;margin-top:32px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px;color:#8b94a1}
 @media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.ft{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.head,.agrid,.about,.cgrid{grid-template-columns:minmax(0,1fr)}.steps,.jobs{grid-template-columns:minmax(0,1fr)}.lockup{max-width:220px}}
+@media(max-width:760px){.head,.agrid,.about,.cgrid{grid-template-columns:minmax(0,1fr)}.steps,.jobs{grid-template-columns:minmax(0,1fr)}.lockup{max-width:220px}.lockup.foot img{width:36px}}
 @media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.svc,.vals,form{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none!important}}
