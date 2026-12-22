@@ -130,7 +130,7 @@ def photo(label, cls=''):
 
 def picture(name, alt, pos='50% 50%', cls='', eager=False, w=2496, h=1664):
     """A real photo in a .photo frame: AVIF/WebP/JPEG at 800-2000px from assets/img/<name>-<w>.<ext>."""
-    sizes = '(max-width:860px) 100vw, 640px'
+    sizes = '(max-width:860px) 145vw, 75vw'   # the frame is nearly square, so a 3:2 photo is drawn wider than the frame
     src = lambda ext: ', '.join(f'/assets/img/{name}-{x}.{ext} {x}w' for x in (800, 1200, 1600, 2000))
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return (f'<div class="photo has-img {cls}"><picture>'
@@ -262,13 +262,15 @@ home = f'''<section class="hero"><div class="wrap hgrid">
   {REVIEWS}
 </div></section>
 
-<section class="band areas"><div class="wrap tease">
-  <div>
+<section class="band areas"><div class="wrap agrid">
+  <div class="acopy">
     <h2>Serving all of Northwest Arkansas</h2>
-    <p class="mute" style="margin-top:14px">From Bella Vista to Farmington and out to Siloam Springs, ProFlow covers every town in Benton and Washington counties.</p>
-    <p style="margin-top:18px"><a class="textlink" href="/service-areas/">See the full service area</a></p>
+    <p class="mute">From Bella Vista to Farmington and out to Siloam Springs, ProFlow covers every town in Benton and Washington counties.</p>
+    {ZIPFORM}
   </div>
-  {ZIPFORM}
+  <div class="amap" id="amap">
+    {areamap.svg()}
+  </div>
 </div></section>
 {cta_band('Need a plumber? We make it easy.', 'Call or send a quick request and we\'ll get you on the schedule, usually within a couple of days.')}
 '''
@@ -277,7 +279,7 @@ home = f'''<section class="hero"><div class="wrap hgrid">
 residential = f'''<section class="hero phero"><div class="wrap hgrid">
   <div>
     <span class="eyebrow">Residential plumbing</span>
-    <h1>Home plumbing repairs and remodels in Northwest Arkansas</h1>
+    <h1>Home plumbing <span class="hl">repairs and remodels</span> in Northwest Arkansas</h1>
     <p class="lede">Leaks, clogs, water heaters and full kitchen or bath remodels. Most service calls are scheduled within a couple of days, and you get a straight quote before any work starts.</p>
     {ctas('/requestservice/')}
   </div>
@@ -314,7 +316,7 @@ residential = f'''<section class="hero phero"><div class="wrap hgrid">
 commercial = f'''<section class="hero phero"><div class="wrap hgrid">
   <div>
     <span class="eyebrow">Commercial plumbing</span>
-    <h1>Commercial plumbing and tenant finish-outs in Northwest Arkansas</h1>
+    <h1>Commercial plumbing and <span class="hl">tenant finish-outs</span> in Northwest Arkansas</h1>
     <p class="lede">Service and installs for shops, offices and restaurants, plus the plumbing for new spaces as NWA keeps growing. We work to your schedule and your general contractor's.</p>
     {ctas('/requestservice/', 'Get a quote')}
   </div>
@@ -349,7 +351,7 @@ commercial = f'''<section class="hero phero"><div class="wrap hgrid">
 areas = f'''<section class="band areas"><div class="wrap agrid">
   <div class="acopy">
     <span class="eyebrow">Service areas</span>
-    <h1 style="font-size:clamp(32px,4vw,48px)">Serving all of Northwest Arkansas</h1>
+    <h1 style="font-size:clamp(32px,4vw,48px)">Serving all of <span class="hl">Northwest Arkansas</span></h1>
     <p class="mute">From Bella Vista to Farmington and out to Siloam Springs, ProFlow covers every town in Benton and Washington counties, up and down the I-49 corridor. We're based in Springdale, right in the middle of it.</p>
     {ZIPFORM}
   </div>
@@ -364,7 +366,7 @@ areas = f'''<section class="band areas"><div class="wrap agrid">
 about = f'''<section class="band abt"><div class="wrap about">
   <div>
     <span class="eyebrow">About ProFlow</span>
-    <h1 style="font-size:clamp(32px,4vw,48px)">A local crew that answers the phone</h1>
+    <h1 style="font-size:clamp(32px,4vw,48px)">A local crew that <span class="hl">answers the phone</span></h1>
     <p class="mute" style="margin-top:16px">ProFlow Plumbing &amp; Supply is a Northwest Arkansas plumbing company built for the way this area is growing: new homes, remodels, and a steady stream of shops, offices and restaurants moving into new spaces. We handle the whole range, from service calls in a single bathroom to commercial build-outs.</p>
     <p class="mute">ProFlow opened its doors in October 2023, based in Springdale and led by Arkansas master plumber Austin Stamps. Customers keep saying the same thing: Austin picks up the phone, shows up when he says he will, and charges a fair price.</p>
     <p class="mute">Austin has been a licensed plumber since 2018. He spent more than five years as a journeyman before starting ProFlow, and he now holds an Arkansas master plumber license, the highest level the state issues.</p>
@@ -385,7 +387,7 @@ about = f'''<section class="band abt"><div class="wrap about">
 </div></section>
 <section class="band"><div class="wrap">
   <div class="head"><h2>The crew</h2><p class="mute">The faces behind ProFlow.</p></div>
-  <div class="quotes">{photo('the ProFlow crew with the truck')}{photo('a tech on a job, in ProFlow shirts')}</div>
+  <div class="crew">{photo('the ProFlow crew with the truck')}{photo('a tech on a job, in ProFlow shirts')}</div>
 </div></section>
 <section class="band areas" id="reviews"><div class="wrap">
   <div class="head"><h2>What customers are saying</h2><p class="mute">Real reviews from ProFlow's Facebook page.</p></div>
@@ -402,7 +404,7 @@ JOBS = [('Journeyman Plumber', 'Lead residential and commercial jobs. Arkansas j
         ('Plumbing Apprentice', "Learn the trade on real jobs. We'll help you work toward your license."),
         ('Service Technician', 'Run service calls across NWA. Clean driving record required.')]
 careers = f'''<section class="band"><div class="wrap">
-  <div class="head"><div><span class="eyebrow">Careers at ProFlow</span><h1 style="font-size:clamp(32px,4vw,48px)">Plumbing jobs in Northwest Arkansas</h1></div><p class="mute">We're growing and looking for people who take pride in clean, code-right work. Experienced or just starting out, we'd like to hear from you.</p></div>
+  <div class="head"><div><span class="eyebrow">Careers at ProFlow</span><h1 style="font-size:clamp(32px,4vw,48px)"><span class="hl">Plumbing jobs</span> in Northwest Arkansas</h1></div><p class="mute">We're growing and looking for people who take pride in clean, code-right work. Experienced or just starting out, we'd like to hear from you.</p></div>
   <h2 class="sr">Open positions</h2>
   <div class="jobs" id="jobs">{''.join(f'<div class="job"><h3>{t}</h3><p>{d}</p><a class="btn ghost" href="#apply" data-role="{t}">Apply</a></div>' for t, d in JOBS)}</div>
 </div></section>

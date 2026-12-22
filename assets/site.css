@@ -578,3 +578,108 @@ input[type=file]:hover::file-selector-button{background:var(--blue);color:#fff}
   .faqnav a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
   .faqnav a.on{border-color:var(--blue)}
 }
+
+/* ======== style pass ======== */
+:root{--rad:16px;--lean:-13deg}
+.photo,.jobs .job,.chk,form.zip,.jform,form.apply{border-radius:var(--rad)}
+.hl{color:var(--blue)}.dark .hl,.rq .hl{color:#4d9bff}
+/* small headings open with the two leaning strokes of the PF mark */
+.eyebrow{display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";flex:none;width:15px;height:13px;margin-left:2px;transform:skewX(var(--lean));background:linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px,currentColor 9px 14px,transparent 14px);border-radius:1px}
+/* links: a drawn arrow that steps forward */
+.textlink::after,.more::after{content:"";display:inline-block;width:15px;height:11px;margin-left:8px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 11' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5.5h12.5M9.5 1.3l4.2 4.2-4.2 4.2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 11' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5.5h12.5M9.5 1.3l4.2 4.2-4.2 4.2'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .25s cubic-bezier(.3,.7,.3,1)}
+.textlink:hover::after,.sc:hover .more::after{transform:translateX(5px)}
+/* three facts: line icons, parted by leaning hairlines */
+.facts .cic{width:auto;height:auto;background:none}.facts .cic svg{width:30px;height:30px}
+@media(min-width:981px){.facts{grid-template-columns:auto 1px auto 1px auto!important;justify-content:space-between}
+  .facts li{position:relative}.facts li+li::before{content:"";position:absolute;left:calc(-1*var(--gapx,56px));top:-4px;bottom:-4px;width:2px;background:#d5deea;transform:skewX(var(--lean))}
+  .facts{display:flex!important;justify-content:space-between}}
+/* homes | businesses: one panel split on the same lean as the call / request buttons */
+.svc2 .sc{background:#171a1f;border:0;border-radius:var(--rad)}
+.svc2 .sc:first-child{background:var(--blue)}
+.svc2 .sc:first-child .mute,.svc2 .sc:first-child ul{color:#e2edff}.svc2 .sc:first-child .more{color:#fff}
+.svc2 .sc:hover{transform:none}
+@media(min-width:861px){
+  .svc2{position:relative;isolation:isolate;overflow:hidden;gap:0;border-radius:20px;background:linear-gradient(90deg,var(--blue) 70%,#1b1f26 70%)}
+  .svc2::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;right:-20%;background:#1b1f26;border-left:9px solid var(--blk);transform:skewX(var(--lean));transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+  .svc2 .sc,.svc2 .sc:first-child{background:none;border-radius:0;padding:44px 40px 40px 44px}
+  .svc2 .sc:first-child{padding-right:76px}.svc2 .sc+.sc{padding-left:84px}
+  .svc2 h3{font-size:30px}
+  .svc2:has(.sc:first-child:hover)::before{transform:translateX(18px) skewX(var(--lean))}
+  .svc2:has(.sc+.sc:hover)::before{transform:translateX(-18px) skewX(var(--lean))}
+}
+@media(max-width:600px){.svc2 .sc:first-child .rows,.svc2 .sc:first-child .row{border-color:rgba(255,255,255,.22)}
+  .svc2 .sc:first-child .row .sic{background:rgba(255,255,255,.16);color:#fff}.svc2 .sc:first-child .row small,.svc2 .sc:first-child .row::after{color:#dbe8ff}}
+/* reviews: big type on the page, no boxes, a leaning hairline between */
+.quotes figure,.areas .quotes figure{background:none;border:0;padding:0;border-radius:0;position:relative}
+.quotes{gap:40px 96px}.quotes blockquote{font-size:clamp(19px,1.9vw,24px);line-height:1.42}
+@media(min-width:761px){.quotes figure+figure::before{content:"";position:absolute;left:-48px;top:4px;bottom:4px;width:2px;background:#d5deea;transform:skewX(-4deg)}}
+/* values: open columns under a rule; the blue tab runs along it on hover */
+.count{gap:36px 32px}.count>div{background:none;border:0;border-radius:0;padding:26px 0 0;position:relative;box-shadow:none!important;transform:none!important}
+.count>div::before,.count>div::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:#d5deea}
+.count>div::after{height:4px;top:-1px;right:auto;width:44px;background:var(--blue);transform:skewX(var(--lean));transform-origin:left;transition:width .45s cubic-bezier(.3,.7,.2,1)}
+@media(hover:hover){.count>div:hover::after{width:100%}}
+.count .cic{width:auto;height:auto;background:none;justify-content:start}.count .cic svg{width:30px;height:30px}
+@media(max-width:600px){.count{gap:0}.count>div{padding:20px 0;grid-template-columns:36px minmax(0,1fr)}.count .cic{justify-content:center}}
+/* FAQ: the plus sits in a leaning tile that fills when the answer is open */
+summary::after{width:34px;height:28px;border-radius:0;background:linear-gradient(var(--blue),var(--blue)) center/12px 2px no-repeat,linear-gradient(var(--blue),var(--blue)) center/2px 12px no-repeat}
+summary{position:relative;isolation:isolate}summary::before{content:"";position:absolute;z-index:-1;right:2px;top:50%;width:30px;height:28px;margin-top:-14px;border-radius:7px;background:#e8f1fe;transform:skewX(var(--lean));transition:background .25s}
+.areas summary::before{background:#fff}
+details[open] summary::before,summary:hover::before{background:var(--blue)}
+details[open] summary::after{background:linear-gradient(#fff,#fff) center/12px 2px no-repeat;transform:none}summary:hover::after{background-image:linear-gradient(#fff,#fff),linear-gradient(#fff,#fff)}
+/* closing band: a blue card that bridges the page and the footer, like the nav card at the top */
+.cta,.rev{--prev:#fff;padding-block:0;background:linear-gradient(var(--prev) 50%,#000 50%)}.areas+.cta,.areas+.rev{--prev:var(--soft)}
+.ctain,.revin{position:relative;isolation:isolate;overflow:hidden;background:var(--blue);border-radius:20px;padding:clamp(32px,5vw,64px) clamp(24px,5vw,64px)}
+.ctain::before,.revin::before{content:"";position:absolute;z-index:-1;right:-30px;top:-46%;height:190%;aspect-ratio:1;background:#fff;opacity:.07;-webkit-mask:url(/mark.png) center/contain no-repeat;mask:url(/mark.png) center/contain no-repeat}
+.ctain h2,.revin h2{font-size:clamp(28px,3.4vw,44px)}
+/* the seam between call and request leans toward the one being pointed at */
+.ctas .btn::before,.hd>.btn::before,.hd .phone::before{transition:background .2s,left .28s cubic-bezier(.3,.7,.3,1),right .28s cubic-bezier(.3,.7,.3,1)!important}
+@media(hover:hover) and (min-width:601px){
+  .ctas:has(.btn:first-child:hover) .btn:first-child{--b:-2px}.ctas:has(.btn:first-child:hover) .btn+.btn{--a:14px}
+  .ctas:has(.btn+.btn:hover) .btn:first-child{--b:14px}.ctas:has(.btn+.btn:hover) .btn+.btn{--a:-2px}
+}
+@media(hover:hover) and (min-width:1001px){
+  .hd:has(>.btn:hover) .phone{--b:11px}.hd:has(>.btn:hover)>.btn{--a:-1px}
+  .hd:has(.phone:hover) .phone{--b:-3px}.hd:has(.phone:hover)>.btn{--a:13px}
+}
+/* pages fade into each other and the nav bar stays put */
+@view-transition{navigation:auto}
+header{view-transition-name:pf-nav}.callbar{view-transition-name:pf-bar}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+::selection{background:var(--blue);color:#fff}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.svc2::before,.count>div::after,.textlink::after,.more::after{transition:none}}
+
+/* page openings: the photo runs to the edges of the screen and up behind the floating nav */
+@media(min-width:861px){
+  .hero,.abt{position:relative;display:grid;align-items:center;min-height:clamp(540px,46vw,740px)}
+  .hero>.wrap,.abt>.wrap{width:100%}
+  .hero .hgrid,.abt .about{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,96px)}
+  .hero .photo,.abt .about>.photo{position:absolute;top:calc(-1*var(--navh));right:0;bottom:0;left:calc(50% + clamp(12px,1.6vw,24px));aspect-ratio:auto!important;border-radius:0 0 0 28px}
+}
+/* phones: the photo stays put and the page slides up over it like a sheet */
+@media(max-width:860px){
+  .hero,.abt{--pad:max(5vw,16px);padding-top:0}
+  .hero .hgrid,.abt .about{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero .photo,.abt .about>.photo{order:-1;position:sticky;top:0;flex:none;aspect-ratio:auto;height:clamp(320px,94vw,440px);margin:calc(-1*var(--navh)) calc(-1*var(--pad)) 0;border-radius:0;padding-bottom:42px}
+  .hero .hgrid>div:first-child,.abt .about>div:first-child{position:relative;z-index:1;margin:-26px calc(-1*var(--pad)) 0;padding:28px var(--pad) 0;border-radius:24px 24px 0 0;background:var(--bg)}
+  .phero .hgrid>div:first-child{background:var(--soft)}
+}
+/* crew photos: a wide and a tall one together; on phones a strip you swipe */
+.crew{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px}.crew .photo{aspect-ratio:auto;height:clamp(300px,33vw,440px)}
+@media(max-width:760px){.crew{display:flex;gap:12px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);scrollbar-width:none}.crew::-webkit-scrollbar{display:none}
+  .crew .photo{flex:0 0 84%;height:auto;aspect-ratio:5/4;scroll-snap-align:start}}
+/* closing card: words left, buttons right */
+.cta p,.rev p{text-wrap:balance}
+@media(min-width:1001px){.ctain{flex-wrap:nowrap}.ctain>div:first-child{max-width:600px}.ctain>.ctas{flex:none;margin:0}}
+/* buttons give a little when pressed */
+.btn{transition:transform .14s}.btn:active{transform:scale(.975)}
+@media(min-width:861px){.hero:not(.phero) .photo img{object-position:84% 62%!important}}
+/* service icons match the other line icons */
+.sic.big{width:auto;height:auto;background:none;justify-content:start;margin-bottom:14px}.sic.big svg{width:36px;height:36px}
+/* the tile behind the nav links leans like the buttons beside it */
+.glide{background:none}.glide::before{content:"";position:absolute;inset:0 3px;border-radius:7px;background:#f1f3f6;transform:skewX(var(--lean))}
+.job .btn{margin-top:10px}
+@media(prefers-reduced-motion:reduce){.hero .photo,.abt .about>.photo{position:relative}.btn,.btn:active{transition:none;transform:none}}
+@media(min-width:861px) and (prefers-reduced-motion:reduce){.hero .photo,.abt .about>.photo{position:absolute}}
+@media(min-width:861px) and (max-width:1150px){.hero:not(.phero) .photo img{object-position:64% 62%!important}}
+@media(max-width:374px){.ctain{padding-inline:14px}}
