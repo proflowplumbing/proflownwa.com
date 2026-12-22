@@ -2,7 +2,7 @@
 (()=>{
 const $=id=>document.getElementById(id);
 /* old one-page links (proflownwa.com/#careers) land on the new pages */
-const old={'#services':'/residential/','#areas':'/service-areas/','#about':'/about/','#reviews':'/about/#reviews','#careers':'/careers/','#apply':'/careers/#apply','#faq':'/request-a-quote/#faq','#contact':'/request-a-quote/'};
+const old={'#services':'/residential/','#areas':'/service-areas/','#about':'/about/','#reviews':'/about/#reviews','#careers':'/careers/','#apply':'/careers/#apply','#faq':'/faq/','#contact':'/requestservice/'};
 if((location.pathname==='/'||location.pathname==='/index.html')&&old[location.hash])location.replace(old[location.hash]);
 /* mobile menu */
 const hd=document.querySelector('header'),mb=$('menu');
@@ -83,7 +83,7 @@ zf.addEventListener('submit',e=>{e.preventDefault();
   const z=zi.value.trim();zr.className='zipres';
   if(!/^\d{5}$/.test(z)){zr.textContent='Enter a 5-digit ZIP code.';zr.classList.add('no');return}
   const t=zips[z];
-  if(t){zr.innerHTML=`Yes! We serve ${t}. Call <a href="tel:+14798715200">479.871.5200</a> or <a href="/request-a-quote/">request service</a>.`;zr.classList.add('yes');
+  if(t){zr.innerHTML=`Yes! We serve ${t}. Call <a href="tel:+14798715200">479.871.5200</a> or <a href="/requestservice/">request service</a>.`;zr.classList.add('yes');
     sendDrop(t)}
   else{zr.innerHTML='That ZIP is outside our usual area, but give us a call at <a href="tel:+14798715200">479.871.5200</a> and we\'ll see what we can do.';zr.classList.add('no')}
 });
@@ -98,7 +98,7 @@ if(lb)lb.addEventListener('click',()=>{const A=window.PFAREA;if(!A)return;
     const kx=Math.cos(la*Math.PI/180);let best=null,bd=1e9;
     for(const[n,a,o]of A.towns){const d=(a-la)**2+((o-lo)*kx)**2;if(d<bd){bd=d;best=n}}
     const miles=Math.sqrt(bd)*69;
-    if(inside){zr.innerHTML=`Yes! You're near ${best}, and we serve your area. Call <a href="tel:+14798715200">479.871.5200</a> or <a href="/request-a-quote/">request service</a>.`;zr.classList.add('yes');sendDrop(best)}
+    if(inside){zr.innerHTML=`Yes! You're near ${best}, and we serve your area. Call <a href="tel:+14798715200">479.871.5200</a> or <a href="/requestservice/">request service</a>.`;zr.classList.add('yes');sendDrop(best)}
     else if(miles<15){zr.innerHTML=`You're just outside our usual area, near ${best}. Give us a call at <a href="tel:+14798715200">479.871.5200</a> and we'll see what we can do.`;zr.classList.add('no')}
     else{zr.innerHTML='Looks like you\'re outside Northwest Arkansas right now. Enter the ZIP code of the property instead.';zr.classList.add('no')}
   },()=>{lb.removeAttribute('aria-busy');zr.textContent='We couldn\'t get your location. Enter your ZIP code instead.';zr.classList.add('no')},{enableHighAccuracy:false,timeout:10000,maximumAge:300000})});

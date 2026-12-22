@@ -60,7 +60,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
     ddcols = ''.join(f'<div class="ddc"><a class="ddh" href="{o}"{cur(o)}>{g} <span aria-hidden="true">&rarr;</span></a>' + ''.join(item(*x) for x in xs) + '</div>' for o, g, xs in SVC)
     dd = (f'<div class="dd"><button class="ddb" type="button" aria-expanded="false" aria-controls="svcmenu"{" data-current" if insvc else ""}>Services{CHEV}</button>'
           f'<div class="ddp" id="svcmenu"><div class="ddg">{ddcols}</div>'
-          f'<div class="ddf"><span>Not sure what you need? Just tell us what\'s going on.</span><a class="textlink" href="/request-a-quote/">Request Service</a></div></div></div>')
+          f'<div class="ddf"><span>Not sure what you need? Just tell us what\'s going on.</span><a class="textlink" href="/requestservice/">Request Service</a></div></div></div>')
     mcols = ''.join(f'<p class="mh"><a href="{o}"{cur(o)}>{g}</a></p>' + ''.join(item(*x) for x in xs) for o, g, xs in SVC)
     name = _strip(h1 or title.split(' | ')[0])
     graph = [BUSINESS, WEBSITE, {"@type": "WebPage", "@id": SITE + path + '#page', "url": SITE + path, "name": _strip(title),
@@ -96,13 +96,13 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
   <a class="brand" href="/" aria-label="ProFlow Plumbing &amp; Supply home"><img src="/mark.png" alt="" width="38" height="38"><span><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></span></a>
   <nav aria-label="Main">{dd}{nav}</nav>
   <a class="phone" href="{TEL}"><span class="pic">{PHONE_IC}</span><span>{PHONE}</span></a>
-  <a class="btn" href="/request-a-quote/">Request Service</a>
+  <a class="btn" href="/requestservice/">Request Service</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
 <nav class="mnav" id="mnav" aria-label="Mobile"><div class="mwrap">
   <p class="mlab">Services</p>{mcols}
   <div class="mlinks">{nav}</div>
-  <div class="mcta"><a class="btn ghost" href="{TEL}">{PHONE_IC}Call {PHONE}</a><a class="btn" href="/request-a-quote/">Request Service</a></div>
+  <div class="mcta"><a class="btn ghost" href="{TEL}">{PHONE_IC}Call {PHONE}</a><a class="btn" href="/requestservice/">Request Service</a></div>
 </div></nav>
 </header>
 <main id="main">
@@ -117,7 +117,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
   </div>
   <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply</span><span>Arkansas Master Plumber License MP7136</span></div>
 </div></footer>
-<div class="callbar" aria-label="Contact ProFlow"><a class="btn ghost" href="{TEL}" aria-label="Call {PHONE}">{PHONE_IC}<span>{PHONE}</span></a><a class="btn" href="/request-a-quote/">Request Service</a></div>
+<div class="callbar" aria-label="Contact ProFlow"><a class="btn ghost" href="{TEL}" aria-label="Call {PHONE}">{PHONE_IC}<span>{PHONE}</span></a><a class="btn" href="/requestservice/">Request Service</a></div>
 <script src="/assets/area.js" defer></script><script src="/assets/site.js" defer></script>
 </body>
 </html>
@@ -140,7 +140,7 @@ def picture(name, alt, pos='50% 50%', cls='', eager=False, w=2496, h=1664):
             '</picture></div>')
 
 
-def ctas(quote='/request-a-quote/', label='Request service'):
+def ctas(quote='/requestservice/', label='Request service'):
     return f'<div class="ctas"><a class="btn" href="{quote}">{label}</a><a class="btn ghost callb" href="{TEL}" aria-label="Call {PHONE}">{PHONE_IC}<span><span class="cw">Call </span>{PHONE}</span></a></div>'
 
 
@@ -159,7 +159,7 @@ def faq_band(title, items, sid='faq'):
 </div></section>'''
 
 
-def cta_band(h, p, quote='/request-a-quote/', label='Request service'):
+def cta_band(h, p, quote='/requestservice/', label='Request service'):
     return f'''<section class="band cta"><div class="wrap ctain">
   <div><h2>{h}</h2><p>{p}</p></div>
   {ctas(quote, label)}
@@ -175,7 +175,7 @@ def rows(g):
 
 
 TBD = lambda t: t   # unconfirmed wording: tracked privately in the 'Site claims to confirm' doc, not marked on the page
-STEPS = [('Request service', f'Call {PHONE} or <a href="/request-a-quote/">request online</a>. Tell us what\'s going on and where{TBD(", and add a photo if you can")}.'),
+STEPS = [('Request service', f'Call {PHONE} or <a href="/requestservice/">request online</a>. Tell us what\'s going on and where{TBD(", and add a photo if you can")}.'),
          ('Get on the schedule fast', f'We\'ll find a time that works for you, usually within a couple of days.{TBD(" You\'ll get a text when we\'re on the way.")}'),
          ('Approve the price first', f'A clear, competitive quote before any work starts{TBD(", right on your phone")}. Nothing happens until you say yes.'),
          ('Fixed, tested, cleaned up', f'We fix it, test it and clean up.{TBD(" Pay by card before we leave, and the receipt lands in your inbox.")}')]
@@ -209,7 +209,7 @@ RES_FAQ = [FAQ_GENERAL[0], FAQ_GENERAL[6], FAQ_GENERAL[1], FAQ_GENERAL[5], ('Do 
 COM_FAQ = [('Do you work with general contractors?', 'Yes. On a tenant finish-out we\'re the plumber on the GC\'s team, and we plan our rough-in and finish visits around their schedule.'), ('Can you work around our business hours?', 'Tell us when the space is open and we\'ll plan service visits to keep the disruption small.'), FAQ_GENERAL[1], FAQ_GENERAL[3], FAQ_GENERAL[2]]
 FAQ_GROUPS = [
     ('scheduling', 'Scheduling and pricing', [FAQ_GENERAL[0], FAQ_GENERAL[6], FAQ_GENERAL[1],
-        ('What should I put in my request?', 'Your name, phone number, address and a quick description of what\'s going on. A photo of the problem helps too. You can <a href="/request-a-quote/">send a request online</a> or call ' + PHONE + '.')]),
+        ('What should I put in my request?', 'Your name, phone number, address and a quick description of what\'s going on. A photo of the problem helps too. You can <a href="/requestservice/">send a request online</a> or call ' + PHONE + '.')]),
     ('services', 'Our services', [FAQ_GENERAL[5], RES_FAQ[4], FAQ_GENERAL[4], COM_FAQ[0], COM_FAQ[1]]),
     ('about', 'About ProFlow', [FAQ_GENERAL[2], FAQ_GENERAL[3],
         ('Are you hiring?', 'We\'re growing and always glad to hear from good plumbers and people who want to learn the trade. See open positions on our <a href="/careers/">careers page</a>.')]),
@@ -279,7 +279,7 @@ residential = f'''<section class="hero phero"><div class="wrap hgrid">
     <span class="eyebrow">Residential plumbing</span>
     <h1>Home plumbing repairs and remodels in Northwest Arkansas</h1>
     <p class="lede">Leaks, clogs, water heaters and full kitchen or bath remodels. Most service calls are scheduled within a couple of days, and you get a straight quote before any work starts.</p>
-    {ctas('/request-a-quote/')}
+    {ctas('/requestservice/')}
   </div>
   {photo('Austin at work in a customer\'s home')}
 </div></section>
@@ -307,7 +307,7 @@ residential = f'''<section class="hero phero"><div class="wrap hgrid">
 </section>
 
 {faq_band('Home plumbing questions', RES_FAQ)}
-{cta_band('Need a plumber at home?', 'Tell us what\'s going on and we\'ll get you on the schedule, usually within a couple of days.', '/request-a-quote/')}
+{cta_band('Need a plumber at home?', 'Tell us what\'s going on and we\'ll get you on the schedule, usually within a couple of days.', '/requestservice/')}
 '''
 
 # ---------------------------------------------------------------- commercial
@@ -316,7 +316,7 @@ commercial = f'''<section class="hero phero"><div class="wrap hgrid">
     <span class="eyebrow">Commercial plumbing</span>
     <h1>Commercial plumbing and tenant finish-outs in Northwest Arkansas</h1>
     <p class="lede">Service and installs for shops, offices and restaurants, plus the plumbing for new spaces as NWA keeps growing. We work to your schedule and your general contractor's.</p>
-    {ctas('/request-a-quote/', 'Get a quote')}
+    {ctas('/requestservice/', 'Get a quote')}
   </div>
   {photo('ProFlow crew on a commercial build-out')}
 </div></section>
@@ -342,7 +342,7 @@ commercial = f'''<section class="hero phero"><div class="wrap hgrid">
   </div>
 </div></section>
 {faq_band('Commercial plumbing questions', COM_FAQ)}
-{cta_band('Planning a build&#8209;out or need service?', 'Send us the address and what you need, and we\'ll come back with a straight quote.', '/request-a-quote/', 'Get a quote')}
+{cta_band('Planning a build&#8209;out or need service?', 'Send us the address and what you need, and we\'ll come back with a straight quote.', '/requestservice/', 'Get a quote')}
 '''
 
 # ---------------------------------------------------------------- service areas
@@ -487,7 +487,7 @@ notfound = f"""<section class="band"><div class="wrap msg">
   <span class="eyebrow">Page not found</span>
   <h1>This page went down the drain.</h1>
   <p class="lede">The link may be old, or the page may have moved. These should get you where you're going:</p>
-  <ul class="nflinks"><li><a href="/residential/">Residential plumbing</a></li><li><a href="/commercial/">Commercial plumbing</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/request-a-quote/">Request service</a></li></ul>
+  <ul class="nflinks"><li><a href="/residential/">Residential plumbing</a></li><li><a href="/commercial/">Commercial plumbing</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/requestservice/">Request service</a></li></ul>
   {ctas()}
 </div></section>"""
 
@@ -509,7 +509,7 @@ PAGES = [
      'Springdale-based plumbing company led by Arkansas master plumber Austin Stamps, serving homes and businesses across Northwest Arkansas since 2023.', about, None, 'About'),
     ('/careers/', 'careers/index.html', 'Plumbing Jobs in Northwest Arkansas | ProFlow',
      'Join the ProFlow crew. Journeyman plumber, apprentice and service technician openings in Northwest Arkansas. Apply online in a few minutes.', careers, None, 'Careers'),
-    ('/request-a-quote/', 'request-a-quote/index.html', 'Request Plumbing Service or a Quote | ProFlow',
+    ('/requestservice/', 'requestservice/index.html', 'Request Plumbing Service or a Quote | ProFlow',
      'Request plumbing service or a quote from ProFlow, or call 479.871.5200. Quick scheduling and up-front pricing across Northwest Arkansas.', quote, None, 'Request service'),
     ('/faq/', 'faq/index.html', 'Plumbing FAQ | ProFlow Plumbing &amp; Supply',
      'Answers about scheduling, pricing, service areas, licensing, remodels and commercial work from ProFlow Plumbing &amp; Supply in Northwest Arkansas.', faqpage, [faq_ld(ALL_FAQ)], 'FAQ'),

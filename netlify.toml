@@ -14,11 +14,20 @@
   status = 301
 [[redirects]]
   from = "/contact"
-  to = "/request-a-quote/"
+  to = "/requestservice/"
   status = 301
 [[redirects]]
   from = "/quote"
-  to = "/request-a-quote/"
+  to = "/requestservice/"
+  status = 301
+
+[[redirects]]
+  from = "/request-a-quote"
+  to = "/requestservice/"
+  status = 301
+[[redirects]]
+  from = "/request-service"
+  to = "/requestservice/"
   status = 301
 
 # Build sources live in the repo but are not part of the website
