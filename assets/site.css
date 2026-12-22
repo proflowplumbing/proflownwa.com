@@ -434,7 +434,7 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 .jmiss{display:none}.jmiss,.jno{padding:24px 20px 20px}
 .jform .tl{color:var(--blue);font-weight:600}
 .jform h2{font-size:24px;margin-bottom:8px}
-.jform.miss:not(:has(iframe)) .jslot{display:none}.jform.miss:not(:has(iframe)) .jmiss{display:block}
+.jform.miss:not(.ready) .jslot{height:0!important;min-height:0;margin:0;overflow:hidden}.jform.miss:not(.ready) .jmiss{display:block}
 .biglab{margin-top:30px;font-size:14px;font-weight:600;color:#a9b1bc}
 .rq .big{margin-top:2px}
 @media(max-width:760px){.rq{grid-template-areas:"intro" "form" "more";grid-template-rows:none;row-gap:28px}.rq .next{margin-top:0}}

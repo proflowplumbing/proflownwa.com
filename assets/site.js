@@ -136,7 +136,7 @@ if(jf){
   /* each new page of the form starts at its top, not wherever Next was tapped */
   addEventListener('message',e=>{if(e.origin!=='https://clienthub.getjobber.com'||e.data!=='scrolltop')return;
     const y=jf.getBoundingClientRect().top;if(y<0)scrollTo({top:scrollY+y-84,behavior:calm?'auto':'smooth'})});
-  setTimeout(()=>jf.classList.toggle('miss',!jf.querySelector('iframe')),9000);
+  setTimeout(()=>jf.classList.add('miss'),9000); /* only shows while the form isn't 'ready' */
   /* the FAQ used to live on this page: send old #faq links to the FAQ page */
   if(location.hash==='#faq')location.replace('/faq/')}
 /* FAQ page: highlight the topic you're reading */
