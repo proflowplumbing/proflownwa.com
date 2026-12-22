@@ -319,7 +319,7 @@ nav[aria-label=Main]>a:hover,.ddb:hover,.dd.open .ddb,nav[aria-label=Main]>a[ari
 .ctas .btn+.btn{margin-left:-5px}
 .ctas .callb svg{flex:none;width:18px;height:18px;color:var(--blue)}
 /* on the pale sections the call button is white; on the blue banner request is white and call a deeper blue */
-.phero .ctas .ghost,.areas .ctas .ghost{--fill:#fff}.phero .ctas .ghost:hover,.areas .ctas .ghost:hover{--fill:#dfeafd}
+.phero .ctas .ghost{--fill:#fff}.phero .ctas .ghost:hover{--fill:#dfeafd}
 .cta .ctas .btn{--fill:#fff;color:#0a3f94}.cta .ctas .btn:hover{--fill:#e8f1fe}
 .rev .btn{--fill:#fff;color:#0a3f94}.rev .btn:hover{--fill:#e8f1fe}
 .job .btn,.rev .btn{padding:0 26px 0 20px}
@@ -511,7 +511,6 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
   .acopy{display:contents}
   .agrid>.amap{order:1;margin-top:22px}
   .acopy .zip{order:2;margin-top:6px}
-  .acopy .ctas{display:none}
 }
 /* home service cards on phones: two tappable service rows instead of the bullet lists */
 .svc2 .rows{display:none}
@@ -529,6 +528,19 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 }
 /* ZIP check fills the column on phones; the input takes the spare width */
 @media(max-width:760px){form.zip{width:auto}.ziprow input{flex:1 1 auto;width:auto}}
+/* service areas page: the card is as wide as the text above it, with the location link up beside the question when there's room */
+.acopy .zip{width:auto}.acopy .ziprow input{flex:1 1 auto;width:auto;min-width:0}
+/* the text sits near the middle of the map; set with margins, not centring, so nothing jumps when the ZIP answer appears */
+@media(min-width:761px) and (max-width:1000px){.agrid>.amap{margin-top:20px}}
+@media(min-width:1081px){
+  .acopy{margin-top:clamp(0px,24vw - 262px,76px)}
+  .acopy .zip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 16px}
+  .acopy .ziprow,.acopy .zipres{grid-column:1/-1}
+  .acopy .ziprow{grid-row:2;margin-top:14px}
+  .acopy .locb{grid-area:1/2;margin:-6px -4px -6px 0}
+}
+/* narrow two-column layouts (tablets): the call button drops the word "Call" so the number stays inside it */
+@media(min-width:601px) and (max-width:920px){.about .ctas .cw{display:none}.about .ctas .btn{padding:0 20px 0 24px}.about .ctas .btn:first-child{padding:0 24px 0 18px}}
 /* real photos: no placeholder mark behind them */
 .photo.has-img{padding:0;background:#dfe5ec}
 .photo.has-img::before{display:none}

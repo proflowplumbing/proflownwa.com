@@ -352,7 +352,6 @@ areas = f'''<section class="band areas"><div class="wrap agrid">
     <h1 style="font-size:clamp(32px,4vw,48px)">Serving all of Northwest Arkansas</h1>
     <p class="mute">From Bella Vista to Farmington and out to Siloam Springs, ProFlow covers every town in Benton and Washington counties, up and down the I-49 corridor. We're based in Springdale, right in the middle of it.</p>
     {ZIPFORM}
-    {ctas()}
   </div>
   <div class="amap" id="amap">
     {areamap.svg()}
