@@ -102,7 +102,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
 <nav class="mnav" id="mnav" aria-label="Mobile"><div class="mwrap">
   <p class="mlab">Services</p>{mcols}
   <div class="mlinks">{nav}</div>
-  <div class="mcta"><a class="btn ghost" href="{TEL}">{PHONE_IC}Call {PHONE}</a><a class="btn" href="/requestservice/">Request Service</a></div>
+  <div class="mcta">{ctas(label='Request Service')}</div>
 </div></nav>
 </header>
 <main id="main">

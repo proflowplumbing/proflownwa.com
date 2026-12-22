@@ -304,14 +304,14 @@ nav[aria-label=Main]>a:hover,.ddb:hover,.dd.open .ddb,nav[aria-label=Main]>a[ari
 .glide.on{opacity:1}
 .ddb:focus-visible,.menu:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
 /* angled buttons: the header, the phone call bar and every call + request pair (.ctas). A leaning tile (::before) and a square
-   one (::after) read as one shape with four soft corners; the lean matches the logo, 13 degrees. --a to --d place the two tiles:
+   one (::after) read as one shape with four soft corners; the lean matches the logo, 13 degrees. --a, --b, --c and --e place the two tiles:
    the default leans on the left, the "left half" set below leans on the right */
-.hd>.btn,.hd .phone,.callbar .btn,.ctas .btn,.menu{--fill:var(--blue);--a:6px;--b:24px;--c:50%;--d:0;--r:0 8px 8px 0;position:relative;isolation:isolate;border:0;background:none;border-radius:8px}
-.callbar .ghost,.ctas .btn:first-child{--a:24px;--b:6px;--c:0;--d:50%;--r:8px 0 0 8px}
-.hd .phone{--a:4px;--b:4px;--c:50%;--d:50%}
+.hd>.btn,.hd .phone,.callbar .btn,.ctas .btn,.menu{--fill:var(--blue);--a:6px;--b:24px;--c:50%;--e:0;--r:0 8px 8px 0;position:relative;isolation:isolate;border:0;background:none;border-radius:8px}
+.callbar .ghost,.ctas .btn:first-child{--a:24px;--b:6px;--c:0;--e:50%;--r:8px 0 0 8px}
+.hd .phone{--a:4px;--b:4px;--c:50%;--e:50%}
 .menu{--a:5px;--b:16px}
 .hd>.btn::before,.hd .phone::before,.callbar .btn::before,.ctas .btn::before,.menu::before{content:"";position:absolute;z-index:-1;inset:0 var(--b) 0 var(--a);border-radius:7px;background:var(--fill);transform:skewX(-13deg);transition:background .2s}
-.hd>.btn::after,.callbar .btn::after,.ctas .btn::after,.menu::after{content:"";position:absolute;z-index:-1;inset:0 var(--d) 0 var(--c);border-radius:var(--r);background:var(--fill);transition:background .2s}
+.hd>.btn::after,.callbar .btn::after,.ctas .btn::after,.menu::after{content:"";position:absolute;z-index:-1;inset:0 var(--e) 0 var(--c);border-radius:var(--r);background:var(--fill);transition:background .2s}
 .hd .phone,.callbar .ghost,.ctas .ghost{--fill:#e8f1fe;color:var(--ink)}
 .hd>.btn:hover,.callbar .btn:hover,.ctas .btn:hover{--fill:#0855c7;filter:none}
 .hd .phone:hover,.callbar .ghost:hover,.ctas .ghost:hover{--fill:#d6e6fd}
@@ -385,7 +385,7 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
   .mlinks a{display:flex;align-items:center;justify-content:space-between;min-height:46px;border-bottom:1px solid var(--line);text-decoration:none;font:600 17px Montserrat,sans-serif}
   .mlinks a::after{content:"\203A";font-size:22px;color:var(--mute)}
   .mlinks a[aria-current=page]{color:var(--blue)}
-  .mcta{display:grid;gap:10px;margin-top:16px}.mcta .btn{min-height:48px}.mcta svg{width:20px;height:20px}
+  .mcta{margin-top:16px}
   body.menu-open{overflow:hidden}
   body.menu-open .callbar{transform:translateY(calc(100% + 40px))}
 }
@@ -475,8 +475,8 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
   .ctas .btn{padding:0 8px 0 16px;gap:7px}.ctas .btn:first-child,.ctas .btn.callb{padding:0 12px 0 8px}
   .ctain>.ctas{flex:1 1 100%}
   /* call sits on the left on phones, like the bar at the bottom, so the two halves swap their leaning side */
-  .ctas .btn.callb{order:-1;margin-left:0;--a:24px;--b:6px;--c:0;--d:50%;--r:8px 0 0 8px}.ctas .callb .cw{display:none}
-  .ctas .reqb:first-child{margin-left:-5px;padding:0 8px 0 16px;--a:6px;--b:24px;--c:50%;--d:0;--r:0 8px 8px 0}
+  .ctas .btn.callb{order:-1;margin-left:0;--a:24px;--b:6px;--c:0;--e:50%;--r:8px 0 0 8px}.ctas .callb .cw{display:none}
+  .ctas .reqb:first-child{margin-left:-5px;padding:0 8px 0 16px;--a:6px;--b:24px;--c:50%;--e:0;--r:0 8px 8px 0}
   .ft{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.ft>div:first-child,.ft>div:last-child{grid-column:1/-1}
   .facts{gap:14px}
 }
@@ -494,7 +494,7 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
 }
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 @keyframes fadein{from{opacity:0}}
-@media(max-width:374px){.ctas .btn{font-size:14px;gap:5px}.ctas .btn.callb{padding:0 8px 0 4px}.ctas .reqb:first-child{padding:0 2px 0 10px}.ctas .callb svg{width:16px;height:16px}}
+@media(max-width:374px){.mcta .ctas{margin-inline:-8px}.ctas .btn{font-size:14px;gap:5px}.ctas .btn.callb{padding:0 8px 0 4px}.ctas .reqb:first-child{padding:0 2px 0 10px}.ctas .callb svg{width:16px;height:16px}}
 @media(max-width:340px){.ctas .btn{font-size:13px}}
 /* phones: the hero photo leads as a full-bleed strip, so the page opens on a picture, not a wall of text */
 @media(max-width:860px){
