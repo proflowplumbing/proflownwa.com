@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(ROOT, 'src'))
 PHONE, TEL = '479.871.5200', 'tel:+14798715200'
 EMAIL = 'info@proflownwa.com'
 FB = 'https://www.facebook.com/p/ProFlow-Plumbing-Solutions-61552983860910/'
+IG = 'https://www.instagram.com/proflow_plumbing_solutions/'
 SITE = 'https://proflownwa.com'
 part = lambda n: open(os.path.join(ROOT, 'src', 'partials', n)).read().strip()
 
@@ -42,7 +43,7 @@ BUSINESS = {"@type": "Plumber", "@id": BIZ_ID, "name": "ProFlow Plumbing & Suppl
             "foundingDate": "2023-10-26",
             "knowsAbout": ["Plumbing repair", "Drain cleaning", "Water heater repair and installation", "Tankless water heaters",
                            "Kitchen and bathroom remodel plumbing", "Commercial plumbing", "Tenant finish-out plumbing", "Backflow", "Gas lines"],
-            "sameAs": [FB]}
+            "sameAs": [FB, IG]}
 WEBSITE = {"@type": "WebSite", "@id": WEB_ID, "url": SITE + '/', "name": "ProFlow Plumbing & Supply", "publisher": {"@id": BIZ_ID}}
 _strip = lambda h: re.sub(r'<[^>]+>', '', h).replace('&amp;', '&').replace('&#8209;', '-')
 
@@ -112,7 +113,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
     <div><div class="lockup foot" role="img" aria-label="ProFlow Plumbing &amp; Supply"><img src="/mark.png" alt=""><b>PROFLOW</b><small>PLUMBING &amp; SUPPLY</small></div><p style="margin-top:14px">Residential, remodel and commercial plumbing in Northwest Arkansas.</p></div>
     <div><p class="fh">Services</p><ul><li><a href="/residential/">Residential repairs</a></li><li><a href="/residential/#remodels">Remodels</a></li><li><a href="/commercial/">Commercial</a></li><li><a href="/commercial/#tenant-finish-out">Tenant finish-out</a></li></ul></div>
     <div><p class="fh">Company</p><ul><li><a href="/about/">About</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/careers/">Careers</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
-    <div><p class="fh">Contact</p><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul><div class="social"><a href="{FB}" aria-label="ProFlow on Facebook" rel="noopener" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a></div></div>
+    <div><p class="fh">Contact</p><ul><li><a href="{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul><div class="social"><a href="{FB}" aria-label="ProFlow on Facebook" rel="noopener" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a><a href="{IG}" aria-label="ProFlow on Instagram" rel="noopener" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.8" cy="7.2" r="1.15" fill="currentColor" stroke="none"/></svg></a></div></div>
   </div>
   <div class="legal"><span>© 2026 ProFlow Plumbing &amp; Supply</span><span>Arkansas Master Plumber License MP7136</span></div>
 </div></footer>
