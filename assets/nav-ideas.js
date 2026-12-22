@@ -1,7 +1,7 @@
-/* PREVIEW ONLY: nav bar switcher (Current / A / B / C) */
+/* PREVIEW ONLY: nav bar switcher (Current / A / B / C / D) */
 (()=>{
 const root=document.documentElement,hd=document.querySelector('header'),nav=hd.querySelector('nav[aria-label=Main]'),wide=matchMedia('(min-width:1001px)');
-const names={'':'Current',a:'A: Card',b:'B: Line',c:'C: Angle'};
+const names={'':'Current',a:'A: Card',b:'B: Line',c:'C: Angle',d:'D: A + C'};
 const sw=document.createElement('div');sw.className='navsw';sw.setAttribute('role','group');sw.setAttribute('aria-label','Compare nav bars');
 for(const k in names){const b=document.createElement('button');b.type='button';b.textContent=names[k];b.dataset.k=k;b.onclick=()=>set(k);sw.append(b)}
 document.body.append(sw);
@@ -24,10 +24,10 @@ addEventListener('resize',place);addEventListener('scroll',()=>{if(!wide.matches
 hd.addEventListener('transitionend',e=>{if(e.target!==glide&&!rail.contains(e.target))place()});
 if(document.fonts)document.fonts.ready.then(place);
 /* a card menu on phones closes when the dimmed page is tapped */
-document.addEventListener('click',e=>{if(root.dataset.nav==='a'&&hd.classList.contains('open')&&e.target===hd)document.getElementById('menu').click()});
+document.addEventListener('click',e=>{if('ad'.includes(root.dataset.nav||'-')&&hd.classList.contains('open')&&e.target===hd)document.getElementById('menu').click()});
 function set(k){if(k)root.dataset.nav=k;else delete root.dataset.nav;try{localStorage.setItem('navidea',k)}catch(e){}
   sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));place()}
-/* ?nav=a (or b, c, empty for the current bar) opens a page on that version */
+/* ?nav=a (or b, c, d, empty for the current bar) opens a page on that version */
 const q=new URLSearchParams(location.search).get('nav');
 set(q!==null&&q in names?q:root.dataset.nav||'');
 })();
