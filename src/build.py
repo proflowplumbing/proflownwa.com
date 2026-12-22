@@ -88,6 +88,7 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/style-options.css"><script src="/assets/style-options.js"></script>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -230,7 +231,7 @@ home = f'''<section class="hero"><div class="wrap hgrid">
   {part('facts.html')}
 </div></section>
 
-<section class="band dark"><div class="wrap">
+<section class="band dark svcs"><div class="wrap">
   <div class="head"><h2>Plumbing for homes and businesses</h2><p class="mute">From a dripping faucet to the rough-in for a new restaurant, one crew handles it. Tell us about the job and we'll give you a straight quote before any work starts.</p></div>
   <div class="svc2">
     <div class="sc">
