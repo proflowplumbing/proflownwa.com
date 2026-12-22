@@ -232,21 +232,15 @@ home = f'''<section class="hero"><div class="wrap hgrid">
 </div></section>
 
 <section class="band dark svcs"><div class="wrap">
-  <div class="head"><h2>Plumbing for homes and businesses</h2><p class="mute">From a dripping faucet to the rough-in for a new restaurant, one crew handles it. Tell us about the job and we'll give you a straight quote before any work starts.</p></div>
+  <h2>Plumbing for homes and businesses</h2>
   <div class="svc2">
     <div class="sc">
-      <h3>Residential</h3><p class="mute">Repairs, service and remodels for homes across NWA.</p>
-      <div class="cols"><div><h4>Repairs and service</h4><ul><li>Leaks, clogs and slow drains</li><li>Water heaters</li><li>Faucets, toilets and fixtures</li></ul></div>
-      <div><h4>Remodels</h4><ul><li>Kitchen and bath rough-in</li><li>Shower and tub installs</li><li>Fixture moves and upgrades</li></ul></div></div>
+      <h3><a href="/residential/" aria-label="Residential plumbing">Residential</a></h3>
       {rows(0)}
-      <a class="more" href="/residential/">Residential plumbing</a>
     </div>
     <div class="sc">
-      <h3>Commercial</h3><p class="mute">Service, installs and build-outs for businesses and new spaces.</p>
-      <div class="cols"><div><h4>Commercial service</h4><ul><li>Restrooms and break rooms</li><li>Commercial water heaters</li><li>Backflow and gas lines</li></ul></div>
-      <div><h4>Tenant finish-out</h4><ul><li>Shell-space build-outs</li><li>Restaurant and salon layouts</li><li>Works to GC schedules</li></ul></div></div>
+      <h3><a href="/commercial/" aria-label="Commercial plumbing">Commercial</a></h3>
       {rows(1)}
-      <a class="more" href="/commercial/">Commercial plumbing</a>
     </div>
   </div>
 </div></section>
