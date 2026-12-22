@@ -1,10 +1,7 @@
-/* PREVIEW ONLY: remembers which hero option is showing */
-(()=>{const h=document.documentElement,q=new URLSearchParams(location.search),g=k=>{try{return sessionStorage.getItem('pf-'+k)}catch(e){return null}},set=(k,v)=>{h.dataset[k]=v;try{sessionStorage.setItem('pf-'+k,v)}catch(e){}};
-set('hero',q.get('hero')||g('hero')||'a1');if(!/^(a1|a2|b)$/.test(h.dataset.hero))set('hero','a1');
+/* PREVIEW ONLY: remembers which review spot is showing */
+(()=>{const h=document.documentElement,q=new URLSearchParams(location.search),K='pf-rev';let v=q.get('review');try{v=v||sessionStorage.getItem(K)}catch(e){}
+const set=x=>{h.dataset.rev=x;try{sessionStorage.setItem(K,x)}catch(e){}};set(/^[123]$/.test(v)?v:'1');
 if(q.has('clean'))return;
-addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.className='sw';const mk=(k,t,o,c)=>`<div class="${c}">${t} ${o.map(v=>`<button data-k="${k}" data-v="${v}">${v.toUpperCase()}</button>`).join('')}</div>`;
-const hero=document.querySelector('.hero');if(!hero)return;
-b.innerHTML=(document.querySelector('.hero')?mk('hero','Hero',['a1','a2','b'],'hs'):'');
-const paint=()=>b.querySelectorAll('button').forEach(x=>x.classList.toggle('on',h.dataset[x.dataset.k]===x.dataset.v));
-b.onclick=e=>{const x=e.target.closest('button');if(!x)return;set(x.dataset.k,x.dataset.v);paint();
- if(x.dataset.k==='hero')scrollTo({top:0,behavior:'instant'})};paint();document.body.append(b)})})();
+addEventListener('DOMContentLoaded',()=>{if(!document.querySelector('.hq'))return;const b=document.createElement('div');b.className='sw';b.innerHTML='Review '+[1,2,3].map(n=>`<button data-v="${n}">${n}</button>`).join('');
+const paint=()=>b.querySelectorAll('button').forEach(x=>x.classList.toggle('on',h.dataset.rev===x.dataset.v));
+b.onclick=e=>{const x=e.target.closest('button');if(x){set(x.dataset.v);paint();scrollTo({top:0,behavior:'instant'})}};paint();document.body.append(b)})})();
