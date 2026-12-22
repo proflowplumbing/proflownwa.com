@@ -362,32 +362,27 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
   /* the page dims behind the open menu; tapping it closes the menu */
   header::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(14,16,19,.45);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
   header.open::before{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s}
-  .mwrap{padding:6px 16px 16px}
-  /* one list, same order as the desktop bar: Services opens in place, the rest are links */
-  .mlist>.msv,.mlist>a{display:flex;align-items:center;width:100%;min-height:58px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;text-decoration:none;font:700 20px/1.2 Montserrat,sans-serif;color:var(--ink);cursor:pointer}
-  .mlist>a:last-child{border:0}
-  .mlist>a[aria-current=page],.msv[data-current],.mlist.on>.msv{color:var(--blue)}
-  .mlist>a::after{content:"";margin:0 2px 0 auto;width:16px;height:12px;background:#a3adba;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat}
-  .mlist>a[aria-current=page]::after{background:var(--blue)}
-  .msv{transition:border-color .3s}.msv::after{content:"";margin:-5px 5px 0 auto;width:9px;height:9px;border:solid var(--blue);border-width:0 2.4px 2.4px 0;border-radius:1px;transform:rotate(45deg);transition:transform .35s,margin .35s}
-  .mlist.on>.msv{border-color:transparent}.mlist.on>.msv::after{margin-top:6px;transform:rotate(225deg)}
-  .msv:focus-visible{outline:3px solid var(--blue);outline-offset:-3px;border-radius:8px}
-  .msub{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1),opacity .3s,visibility 0s .45s}
-  .msub>div{overflow:hidden;min-height:0}
-  .mlist.on .msub{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .45s cubic-bezier(.22,.61,.36,1),opacity .4s .08s,visibility 0s}
-  .mgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:2px 0 18px;border-bottom:1px solid var(--line)}
-  .mgs .ddh{font-size:16px}.mgs .ddh::after{width:14px;height:11px;margin-left:8px}
-  /* phones: icon and name only, two across */
-  @media(max-width:600px){.mnav .si{gap:10px;min-height:64px;padding:13px 10px 13px 12px}.mnav .si::after,.mnav .si small{display:none}.mnav .si b{max-width:6.6em;font-size:14.5px;line-height:1.3}.mnav .sic{width:24px;height:24px;margin-top:-2px}.mnav .sic svg{width:24px;height:24px}}
-  @media(max-width:389px){.mnav .si b{font-size:13.5px}}
-  @media(max-width:359px){.mgs .ddh{font-size:15px}.mnav .si{flex-direction:column;gap:7px;min-height:88px}}
-  .mcta .ctas{margin-top:10px}
+  .mwrap{padding:18px 16px 16px}
+  /* services side by side on top, every other page in a full list below */
+  .mgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}.mgs .mg{grid-row:span 3;grid-template-rows:subgrid}
+  .mlist{margin-top:12px}
+  .mlist a{display:flex;align-items:center;min-height:47px;border-bottom:1px solid var(--line);text-decoration:none;font:600 16px/1.2 Montserrat,sans-serif;color:var(--ink)}
+  .mlist a:last-child{border:0}
+  .mlist a::after{content:"";margin:0 2px 0 auto;width:15px;height:11px;background:#a3adba;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat}
+  .mlist a[aria-current=page]{color:var(--blue)}.mlist a[aria-current=page]::after{background:var(--blue)}
+  /* phones: a tile with the icon over the name */
+  @media(max-width:600px){.mnav .si{flex-direction:column;gap:9px;min-height:98px;padding:12px 13px}.mnav .si::after,.mnav .si small{display:none}.mnav .si .sic{margin:0 0 0 -2px}.mnav .si b{max-width:6.6em;font-size:15px}}
+  /* short phones: the icon moves beside the name so the menu still fits */
+  @media(max-width:600px) and (max-height:620px){.mlist a{min-height:44px}.mnav .si{min-height:84px;gap:5px;padding:9px 12px}}
+  @media(min-width:360px) and (max-width:600px) and (max-height:620px){.mnav .si{flex-direction:row;gap:9px;min-height:62px;padding:12px 8px 12px 11px}.mnav .si .sic{width:24px;height:24px;margin-top:-2px}.mnav .si .sic svg{width:24px;height:24px}.mnav .si b{font-size:14px;line-height:1.3}}
+  @media(max-width:359px){.mgs .ddh{font-size:15px}.mgs .ddh::after{width:14px;margin-left:7px}}
+  .mcta .ctas{margin-top:8px}
   body.menu-open{overflow:hidden}
   body.menu-open .callbar{transform:translateY(calc(100% + 40px))}
 }
 /* alone in the bar the menu button is a plain rounded square; it only leans when it sits beside Request Service */
 @media(max-width:860px){.menu{--fill:var(--blue);--c:0;width:54px;margin-left:auto;--r:8px}.menu::before{display:none}.menu span{left:16px;background:#fff}}
-@media(prefers-reduced-motion:reduce){header,header::before,.hd,.hd .btn,.hd .phone,.pic svg,.brand img,.brand small,.glide,.ddp,.chev,.menu span,.mnav,.mnav .mi,.msub,.msv::after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){header,header::before,.hd,.hd .btn,.hd .phone,.pic svg,.brand img,.brand small,.glide,.ddp,.chev,.menu span,.mnav,.mnav .mi{transition:none!important}}
 
 /* request page: what happens next */
 .next{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px;counter-reset:n}

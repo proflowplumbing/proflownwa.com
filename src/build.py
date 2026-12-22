@@ -100,9 +100,8 @@ def page(path, title, desc, body, schema=None, robots=None, h1=None):
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
 <nav class="mnav" id="mnav" aria-label="Mobile"><div class="mwrap">
-  <div class="mlist"><button class="msv" type="button" aria-expanded="false" aria-controls="msub"{" data-current" if insvc else ""}>Services</button>
-  <div class="msub" id="msub"><div><div class="mgs">{mcols}</div></div></div>
-  {nav}</div>
+  <div class="mgs">{mcols}</div>
+  <div class="mlist">{nav}</div>
   <div class="mcta">{ctas(label='Request Service')}</div>
 </div></nav>
 </header>

@@ -7,12 +7,9 @@ if((location.pathname==='/'||location.pathname==='/index.html')&&old[location.ha
 /* mobile menu */
 const hd=document.querySelector('header'),mb=$('menu');
 const setMenu=o=>{hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.classList.toggle('menu-open',o);
-  if(o)document.documentElement.style.setProperty('--hdh',hd.getBoundingClientRect().bottom+'px');else setTimeout(()=>{if(!hd.classList.contains('open'))setSub(false)},450)};
-/* Services opens in place inside the phone menu */
-const msv=document.querySelector('.msv'),setSub=o=>{if(msv){msv.setAttribute('aria-expanded',o);msv.parentNode.classList.toggle('on',o)}};
-if(msv)msv.addEventListener('click',()=>setSub(msv.getAttribute('aria-expanded')!=='true'));
+  if(o)document.documentElement.style.setProperty('--hdh',hd.getBoundingClientRect().bottom+'px')};
 if(mb)mb.addEventListener('click',()=>setMenu(!hd.classList.contains('open')));
-document.querySelectorAll('.mlist>.msv,.mlist>a,.mnav .mcta .btn').forEach((n,i)=>{n.classList.add('mi');n.style.setProperty('--i',i)});
+document.querySelectorAll('.mnav .ddh,.mnav .si,.mlist a,.mnav .mcta .btn').forEach((n,i)=>{n.classList.add('mi');n.style.setProperty('--i',i*.7)});
 matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches&&hd.classList.contains('open'))setMenu(false)});
 /* Services dropdown: opens on hover (with a short grace period) or click; Esc / outside click closes */
 const dd=document.querySelector('.dd'),ddb=dd&&dd.querySelector('.ddb');
