@@ -123,16 +123,15 @@ const wire=(id,okId,errId,nId,pId,msg)=>{const f=$(id);if(!f)return;const ok=$(o
     if(live)return;
     e.preventDefault();ok.textContent=msg;ok.classList.add('on');
   });};
-wire('quote','ok','err','q-name','q-phone','Preview only: nothing was sent. On the live site this goes to ProFlow (and later straight into Jobber). For now, call 479.871.5200.');
 wire('apply','a-ok','a-err','a-name','a-phone','Preview only: nothing was sent. On the live site this application, resume included, is emailed to ProFlow.');
 /* careers: an Apply button picks the role in the form */
 const jobs=$('jobs');
 if(jobs)jobs.addEventListener('click',e=>{const a=e.target.closest('[data-role]');if(a){const s=$('a-role');[...s.options].forEach(o=>{if(o.text===a.dataset.role)s.value=o.text})}});
-/* quote form: ?type=commercial preselects the kind of work */
-const qt=$('q-type'),want=new URLSearchParams(location.search).get('type');
-if(qt&&want)[...qt.options].forEach(o=>{if(o.dataset.k===want)qt.value=o.text});
-/* the FAQ used to live on the request page: send old #faq links to the FAQ page */
-if(qt&&location.hash==='#faq')location.replace('/faq/');
+/* request page: if Jobber's form never shows up, offer the other ways to reach us */
+const jf=document.querySelector('.jform');
+if(jf){setTimeout(()=>jf.classList.toggle('miss',!jf.querySelector('iframe')),9000);
+  /* the FAQ used to live on this page: send old #faq links to the FAQ page */
+  if(location.hash==='#faq')location.replace('/faq/')}
 /* FAQ page: highlight the topic you're reading */
 const fnav=document.querySelector('.faqnav');
 if(fnav){const links=[...fnav.querySelectorAll('a')],groups=links.map(a=>document.querySelector(a.getAttribute('href')));

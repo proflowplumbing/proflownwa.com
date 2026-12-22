@@ -208,7 +208,7 @@ RES_FAQ = [FAQ_GENERAL[0], FAQ_GENERAL[6], FAQ_GENERAL[1], FAQ_GENERAL[5], ('Do 
 COM_FAQ = [('Do you work with general contractors?', 'Yes. On a tenant finish-out we\'re the plumber on the GC\'s team, and we plan our rough-in and finish visits around their schedule.'), ('Can you work around our business hours?', 'Tell us when the space is open and we\'ll plan service visits to keep the disruption small.'), FAQ_GENERAL[1], FAQ_GENERAL[3], FAQ_GENERAL[2]]
 FAQ_GROUPS = [
     ('scheduling', 'Scheduling and pricing', [FAQ_GENERAL[0], FAQ_GENERAL[6], FAQ_GENERAL[1],
-        ('What should I put in my request?', 'Your name, phone number, city and a quick description of what\'s going on. A photo of the problem helps too. You can <a href="/request-a-quote/">send a request online</a> or call ' + PHONE + '.')]),
+        ('What should I put in my request?', 'Your name, phone number, address and a quick description of what\'s going on. A photo of the problem helps too. You can <a href="/request-a-quote/">send a request online</a> or call ' + PHONE + '.')]),
     ('services', 'Our services', [FAQ_GENERAL[5], RES_FAQ[4], FAQ_GENERAL[4], COM_FAQ[0], COM_FAQ[1]]),
     ('about', 'About ProFlow', [FAQ_GENERAL[2], FAQ_GENERAL[3],
         ('Are you hiring?', 'We\'re growing and always glad to hear from good plumbers and people who want to learn the trade. See open positions on our <a href="/careers/">careers page</a>.')]),
@@ -278,7 +278,7 @@ residential = f'''<section class="hero phero"><div class="wrap hgrid">
     <span class="eyebrow">Residential plumbing</span>
     <h1>Home plumbing repairs and remodels in Northwest Arkansas</h1>
     <p class="lede">Leaks, clogs, water heaters and full kitchen or bath remodels. Most service calls are scheduled within a couple of days, and you get a straight quote before any work starts.</p>
-    {ctas('/request-a-quote/?type=residential')}
+    {ctas('/request-a-quote/')}
   </div>
   {photo('Austin at work in a customer\'s home')}
 </div></section>
@@ -306,7 +306,7 @@ residential = f'''<section class="hero phero"><div class="wrap hgrid">
 </section>
 
 {faq_band('Home plumbing questions', RES_FAQ)}
-{cta_band('Need a plumber at home?', 'Tell us what\'s going on and we\'ll get you on the schedule, usually within a couple of days.', '/request-a-quote/?type=residential')}
+{cta_band('Need a plumber at home?', 'Tell us what\'s going on and we\'ll get you on the schedule, usually within a couple of days.', '/request-a-quote/')}
 '''
 
 # ---------------------------------------------------------------- commercial
@@ -315,7 +315,7 @@ commercial = f'''<section class="hero phero"><div class="wrap hgrid">
     <span class="eyebrow">Commercial plumbing</span>
     <h1>Commercial plumbing and tenant finish-outs in Northwest Arkansas</h1>
     <p class="lede">Service and installs for shops, offices and restaurants, plus the plumbing for new spaces as NWA keeps growing. We work to your schedule and your general contractor's.</p>
-    {ctas('/request-a-quote/?type=commercial', 'Get a quote')}
+    {ctas('/request-a-quote/', 'Get a quote')}
   </div>
   {photo('ProFlow crew on a commercial build-out')}
 </div></section>
@@ -341,7 +341,7 @@ commercial = f'''<section class="hero phero"><div class="wrap hgrid">
   </div>
 </div></section>
 {faq_band('Commercial plumbing questions', COM_FAQ)}
-{cta_band('Planning a build&#8209;out or need service?', 'Send us the address and what you need, and we\'ll come back with a straight quote.', '/request-a-quote/?type=commercial', 'Get a quote')}
+{cta_band('Planning a build&#8209;out or need service?', 'Send us the address and what you need, and we\'ll come back with a straight quote.', '/request-a-quote/', 'Get a quote')}
 '''
 
 # ---------------------------------------------------------------- service areas
@@ -430,27 +430,25 @@ careers = f'''<section class="band"><div class="wrap">
 '''
 
 # ---------------------------------------------------------------- request a quote
+# The form is ProFlow's own Jobber form ("Website request"), so requests land straight in Jobber.
+# Edit its questions in Jobber: Settings > Requests and Bookings. Nothing here needs to change when you do.
+JOBBER_HUB, JOBBER_FORM = '0f3df890-58d5-4a7b-b2e6-ef80fa97bf99', '5467083'
+JOBBER_ID = f'{JOBBER_HUB}-{JOBBER_FORM}'
+JOBBER_CDN = 'https://d3ey4dbjkt2f6s.cloudfront.net/assets'
+JOBBER_LINK = f'https://clienthub.getjobber.com/hubs/{JOBBER_HUB}/public/requests/{JOBBER_FORM}/new'
 quote = f'''<section class="band dark"><div class="wrap cgrid rq">
   <div class="rq-intro">
     <span class="eyebrow" style="color:#4d9bff">Request service or a quote</span>
     <h1 style="font-size:clamp(32px,4vw,48px)">Tell us about the job</h1>
     <p class="mute" style="margin-top:14px">Send a few details and we'll call you back to schedule. For anything urgent, the phone is fastest.</p>
   </div>
-  <form id="quote" name="quote" method="POST" action="/thanks.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company" novalidate>
-    <input type="hidden" name="form-name" value="quote"><p hidden><label>Leave blank<input name="company"></label></p>
-    <h2 style="font-size:24px" class="full">Your request</h2>
-    <label>Name<input id="q-name" name="name" autocomplete="name" required></label>
-    <label>Phone<input id="q-phone" name="phone" type="tel" autocomplete="tel" required></label>
-    <label><span>Email <span class="opt">(optional)</span></span><input id="q-email" name="email" type="email" autocomplete="email"></label>
-    <label>City<input id="q-city" name="city" autocomplete="address-level2"></label>
-    <label>Type of work<select id="q-type" name="type"><option data-k="residential">Residential repair or service</option><option data-k="remodel">Remodel</option><option data-k="commercial">Commercial</option><option data-k="tenant">Tenant finish-out</option><option>Water heater</option><option>Something else</option></select></label>
-    <label>When do you need us?<select id="q-when" name="timing"><option>As soon as possible</option><option>In the next few days</option><option>I'm flexible</option><option>Planning a project</option></select></label>
-    <label class="full">What's going on?<textarea id="q-msg" name="message" placeholder="For example: kitchen sink drains slowly, home built around 2005"></textarea></label>
-    <label class="full"><span>Photo <span class="opt">(optional)</span></span><input id="q-photo" name="photo" type="file" accept="image/*"><small class="hint">A picture of the problem helps us understand the job before we call.</small></label>
-    <p class="err" id="err">Please add your name and a phone number so we can call you back.</p>
-    <button class="btn full" type="submit">Send request</button>
-    <p class="ok" id="ok" role="status"></p>
-  </form>
+  <div class="jform">
+    <div class="jslot" id="{JOBBER_ID}"></div>
+    <div class="jmiss"><h2>The form didn't load.</h2><p><a class="tl" href="{JOBBER_LINK}">Open the request form here</a>, call <a class="tl" href="{TEL}">{PHONE}</a> or email <a class="tl" href="mailto:{EMAIL}">{EMAIL}</a>.</p></div>
+    <noscript><style>.jslot{{display:none}}</style><h2>Send us your request</h2><p><a class="tl" href="{JOBBER_LINK}">Open the request form</a>, call <a class="tl" href="{TEL}">{PHONE}</a> or email <a class="tl" href="mailto:{EMAIL}">{EMAIL}</a>.</p></noscript>
+    <link rel="stylesheet" href="{JOBBER_CDN}/external/work_request_embed.css">
+    <script defer src="{JOBBER_CDN}/static_link/work_request_embed_snippet.js" clienthub_id="{JOBBER_ID}" form_url="https://clienthub.getjobber.com/client_hubs/{JOBBER_HUB}/public/work_request/embedded_work_request_form?form_id={JOBBER_FORM}"></script>
+  </div>
   <div class="rq-more">
     <ol class="next"><li><b>We call you back</b><span>{TBD('Usually the same business day,')} to ask a few questions and set a time.</span></li><li><b>You get the price first</b><span>A clear quote before any work starts{TBD(', which you can approve on your phone')}.</span></li><li><b>We do the work</b><span>Fixed, tested and cleaned up{TBD(', and you pay on the spot by card')}.</span></li></ol>
     <p class="biglab">Prefer to talk? Call</p>
@@ -477,13 +475,7 @@ faqpage = f"""<section class="band phero"><div class="wrap">
 </div></section>
 {cta_band('Ready to get on the schedule?', 'Tell us what\'s going on and we\'ll take it from there, usually within a couple of days.')}"""
 
-# ---------------------------------------------------------------- thanks + 404 (not in the sitemap, noindex)
-thanks = f"""<section class="band"><div class="wrap msg">
-  <span class="eyebrow">Request sent</span>
-  <h1>Thanks, we got it.</h1>
-  <p class="lede">Someone from ProFlow will call you back to ask a few questions and set a time. If it can't wait, call us now.</p>
-  <div class="ctas"><a class="btn" href="{TEL}">{PHONE_IC}<span>Call {PHONE}</span></a><a class="btn ghost" href="/">Back to the home page</a></div>
-</div></section>"""
+# ---------------------------------------------------------------- application thanks + 404 (not in the sitemap, noindex)
 thanks_apply = f"""<section class="band"><div class="wrap msg">
   <span class="eyebrow">Application sent</span>
   <h1>Thanks for applying.</h1>
@@ -521,8 +513,7 @@ PAGES = [
     ('/faq/', 'faq/index.html', 'Plumbing FAQ | ProFlow Plumbing &amp; Supply',
      'Answers about scheduling, pricing, service areas, licensing, remodels and commercial work from ProFlow Plumbing &amp; Supply in Northwest Arkansas.', faqpage, [faq_ld(ALL_FAQ)], 'FAQ'),
 ]
-EXTRA = [('/thanks.html', 'thanks.html', 'Thanks | ProFlow Plumbing &amp; Supply', 'Your request was sent to ProFlow Plumbing &amp; Supply.', thanks),
-         ('/thanks-apply.html', 'thanks-apply.html', 'Application sent | ProFlow Plumbing &amp; Supply', 'Your application was sent to ProFlow Plumbing &amp; Supply.', thanks_apply),
+EXTRA = [('/thanks-apply.html', 'thanks-apply.html', 'Application sent | ProFlow Plumbing &amp; Supply', 'Your application was sent to ProFlow Plumbing &amp; Supply.', thanks_apply),
          ('/404.html', '404.html', 'Page not found | ProFlow Plumbing &amp; Supply', 'This page could not be found.', notfound)]
 
 if __name__ == '__main__':
