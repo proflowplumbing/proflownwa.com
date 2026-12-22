@@ -348,6 +348,8 @@ header.open .menu span:nth-child(3){top:21px;transform:rotate(-45deg)}
   nav[aria-label=Main],.hd>.phone{display:none}
   :root{--navh:66px}html{scroll-padding-top:74px}
   header{--hh:56px;--in:5px;padding-top:10px}
+  /* the logo steps down with the shorter bar; both lines keep the same width */
+  .brand{gap:9px}.brand img{height:28px}.brand b{margin-left:-.8px;font-size:20.6px}.brand small{font-size:7.4px}
   .menu{--fill:#e8f1fe;display:block}.menu span{background:var(--ink)}
   .hd>.btn{margin-left:auto;padding:0 26px}.hd>.btn{--a:5px;--b:5px}.hd>.btn::after{display:none}
   .mnav{display:block;pointer-events:auto;position:absolute;left:var(--gut);right:var(--gut);top:calc(100% + 8px);max-height:calc(100dvh - var(--hdh,72px) - 20px);z-index:8;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(16,18,20,.2);overflow-y:auto;overscroll-behavior:contain;
